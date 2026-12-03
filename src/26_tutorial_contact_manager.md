@@ -159,7 +159,7 @@ impl ContactController {
 
     pub async fn store(req: Request, form: PakemMultipart) -> Response {
         let Some(uid) = req.user_id() else {
-            return req.redirect("/login").go(&req).await;
+            return req.redirect("/login").go(req).await;
         };
 
         let name = form.str("name");
@@ -168,14 +168,14 @@ impl ContactController {
             return req
                 .redirect("/contacts/create")
                 .with_error("Nama dan Email wajib diisi.")
-                .go(&req)
+                .go(req)
                 .await;
         }
 
         // Validasi gambar, auto-thumbnail 300x300, & simpan ke /storage/avatars/ dalam 1 baris
-        let avatar = match form.store_image(&req, "avatar", "avatars", 2, Some((300, 300))).await {
+        let avatar = match form.store_image(req.storage(), "avatar", "avatars", 2, Some((300, 300))).await {
             Ok(url) => url.unwrap_or_default(),
-            Err(msg) => return req.redirect("/contacts/create").with_error(&msg).go(&req).await,
+            Err(msg) => return req.redirect("/contacts/create").with_error(msg).go(req).await,
         };
 
         let contact = Contact {
@@ -200,13 +200,13 @@ impl ContactController {
             return req
                 .redirect("/contacts")
                 .with_success("Kontak baru berhasil disimpan!")
-                .go(&req)
+                .go(req)
                 .await;
         }
 
         req.redirect("/contacts/create")
             .with_error("Gagal menyimpan kontak.")
-            .go(&req)
+            .go(req)
             .await
     }
 }
@@ -233,40 +233,40 @@ Di `resources/views/contacts/form.blade.rs`, seluruh tipe input HTML terintegras
 
 @section('content')
 <form method="POST"
-      action="{{ $form_action }}"
+      action="{{ form_action }}"
       enctype="multipart/form-data">
     @csrf
 
     <!-- 1. File / Image Upload + Instant Preview -->
-    <img id="avatarPreview" src="{{ $avatar_preview }}" alt="Preview">
+    <img id="avatarPreview" src="{{ avatar_preview }}" alt="Preview">
     <input type="file" name="avatar" accept="image/*" onchange="previewAvatar(event)">
 
     <!-- 2. Text, Email, Tel -->
-    <input type="text" name="name" value="{{ $contact.name }}" required>
-    <input type="email" name="email" value="{{ $contact.email }}" required>
-    <input type="tel" name="phone" value="{{ $contact.phone }}">
-    <input type="text" name="company" value="{{ $contact.company }}">
+    <input type="text" name="name" value="{{ contact.name }}" required>
+    <input type="email" name="email" value="{{ contact.email }}" required>
+    <input type="tel" name="phone" value="{{ contact.phone }}">
+    <input type="text" name="company" value="{{ contact.company }}">
 
     <!-- 3. Select & Date -->
     <select name="category">
-        <option value="Kerja" @if($contact.category == 'Kerja') selected @endif>Kerja</option>
-        <option value="Klien" @if($contact.category == 'Klien') selected @endif>Klien</option>
-        <option value="Keluarga" @if($contact.category == 'Keluarga') selected @endif>Keluarga</option>
-        <option value="Teman" @if($contact.category == 'Teman') selected @endif>Teman</option>
-        <option value="Lainnya" @if($contact.category == 'Lainnya') selected @endif>Lainnya</option>
+        <option value="Kerja" @if(contact.category == 'Kerja') selected @endif>Kerja</option>
+        <option value="Klien" @if(contact.category == 'Klien') selected @endif>Klien</option>
+        <option value="Keluarga" @if(contact.category == 'Keluarga') selected @endif>Keluarga</option>
+        <option value="Teman" @if(contact.category == 'Teman') selected @endif>Teman</option>
+        <option value="Lainnya" @if(contact.category == 'Lainnya') selected @endif>Lainnya</option>
     </select>
-    <input type="date" name="birthday" value="{{ $contact.birthday }}">
+    <input type="date" name="birthday" value="{{ contact.birthday }}">
 
     <!-- 4. Radio, Range & Color -->
-    <input type="radio" name="gender" value="Laki-laki" @if($contact.gender == 'Laki-laki') checked @endif>
-    <input type="radio" name="gender" value="Perempuan" @if($contact.gender == 'Perempuan') checked @endif>
-    <input type="range" name="priority" min="1" max="5" value="{{ $contact.priority }}">
-    <input type="color" name="badge_color" value="{{ $contact.badge_color }}">
+    <input type="radio" name="gender" value="Laki-laki" @if(contact.gender == 'Laki-laki') checked @endif>
+    <input type="radio" name="gender" value="Perempuan" @if(contact.gender == 'Perempuan') checked @endif>
+    <input type="range" name="priority" min="1" max="5" value="{{ contact.priority }}">
+    <input type="color" name="badge_color" value="{{ contact.badge_color }}">
 
     <!-- 5. Tags, Checkbox & Textarea -->
-    <input type="text" name="tags" value="{{ $contact.tags }}">
-    <input type="checkbox" name="is_favorite" value="1" @if($contact.is_favorite == 1) checked @endif>
-    <textarea name="notes" rows="3">{{ $contact.notes }}</textarea>
+    <input type="text" name="tags" value="{{ contact.tags }}">
+    <input type="checkbox" name="is_favorite" value="1" @if(contact.is_favorite == 1) checked @endif>
+    <textarea name="notes" rows="3">{{ contact.notes }}</textarea>
 
     <button type="submit">Simpan Kontak</button>
 </form>
@@ -289,9 +289,9 @@ pub fn register() -> Router<AppState> {
     let public_routes = Router::new()
         .get("/", |req: Request| async move {
             if req.is_authenticated() {
-                req.redirect("/contacts").go(&req).await
+                req.redirect("/contacts").go(req).await
             } else {
-                req.redirect("/login").go(&req).await
+                req.redirect("/login").go(req).await
             }
         })
         .get("/login", AuthController::show_login)

@@ -100,7 +100,7 @@ if state.brute_force.is_locked(&key).await {
     let wait_sec = state.brute_force.lockout_remaining_seconds(&key).await;
     req.redirect("/login")
         .with_error(format!("Terlalu banyak percobaan gagal. Silakan tunggu {} detik.", wait_sec))
-        .go(&req)
+        .go(req)
         .await;
 }
 ```

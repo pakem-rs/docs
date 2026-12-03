@@ -7,17 +7,21 @@ Pakem mengadopsi sintaks **Laravel Blade** murni secara native di Rust (`resourc
 ## 1. Menampilkan Variabel & Escaping
 
 ### Escaped Output (Aman dari XSS)
-Gunakan kurung kurawal ganda <code v-pre>{{ ... }}</code> untuk mencetak variabel yang otomatis di-escape HTML:
+Gunakan kurung kurawal ganda <code v-pre>{{ ... }}</code> untuk mencetak variabel yang otomatis di-escape HTML. Di Pakem Blade, **tanda `$` bersifat opsional**: Anda dapat menulis gaya Rust yang bersih tanpa `$` (konsisten dengan Controller), maupun gaya PHP/Laravel memakai `$`:
 ```html
+<!-- Gaya Rust (Direkomendasikan — konsisten tanpa $) -->
+<h1>Halo, {{ user.name }}!</h1>
+<p>Email: {{ user.email }}</p>
+
+<!-- Gaya PHP/Laravel (Tetap didukung) -->
 <h1>Halo, {{ $user.name }}!</h1>
-<p>Email: {{ $user.email }}</p>
 ```
 
 ### Raw / Unescaped Output
 Gunakan tanda seru ganda `{!! ... !!}` jika Anda ingin mencetak konten HTML mentah:
 ```html
 <div class="article-body">
-    {!! $post.html_content !!}
+    {!! post.html_content !!}
 </div>
 ```
 

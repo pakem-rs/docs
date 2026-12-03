@@ -215,6 +215,7 @@ export default defineConfig({
         text: '📘 Examples & Tutorial Proyek',
         items: [
           { text: '26. KontakManajer (Auth + Forms + Upload)', link: '/26_tutorial_contact_manager' },
+          { text: '27. Memahami Konsep Rust di Balik Pakem', link: '/27_memahami_konsep_rust' },
         ]
       },
       {

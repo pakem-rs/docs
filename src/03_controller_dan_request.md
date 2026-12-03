@@ -85,8 +85,8 @@ Objek `Request` (`pakem::core::request::Request` atau via `pakem::prelude::*`) m
 | `req.query_val("search")` | Mengambil nilai query parameter URL (`?search=...`) | `let search = req.query_val("search");` |
 | `req.pagination()` | Mengambil tuple `(page, per_page)` dari URL (`?page=1&per_page=10`) | `let (page, per_page) = req.pagination();` |
 | `req.storage()` | Mengambil instance File Storage Manager | `req.storage().put("avatars/u1.jpg", &bytes)` |
-| `req.redirect("/path")` | Redirect fluen ke URL lain | `req.redirect("/login").go(&req).await` |
-| `req.back()` | Redirect kembali ke halaman asal (Referer) | `req.back().go(&req).await` |
+| `req.redirect("/path")` | Redirect fluen ke URL lain | `req.redirect("/login").go(req).await` |
+| `req.back()` | Redirect kembali ke halaman asal (Referer) | `req.back().go(req).await` |
 
 ---
 
@@ -137,7 +137,7 @@ pub async fn store(
 
     req.redirect("/posts")
         .with_success("Postingan berhasil diterbitkan!")
-        .go(&req)
+        .go(req)
         .await
 }
 ```

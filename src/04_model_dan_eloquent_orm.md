@@ -695,53 +695,7 @@ canting clone:db --dry-run
 
 ---
 
-### B. `canting clone:laravel` (Laravel Project Transpiler)
-Mengkloning langsung struktur logika dari folder aplikasi **Laravel** ke **Pakem Framework**:
-
-```bash
-# Kloning seluruh model, routes, views, dan controllers dari proyek Laravel
-canting clone:laravel /path/ke/proyek/laravel --with-controllers
-
-# Hanya mengkloning Eloquent Models
-canting clone:laravel /path/ke/proyek/laravel --models-only
-
-# Hanya mengonversi template Blade PHP ke Pakem Blade (.blade.rs)
-canting clone:laravel /path/ke/proyek/laravel --views-only
-
-# Mode pratinjau (Dry-Run)
-canting clone:laravel /path/ke/proyek/laravel --dry-run
-```
-
-**Komponen yang Ditranspilasikan:**
-1. **Eloquent Models (`app/Models/*.php`)**:
-   - Mengekstrak `$table`, `$fillable`, `$casts`, dan `SoftDeletes`.
-   - Mentranspilasi relasi `hasMany`, `belongsTo`, `belongsToMany`, dan `hasOne` menjadi macro Pakem Rust.
-2. **Routes (`routes/web.php` & `routes/api.php`)**:
-   - Mentranspilasikan `Route::get`, `Route::post`, `Route::put`, `Route::delete`.
-   - Mengurai `Route::resource('posts', PostController::class)` menjadi 7 route RESTful standar.
-3. **Blade Views (`resources/views/**/*.blade.php` ➔ `.blade.rs`)**:
-   - Mengonversi sintaks objek PHP `$post->user->name` menjadi `$post.user.name` dan `$loop->iteration` menjadi `$loop.iteration`.
-4. **Controllers (`app/Http/Controllers/*.php`)**:
-   - Membangkitkan controller Pakem Rust yang mematuhi Unified `Request` bundle dan `PakemResult`.
-
-### C. `canting clone:ci` (CodeIgniter 3 & 4 Transpiler)
-Mengkloning aplikasi yang dibangun di atas framework **CodeIgniter 3** maupun **CodeIgniter 4** ke Pakem:
-
-```bash
-# Kloning seluruh aplikasi CodeIgniter 3 atau 4
-canting clone:ci /path/ke/proyek/codeigniter --with-controllers
-
-# Hanya mengonversi View PHP Native CI ke Blade Pakem (.blade.rs)
-canting clone:ci /path/ke/proyek/codeigniter --views-only
-```
-
-**Kemampuan Otomatis:**
-- **Deteksi Dual-Version**: Otomatis mendeteksi folder `application/` (CI3) atau `app/` (CI4).
-- **Normalisasi Model**: Membersihkan konvensi penamaan lama seperti `User_model` atau `UserModel` menjadi Struct Rust `User`.
-- **View Transpiler**: Mengonversi `<?= $var ?>` menjadi `{{ $var }}`, `form_open()` menjadi form HTML dengan `@csrf`, serta kontrol alur `<?php if ...: ?>` menjadi `@if`.
-- **Route Converter**: Mengubah wildcard CI `(:num)` dan `(:any)` menjadi parameter `{id}` dan `{slug}` di `routes/web.rs`.
-
-### D. `canting clone:api` (OpenAPI & Swagger Cloner — .NET / Golang / Java)
+### B. `canting clone:api` (OpenAPI & Swagger Cloner — .NET / Golang / Java)
 Mengkloning kontrak RESTful API dari ekosistem **ASP.NET Core (.NET)**, **Golang (Gin/Fiber)**, maupun **Spring Boot** ke Pakem:
 
 ```bash
