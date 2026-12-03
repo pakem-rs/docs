@@ -1,73 +1,48 @@
 # 📊 Modul 16: Laporan Benchmark & Performa Reproducible
 
-> **Prinsip Utama:** *"Crafted with Canting Precision, Driven by the Raw Speed of Rust."*  
-> Dokumen ini menyajikan hasil pengujian performa **nyata dan dapat direproduksi** antara **Pakem Framework v1.0.5**, **Axum 0.8 (polos)**, **Actix-web 4.20.0**, dan **Laravel 13 + Octane (FrankenPHP)** pada mesin yang sama.
+> **Prinsip Utama:** *"Productivity · Performance · Safety · Simplicity — Crafted with Canting Precision, Built Native in Rust."*  
+> Dokumen ini menyajikan hasil pengujian performa **nyata, jujur, dan dapat direproduksi** untuk **Pakem Framework** (`v1.2.1`) serta **Pakem ORM** (`v0.1.2`) melawan ekosistem native Rust lainnya.
 
 ---
 
-## ⚙️ 1. Metodologi & Lingkungan Pengujian Nyata
+## 🌐 1. Benchmark Web Framework (Spec `the-benchmarker/web-frameworks`)
 
-Seluruh pengujian dijalankan secara berurutan pada mesin lokal yang sama dalam mode kompilasi `--release`:
+Pengujian mengikuti endpoint standar [`the-benchmarker/web-frameworks`](https://github.com/the-benchmarker/web-frameworks) (`GET /`, `GET /user/{id}`, `POST /user` pada port `3000`) menggunakan `examples/bench_web_frameworks.rs` & `examples/bench_web_frameworks_load.rs` (`--release`, `c=64`, `5 detik/endpoint`, `0` error):
 
-* **Spesifikasi Mesin Uji**:
-  - **Arsitektur & Core**: `AMD64` · `12 logical cores`
-  - **Sistem Operasi**: `Microsoft Windows NT 10.0.26300.0`
-  - **Compiler Rust**: `rustc 1.99.1 (58cf8f9c3 2026-10-13)` (`--release`)
-  - **Runtime PHP/Octane**: `FrankenPHP 1.14.0` · `PHP 8.6.0` (4 worker threads, OPcache aktif, `APP_ENV=production`, `SESSION_DRIVER=array`)
-* **Tool Beban Pengujian**: [`examples/bench_load.rs`](https://github.com/pakem-rs/framework/blob/1.x/examples/bench_load.rs) (`reqwest` HTTP/1.1 keep-alive pool)
-* **Parameter Beban**:
-  - Concurrency: `64` koneksi konkuren
-  - Durasi: `5 detik` per endpoint (`0` error / `100%` sukses di semua skenario)
-* **Skenario Endpoint**:
-  1. `GET /plaintext` — Respons teks `"Hello, World!"`
-  2. `GET /json` — Serialisasi JSON sederhana
-  3. `GET /db-users` — Query SQLite in-memory (`SELECT id, name FROM bench_users LIMIT 10`)
+| Framework / Mode | `GET /` (RPS) | `GET /user/42` (RPS) | `POST /user` (RPS) | p50 / p99 Latency |
+| :--- | ---: | ---: | ---: | :---: |
+| **Axum 0.8 (Raw)** | 122,484.1 | 116,699.7 | 122,391.7 | `0.50–0.53ms` / `0.94–1.02ms` |
+| **Pakem 1.2.1 (`Router::serve_minimal()`)** | **124,648.8** | **118,617.5** | **124,441.6** | `0.49–0.52ms` / `0.94–1.03ms` |
+| **Pakem 1.2.1 (Full-Stack Default)** | 10,358.9 | 12,326.8 | 12,131.3 | `5.08–5.48ms` / `10.14–17.05ms` |
+
+### Kesimpulan Jujur
+1. **`Router::serve_minimal()` = Zero-Overhead di atas Axum**: Dengan menghindari cloning `AppState` per-request untuk rute stateless/API cepat, Pakem mencapai **118.6k–124.6k RPS** (setara/sedikit unggul atas Axum 0.8 polos).
+2. **Full-Stack Default**: Dalam mode *batteries-included* (Session SQLite, CSRF protection, rate limiter, i18n, compression, security headers), seluruh lapisan keamanan aktif secara otomatis pada setiap request di kisaran **10.3k–12.3k RPS**.
 
 ---
 
-## 📈 2. Hasil Perbandingan Terukur
+## 🗄️ 2. Benchmark ORM (`pakem-orm` vs `sqlx` vs `sea-orm` vs `diesel-async`)
 
-| Framework | `/plaintext` (RPS) | `/json` (RPS) | `/db-users` (RPS) | p50 Latency | p99 Latency |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Axum 0.8 (polos)** | **71,700.9 RPS** | **70,605.7 RPS** | **34,463.9 RPS** | 0.86–1.80 ms | 1.62–3.02 ms |
-| **Actix-web 4.20.0** | **67,219.5 RPS** | **66,934.5 RPS** | **30,251.6 RPS** | 0.92–2.06 ms | 1.92–3.23 ms |
-| **Pakem 1.0.5 (`.without_default_middleware()`)** | **61,390.5 RPS** | **60,488.2 RPS** | **34,090.1 RPS** | 1.00–1.85 ms | 2.00–2.32 ms |
-| **Pakem 1.0.5 (Full Stack Default)** | **5,207.8 RPS** *(Request)* | **7,573.6 RPS** *(Request)* | **7,364.9 RPS** *(ExtractDb)* | 8.20–9.94 ms | 13.90–35.08 ms |
-| **Laravel 13 Octane (FrankenPHP)** | **652.2 RPS** | **662.4 RPS** | **594.1 RPS** | 95.39–106.41 ms | 116.36–147.96 ms |
+Pengujian Criterion (`0.5`) *apples-to-apples* pada SQLite in-memory (`1.000` baris data awal):
 
-> *(Catatan: Pada mode Full Stack Default, Pakem dijalankan dengan `APP_ENV=production` dan `RATE_LIMIT_MAX=10000000` agar beban uji tidak diblokir oleh rate limiter default 60 req/menit).*
+| Skenario | `sqlx_raw` | `pakem_orm_native` | `sea_orm` | `diesel_async` |
+| :--- | ---: | ---: | ---: | ---: |
+| **`SELECT` filter + order + `LIMIT 50`** | 211.74 µs | **154.71 µs** | 177.52 µs | **132.24 µs** |
+| **`SELECT` semua `1.000` baris** | 2.37 ms | **1.37 ms** | 1.49 ms | **0.90 ms** |
+| **`INSERT` 1 baris (`save` / `insert`)** | 41.31 µs | **46.49 µs** | 85.49 µs | **18.47 µs** |
 
----
-
-## 🔬 3. Analisis Jujur: Apa Arti Angka Ini?
-
-1. **Pakem Mode Minimal vs Axum/Actix Polos (*Apples-to-Apples*)**:
-   - Saat middleware bawaan dimatikan menggunakan `.without_default_middleware()`, **Pakem 1.0.5** mencapai **61,390.5 RPS** (`/plaintext`), **60,488.2 RPS** (`/json`), dan **34,090.1 RPS** (`/db-users` dengan p99 **2.32 ms**).
-   - Pada skenario query database (`/db-users`), Pakem minimal mencapai **98.9%** performa Axum 0.8 polos (`34,090` vs `34,464` RPS) dan **melampaui Actix-web 4.20.0** (`30,251` RPS).
-
-2. **Pakem Full Stack Default vs Laravel 13 Octane**:
-   - Dalam mode default *batteries-included*, setiap request melewati seluruh stack middleware Pakem: Session SQLite Store, CSRF protection, rate limiter, i18n, compression, security headers, dan panic recovery.
-   - Meskipun membawa seluruh stack tersebut, **Pakem 1.0.5 Full Stack** tetap **8× – 12.4× lebih cepat** daripada Laravel 13 Octane (FrankenPHP) pada mesin yang sama (`7,364.9 RPS` vs `594.1 RPS` di `/db-users`, serta p99 latency ~8× lebih rendah).
-
-3. **Biaya `Request` vs Typed Extractors (`ExtractDb`)**:
-   - Extractor `Request` mengekstrak `Session`, `CsrfToken`, dan mengecek `session.get("user")` secara eager.
-   - Untuk endpoint API publik berkecepatan tinggi, gunakan typed extractor ringan seperti `ExtractDb(db)` atau aktifkan `.without_default_middleware()` pada `Application`.
+- `pakem_orm_native` mengungguli `sea_orm` dan `sqlx_raw` pada query batch (`154.71 µs` & `1.37 ms`) berkat `fetch_all` + loop *positional decode* sinkron.
+- Untuk batch write ACID berkecepatan tinggi, gunakan `tx.table("...").insert_batch(...)` di dalam `DB::transaction` (1 round-trip jaringan).
 
 ---
 
-## 🧪 4. Cara Mereproduksi Pengujian Ini Sendiri
-
-Seluruh kode benchmark tersedia di repositori [`pakem-rs/framework`](https://github.com/pakem-rs/framework):
+## 🧪 3. Cara Mereproduksi Pengujian
 
 ```bash
-# 1. Jalankan server benchmark Pakem dalam mode release
-cargo run --release --example bench_server
+# 1. Benchmark Web Framework (the-benchmarker spec)
+cargo run --release --example bench_web_frameworks
+cargo run --release --example bench_web_frameworks_load -- 64 5
 
-# 2. Di terminal terpisah, jalankan load generator
-cargo run --release --example bench_load
-
-# Atau jalankan skrip PowerShell dengan oha / wrk:
-./benches/run_bench.ps1
+# 2. Benchmark ORM (pakem-orm)
+cargo bench --bench orm_comparison
 ```
-
-Lihat detail lengkap metodologi dan skrip pembanding di [`benches/README.md`](https://github.com/pakem-rs/framework/blob/1.x/benches/README.md).

@@ -2,7 +2,7 @@
 
 > **Repository Resmi:** `https://github.com/pakem-rs/docs`  
 > **Live Site:** `https://pakem.my.id/`  
-> *"Look like Laravel, Run at Rust Speed."*
+> *"Productivity · Performance · Safety · Simplicity — Crafted with Canting Precision, Built Native in Rust."*
 
 Portal dokumentasi resmi untuk **Pakem Framework**, dibangun menggunakan **VitePress** untuk performa static site generation secepat kilat, nol JavaScript bloat pada halaman bacaan, dan tampilan dark/light mode yang elegan.
 

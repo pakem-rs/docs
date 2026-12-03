@@ -2,7 +2,7 @@ import { defineConfig } from 'vitepress'
 
 export default defineConfig({
   title: 'Pakem Framework',
-  description: 'Look like Laravel, Run at Rust Speed. Batteries-included web framework for Rust.',
+  description: 'Productivity · Performance · Safety · Simplicity. Native Rust fullstack web framework.',
   base: '/',
   cleanUrls: true,
   lastUpdated: true,
@@ -19,21 +19,21 @@ export default defineConfig({
     ['link', { rel: 'canonical', href: 'https://pakem.my.id/' }],
     ['meta', { name: 'theme-color', content: '#6366f1' }],
     ['meta', { name: 'author', content: 'Pakem Framework Core Team' }],
-    ['meta', { name: 'keywords', content: 'pakem, pakem framework, rust web framework, laravel rust, axum, tokio, canting cli, indonesian rust framework, high performance web backend, blade rust, orm rust' }],
+    ['meta', { name: 'keywords', content: 'pakem, pakem framework, rust web framework, axum, tokio, canting cli, indonesian rust framework, high performance web backend, blade rust, orm rust' }],
     ['meta', { name: 'robots', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' }],
 
     // Open Graph / Facebook / WhatsApp / Telegram
     ['meta', { property: 'og:site_name', content: 'Pakem Framework' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:title', content: 'Pakem Framework — Look like Laravel, Run at Rust Speed' }],
-    ['meta', { property: 'og:description', content: 'Look like Laravel, Run at Rust Speed. Batteries-included web framework untuk Rust.' }],
+    ['meta', { property: 'og:title', content: 'Pakem Framework — Productivity · Performance · Safety · Simplicity' }],
+    ['meta', { property: 'og:description', content: 'Native Rust fullstack web framework. Productivity, Performance, Safety, Simplicity.' }],
     ['meta', { property: 'og:url', content: 'https://pakem.my.id/' }],
     ['meta', { property: 'og:image', content: 'https://pakem.my.id/og-image.png' }],
     ['meta', { property: 'og:image:secure_url', content: 'https://pakem.my.id/og-image.png' }],
     ['meta', { property: 'og:image:type', content: 'image/png' }],
     ['meta', { property: 'og:image:width', content: '1200' }],
     ['meta', { property: 'og:image:height', content: '630' }],
-    ['meta', { property: 'og:image:alt', content: 'Pakem Framework — Look like Laravel, Run at Rust Speed' }],
+    ['meta', { property: 'og:image:alt', content: 'Pakem Framework — Native Rust Fullstack Web Framework' }],
     ['meta', { property: 'og:locale', content: 'id_ID' }],
     ['meta', { property: 'og:locale:alternate', content: 'en_US' }],
     ['meta', { itemprop: 'image', content: 'https://pakem.my.id/og-image.png' }],
@@ -41,8 +41,8 @@ export default defineConfig({
     // Twitter Card
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['meta', { name: 'twitter:site', content: '@pakem_rs' }],
-    ['meta', { name: 'twitter:title', content: 'Pakem Framework — Look like Laravel, Run at Rust Speed' }],
-    ['meta', { name: 'twitter:description', content: 'Look like Laravel, Run at Rust Speed. Batteries-included web framework untuk Rust.' }],
+    ['meta', { name: 'twitter:title', content: 'Pakem Framework — Productivity · Performance · Safety · Simplicity' }],
+    ['meta', { name: 'twitter:description', content: 'Native Rust fullstack web framework. Productivity, Performance, Safety, Simplicity.' }],
     ['meta', { name: 'twitter:image', content: 'https://pakem.my.id/og-image.png' }],
 
     // GEO & AI Search Engine Friendly Meta Tags
@@ -61,7 +61,7 @@ export default defineConfig({
             '@id': 'https://pakem.my.id/#website',
             'url': 'https://pakem.my.id/',
             'name': 'Pakem Framework',
-            'description': 'Look like Laravel, Run at Rust Speed. Batteries-included web framework for Rust.',
+            'description': 'Productivity · Performance · Safety · Simplicity. Native Rust fullstack web framework.',
             'publisher': {
               '@id': 'https://pakem.my.id/#organization'
             },
@@ -85,9 +85,9 @@ export default defineConfig({
             'operatingSystem': 'Linux, macOS, Windows',
             'applicationCategory': 'DeveloperApplication',
             'programmingLanguage': 'Rust',
-            'softwareVersion': '1.0.5',
+            'softwareVersion': '1.2.1',
             'license': 'https://opensource.org/licenses/MIT',
-            'description': 'Look like Laravel, Run at Rust Speed. Menenun mahakarya perangkat lunak modern dengan ketelitian canting dan kekuatan pakem berkecepatan Rust.',
+            'description': 'Productivity · Performance · Safety · Simplicity. Menenun mahakarya perangkat lunak modern dengan ketelitian canting dan kekuatan pakem berkecepatan native Rust.',
             'url': 'https://pakem.my.id/',
             'downloadUrl': 'https://crates.io/crates/pakem',
             'author': {

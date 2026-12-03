@@ -3,8 +3,8 @@ layout: home
 
 hero:
   name: "Pakem Framework"
-  text: "Look like Laravel, Run at Rust Speed."
-  tagline: "Batteries-included web framework untuk Rust. Hadirkan keindahan sintaks Laravel, nol drama JavaScript runtime, dan keamanan enterprise tanpa kompromi."
+  text: "Productivity · Performance · Safety · Simplicity"
+  tagline: "Native Rust fullstack web framework. Mengadopsi filosofi produktivitas tinggi dengan desain native Rust, berpegang pada pakem yang konsisten dan canting sebagai alat ekspresi karya."
   image:
     src: /logo.svg
     alt: Pakem Framework Logo
@@ -20,18 +20,18 @@ hero:
       link: "/16_benchmark_dan_performance_whitepaper"
 
 features:
+  - icon: 🚀
+    title: Productivity
+    details: Membangun aplikasi lebih cepat tanpa boilerplate berlebihan melalui Unified Request bundle, Typed Extractors, pakem-orm, AST Blade, dan Canting CLI.
   - icon: ⚡
-    title: Raw Rust Speed
-    details: Dibangun di atas Tokio Async Runtime dan Axum 0.8. Mencapai ~61.390 RPS (mode minimal) dan ~7.365 RPS (full-stack + SQLite) dengan latensi 1–8 ms.
-  - icon: 🎨
-    title: Laravel Elegance
-    details: Ucapkan selamat tinggal pada boilerplate berbelit-belit. Nikmati Unified Request bundle, Typed Extractors (ExtractDb), Fluent ORM, dan Native Blade templating.
+    title: Performance
+    details: Optimasi berbasis benchmark — compile-time SQL, cache cerdas, efficient AST rendering, hingga 124.600+ RPS (Router::serve_minimal) & zero-overhead ORM.
   - icon: 🛡️
-    title: Enterprise Safety & Panic Recovery
-    details: Dilindungi oleh panic recovery best-effort (catch_unwind), Anti Brute-Force lockout, Granular RBAC (@can, @role), dan audit log untuk kontrol kepatuhan (seperti ISO 27001).
-  - icon: 🔋
-    title: Batteries-Included
-    details: "Semua kebutuhan web backend sudah terpasang rapi: Router, Migrasi SQLx, WebSocket Echo, Asynchronous Queue Workers, Cron Scheduler, dan Artisan-like CLI."
+    title: Safety
+    details: Keamanan memori Rust dipadukan dengan panic recovery (catch_unwind), RBAC router middleware (.auth, .permission), parameterized SQL, dan template aman UTF-8.
+  - icon: ✨
+    title: Simplicity
+    details: API yang mudah dipahami, konvensi yang konsisten (Pakem), serta tooling Canting untuk menorehkan struktur aplikasi secara presisi.
   - icon: 🌟
     title: Pakem Aurora Starter Kit
     details: Starter kit autentikasi & dashboard elegan dengan Pure Native Blade + Tailwind CSS. Zero JS runtime bloat dengan rendering HTML server-side instan.
@@ -52,9 +52,9 @@ use pakem::prelude::*;
 
 // Satu parameter tunggal, bersih, dan ekspresif!
 pub async fn index(req: Request) -> impl IntoResponse {
-    let users = User::query(req.db())
-        .where_eq("is_active", true)
-        .order_by("created_at", "DESC")
+    let users = User::native(req.db())
+        .where_col(User::IS_ACTIVE.eq(true))
+        .order_col(User::CREATED_AT.desc())
         .get()
         .await
         .unwrap_or_default();
@@ -64,28 +64,6 @@ pub async fn index(req: Request) -> impl IntoResponse {
         .with("users", users)
         .render(req)
         .await
-}
-```
-
-```php [🐘 Laravel (PHP)]
-namespace App\Http\Controllers;
-
-use App\Models\User;
-use Illuminate\Http\Request;
-
-class UserController extends Controller
-{
-    public function index(Request $request)
-    {
-        $users = User::where('is_active', true)
-            ->orderBy('created_at', 'desc')
-            ->get();
-
-        return view('users.index', [
-            'title' => 'Daftar Pengguna',
-            'users' => $users,
-        ]);
-    }
 }
 ```
 

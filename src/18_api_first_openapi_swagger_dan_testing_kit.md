@@ -1,13 +1,13 @@
 # 🚀 Modul 18: API-First Suite, OpenAPI v3, Swagger UI & Fluent Testing Kit
 
 > **Filosofi Desain Pakem:**  
-> *"Look like Laravel, Run at Rust Speed. Dokumentasi RESTful API terstandarisasi otomatis tanpa boilerplate, dan pengalaman pengujian HTTP in-memory yang seindah Laravel."*
+> *"Productivity · Performance · Safety · Simplicity — Dokumentasi RESTful API terstandarisasi otomatis tanpa boilerplate, dengan pengujian HTTP in-memory yang ringkas."*
 
 Pakem Framework v0.8.0 menghadirkan **API-First Suite & Testing Ergonomics** yang mengubah cara pengembang membangun dan menguji backend REST API di Rust:
 1. **Route Metadata & OpenAPI v3 Auto-Generation**: Tambahkan metadata ekspresif langsung pada method chaining router Pakem (`.summary()`, `.description()`, `.tag()`, `.deprecated()`).
 2. **Built-in Swagger UI Endpoint**: Cukup panggil `.swagger_ui("/docs", ...)` pada router, maka visualisasi interaktif Swagger UI siap digunakan di browser.
-3. **CLI Exporter**: Perintah Artisan bawaan `canting route:openapi` dan `canting export:postman` untuk ekspor instan ke CI/CD maupun Postman/Insomnia.
-4. **Fluent HTTP Testing Assertion Kit (`pakem::testing::*`)**: Engine pengujian in-memory tanpa overhead jaringan TCP yang menyediakan 20+ assertion fluen ala Laravel (`assert_status`, `assert_json_path`, `assert_database_has`, dll).
+3. **CLI Exporter**: Perintah `canting route:openapi` dan `canting export:postman` untuk ekspor instan ke CI/CD maupun Postman/Insomnia.
+4. **Fluent HTTP Testing Assertion Kit (`pakem::testing::*`)**: Engine pengujian in-memory tanpa overhead jaringan TCP yang menyediakan 20+ assertion fluen (`assert_status`, `assert_json_path`, `assert_database_has`, dll).
 
 ---
 

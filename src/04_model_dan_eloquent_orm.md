@@ -1,6 +1,6 @@
 # 📘 Modul 04: Model & Eloquent ORM
 
-Pakem menghadirkan **Human ORM** murni bergaya Laravel Eloquent di atas Rust. Menggabungkan kemudahan sintaks *Active Record* dengan kecepatan *zero-cost abstraction* dan *type-safety* Rust.
+Pakem menghadirkan **Pakem ORM (`pakem-orm`)** — async ORM native Rust dengan typed columns, *zero-cost abstraction*, dan *type-safety* penuh.
 
 ---
 

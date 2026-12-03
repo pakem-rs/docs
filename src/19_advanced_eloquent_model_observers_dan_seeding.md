@@ -1,8 +1,8 @@
 # 🌿 Modul 19 — Advanced Eloquent ORM, Model Lifecycle Observers & Seeding Suite
 
-> *"Look like Laravel, Run at Rust Speed. Menghadirkan kecantikan Eloquent ORM Laravel dengan kecepatan raw Tokio & Axum tanpa overhead."*
+> *"Productivity · Performance · Safety · Simplicity — Menghadirkan Model Lifecycle, Observers, dan Seeding native di atas Tokio & Axum tanpa overhead."*
 
-Selamat datang di **Modul 19 Dokumentasi Resmi Pakem Framework**! Pada modul ini, kita akan mempelajari serangkaian fitur tingkat lanjut dari Eloquent ORM Pakem:
+Selamat datang di **Modul 19 Dokumentasi Resmi Pakem Framework**! Pada modul ini, kita akan mempelajari serangkaian fitur tingkat lanjut dari **Pakem ORM**:
 1. **Model Lifecycle Events & Observers (`ModelLifecycle` & `Observer<T>`)**
 2. **Auto Slug Generator & Unique Collision Resolver (`AutoSlug`)**
 3. **Auto Password Hashing Idempotent (`AutoHash`)**
