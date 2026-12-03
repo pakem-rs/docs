@@ -130,6 +130,7 @@ export default defineConfig({
 
     nav: [
       { text: 'Panduan Awal', link: '/01_instalasi_dan_persyaratan' },
+      { text: 'Examples', link: '/26_tutorial_contact_manager' },
       { text: 'Aurora Starter Kit', link: '/14_pakem_aurora_starter_kit' },
       { text: 'Enterprise Security', link: '/15_enterprise_security_dan_zero_panic' },
       { text: 'Whitepaper Benchmark', link: '/16_benchmark_dan_performance_whitepaper' },
@@ -142,7 +143,7 @@ export default defineConfig({
           { text: 'Pakem Telescope', link: '/11_observabilitas_dan_telescope' },
         ]
       },
-      { text: 'v1.0.5', link: 'https://github.com/pakem-rs/framework/releases' }
+      { text: 'v1.2.6', link: 'https://github.com/pakem-rs/framework/releases' }
     ],
 
     sidebar: [
@@ -208,6 +209,12 @@ export default defineConfig({
         text: '🧬 Polyglot System Cloning',
         items: [
           { text: '25. Polyglot System Cloning Suite', link: '/25_polyglot_system_cloning' },
+        ]
+      },
+      {
+        text: '📘 Examples & Tutorial Proyek',
+        items: [
+          { text: '26. KontakManajer (Auth + Forms + Upload)', link: '/26_tutorial_contact_manager' },
         ]
       },
       {
