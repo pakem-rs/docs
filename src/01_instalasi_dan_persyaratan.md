@@ -167,13 +167,17 @@ DB_PASSWORD=secret
 
 ### D. Microsoft SQL Server (MSSQL)
 ```env
-DB_CONNECTION=sqlsrv
-DB_HOST=127.0.0.1
-DB_PORT=1433
-DB_DATABASE=my_app
+DB_CONNECTION=mssql
+DB_HOST=192.168.0.205
+DB_PORT=49257
+DB_DATABASE=DBSIMRS
 DB_USERNAME=sa
-DB_PASSWORD=YourPassword123
+DB_PASSWORD=rahasia
+DB_TRUST_CERT=true
+# Opsional: set DANGER_PLAINTEXT untuk SQL Server lama/internal tanpa TLS
+DB_ENCRYPT=DANGER_PLAINTEXT
 ```
+> Anda juga bisa memakai `DB_CONNECTION=sqlsrv` atau `DB_CONNECTION=sqlserver`. Jika `DB_PASSWORD` mengandung karakter khusus (`;` atau `=`), Pakem otomatis membungkusnya dengan aman.
 
 > [!TIP]
 > **Eksplisit `DATABASE_URL` Bersifat Opsional**: Jika variabel `DATABASE_URL` tidak didefinisikan di `.env`, mesin Pakem Framework otomatis merakit koneksi berkecepatan tinggi dari pasangan variabel `DB_*` di atas. Jika `DATABASE_URL` tetap ingin ditulis manual (misalnya untuk penyedia cloud PaaS seperti Supabase/Neon/Railway), Pakem akan memprioritaskannya.
