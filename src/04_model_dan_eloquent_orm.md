@@ -1,6 +1,6 @@
 # 📘 Modul 04: Model & Eloquent ORM
 
-Pakem menghadirkan **Pakem ORM (`pakem-orm`)** — async ORM native Rust dengan typed columns, *zero-cost abstraction*, dan *type-safety* penuh.
+Pakem menghadirkan **Human ORM** murni bergaya Laravel Eloquent di atas Rust. Menggabungkan kemudahan sintaks *Active Record* dengan kecepatan *zero-cost abstraction* dan *type-safety* Rust.
 
 ---
 
@@ -73,7 +73,7 @@ Model di Pakem didefinisikan menggunakan derive macro `#[derive(PakemModel)]` ya
 ```rust
 use pakem::prelude::*;
 
-#[derive(Debug, Serialize, Deserialize, FromRow, Clone, Default, PakemModel)]
+#[derive(Debug, Serialize, Deserialize, Clone, Default, PakemModel)]
 #[table("products")]
 pub struct Product {
     pub id: i64,
@@ -618,7 +618,7 @@ Cukup tambahkan field `deleted_at: Option<String>` pada struct Model Anda:
 
 ```rust
 
-#[derive(Debug, Serialize, Deserialize, FromRow, Clone, Default, PakemModel)]
+#[derive(Debug, Serialize, Deserialize, Clone, Default, PakemModel)]
 
 #[table("products")]
 
@@ -677,51 +677,242 @@ Product::query(req.db()).where_eq("id", 1).delete().await?;
 Product::query(req.db()).where_eq("id", 1).restore().await?;
 
 // 3. Force Delete (Menghapus baris fisik secara permanen dari tabel)
+
 Product::query(req.db()).where_eq("id", 1).force_delete().await?;
+
 ```
 
 ---
 
-## 7. Reverse Engineering & Polyglot Cloning Suite
+## 14. JOIN, Grup Kondisi, Subquery & `Row` Ergonomis (Phase 6)
 
-Canting CLI menyediakan perkakas cerdas untuk mengimpor dan mengkloning skema database maupun logika aplikasi dari sistem lain ke Pakem Framework:
+### A. Fluent JOIN pada `QueryBuilder` & `TableQueryBuilder`
 
-### A. `canting clone:db` (Database Reverse Engineering)
-Memindai database fisik aktif (SQLite, PostgreSQL, MySQL) dan otomatis membangkitkan model Rust lengkap dengan relasi:
+Pakem ORM mendukung `join`, `left_join`, `right_join`, `cross_join`, `join_op`, `on`, `or_on`, `on_value`, dan `join_not_deleted()` dengan auto-qualify kolom tabel utama agar tidak ambigu:
 
-```bash
-# Kloning seluruh skema database aktif
-canting clone:db
-
-# Kloning tabel tertentu dengan RESTful API Controller dan Factory
-canting clone:db --tables users,posts,comments --with-controllers --with-factories
-
-# Mode simulasi tanpa menulis file (pratinjau)
-canting clone:db --dry-run
+```rust
+let rows = req.table("users AS u").await?
+    .select("u.id, u.name, p.title AS post_title")
+    .join("posts AS p", "p.user_id", "u.id")
+    .on_value("p.status", "=", "published")
+    .join_not_deleted()
+    .left_join("profiles AS pr", "pr.user_id", "u.id")
+    .where_eq("status", "active")
+    .order_by_desc("id")
+    .limit(20)
+    .get()
+    .await?;
 ```
 
-**Kemampuan Cerdas:**
-- **Smart Relation Inference**: Otomatis mendeteksi foreign key menjadi `has_many!` dan `belongs_to!`.
-- **Pivot Table Detector**: Tabel junction many-to-many (misal `post_tag`) otomatis diubah menjadi `belongs_to_many!`.
-- **Soft Deletes Detection**: Tabel dengan kolom `deleted_at` otomatis dipasangi penanganan Soft Delete.
+> [!NOTE]
+> `paginate()` pada query dengan `JOIN` otomatis menghitung `COUNT(DISTINCT <tabel>.id)` agar total halaman tidak membengkak. Untuk mutasi (`update`/`delete`), gunakan subquery `where_in_query` sebagai pengganti `JOIN`.
+
+### B. Grup Kondisi, Pencarian Aman & `cursor_paginate`
+
+```rust
+let hasil = Post::query(req.db())
+    .where_eq("status", "published")
+    .where_group(|q| q.contains("title", "100%").or_contains("status", "pub"))
+    .when_some(req.query_val("sort"), |q, s| q.sort_by(&s, "DESC", &["created_at", "views"]))
+    .cursor_paginate("id", None, 20)
+    .await?;
+```
+
+- `contains`, `starts_with`, `ends_with`, dan `search(&["title", "body"], kata)` otomatis meng-escape karakter `%`, `_`, dan `\`.
+- `where_exists`, `where_in_query`, `where_has_where`, `has_count`, `scope`, `sole`, `sum_i64`, `sum_decimal`, dan `lock_for_update` tersedia langsung pada `QueryBuilder`.
+
+### C. Pengambilan Data Ringkas dengan `Row` & `pakem::serde`
+
+`TableQueryBuilder` mengembalikan `Row` (yang melakukan `Deref` ke `serde_json::Value` sehingga `row.get("x")` tetap kompatibel):
+
+```rust
+// Ambil per kolom dengan error yang jelas jika kolom hilang / salah tipe
+let user = req.table("users").await?.where_eq("id", id).first_or_404("User").await?;
+let nama = user.string("name")?;
+let kode = user.text("kode_pegawai")?; // otomatis .trim() untuk CHAR(n)
+
+// Ambil satu nilai langsung
+let email = req.table("users").await?.where_eq("id", id)
+    .value_string("email").await?.or_404("User")?;
+
+// Atau langsung ke struct DTO dengan helper serde
+#[derive(Deserialize)]
+struct UserPegawai {
+    id: i64,
+    name: String,
+    #[serde(deserialize_with = "pakem::serde::trim")]
+    kode_pegawai: String,
+}
+
+let dto: UserPegawai = req.table("users AS u").await?
+    .select("u.id, u.name, pr.kode_pegawai")
+    .join("profiles AS pr", "pr.user_id", "u.id")
+    .where_eq("u.id", id)
+    .first_as().await?.or_404("User")?;
+```
 
 ---
 
-### B. `canting clone:api` (OpenAPI & Swagger Cloner — .NET / Golang / Java)
-Mengkloning kontrak RESTful API dari ekosistem **ASP.NET Core (.NET)**, **Golang (Gin/Fiber)**, maupun **Spring Boot** ke Pakem:
+## 15. Native MSSQL, BLOB/Lazy, `Expr`/`Ident`, `DB::raw`, T-SQL, & Helper Gambar (Phase 7)
 
-```bash
-# Kloning kontrak API dari URL endpoint Swagger langsung
-canting clone:api https://api.example.com/swagger/v1/swagger.json --with-controllers
+### A. `Model::native(req.db())` & Typed Columns (`Column::cast`)
 
-# Kloning dari file lokal OpenAPI
-canting clone:api ./openapi.json --dto-only
+Selain `Model::query(req.db())`, tersedia jalur eksekusi **Full Native Pool** (`MySqlPool`, `PgPool`, `SqlitePool`, `tokio-postgres` via `pg-fast`, dan **MSSQL `bb8-tiberius`** pure-Rust TDS 7.3+) pada `Model::query(req.db())` maupun `Model::native(req.db())` dengan dekode lenient untuk `u64`, `u32`, `Decimal`, `NaiveDate`, `NaiveDateTime`, `DateTime<Utc>`, `serde_json::Value`, `Vec<u8>`, serta kolom MySQL `DATE`/`TIME`/`DATETIME`/`TIMESTAMP`/`BIGINT UNSIGNED` tanpa error `sqlx::Any`:
+
+```rust
+let pegawai = Pegawai::native(req.db())
+    .where_col(Pegawai::KD_PEGAWAI.cast("VARCHAR(50)").eq(kode))
+    .order_col(Pegawai::ID.desc())
+    .first()
+    .await?;
 ```
 
-**Kemampuan Otomatis:**
-- **DTO Model Generator**: Menghasilkan Struct Rust DTO bertipe kuat dengan derive `#[derive(Serialize, Deserialize)]` di `src/app/dto/`.
-- **API Routes**: Otomatis menghasilkan pemetaan rute lengkap di `routes/api.rs`.
-- **API Controllers**: Membangkitkan controller handlers yang mengembalikan standar `PakemResult`.
+- **Kolom Bertipe**: `eq`, `ne`, `gt`, `gte`, `lt`, `lte`, `like`, `is_null`, `is_not_null`, `asc`, `desc`, dan `cast("VARCHAR(50)")` (divalidasi terhadap whitelist `SqlType`: `VARCHAR`, `NVARCHAR`, `CHAR`, `INT`, `BIGINT`, `DECIMAL`, `DATE`, `DATETIME`, `DATETIME2`, `BIT`, `FLOAT`).
+- **Identifier 1–4 Bagian**: Mendukung `col`, `tabel.col`, `dbo.tabel` / `dbo.tabel.col`, hingga `db.dbo.tabel.col` (khusus MSSQL), termasuk quoting `[...]`, `"..."`, dan `` `...` ``.
+
+### B. BLOB (`Option<Vec<u8>>`) & Kolom `#[pakem(lazy)]`
+
+Tandai kolom biner besar (seperti foto atau dokumen `VARBINARY(MAX)` / `IMAGE` / `BYTEA` / `BLOB`) dengan `#[pakem(lazy)]` agar tidak ikut di-`SELECT` pada query daftar:
+
+```rust
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PakemModel)]
+#[table("dbo.pegawai")]
+pub struct Pegawai {
+    #[primary_key]
+    pub id: i64,
+    pub kd_pegawai: String,
+    pub nama: String,
+    #[pakem(lazy)]
+    pub foto: Option<Vec<u8>>, // Tidak ikut dalam SELECT bawaan
+}
+
+// Ambil satu kolom BLOB secara bertipe tanpa SQL mentah
+let foto: Option<Vec<u8>> = Pegawai::native(req.db())
+    .where_col(Pegawai::KD_PEGAWAI.cast("VARCHAR(50)").eq(kode))
+    .value(Pegawai::FOTO)
+    .await?
+    .filter(|b| !b.is_empty());
+
+// Cek ukuran byte BLOB (DATALENGTH di MSSQL / OCTET_LENGTH di PG & MySQL / LENGTH di SQLite)
+let ukuran: Option<i64> = Pegawai::native(req.db())
+    .where_col(Pegawai::KD_PEGAWAI.eq(kode))
+    .blob_len(Pegawai::FOTO)
+    .await?;
+```
+
+Untuk hasil dinamis `Row` (`req.table(...)` atau `DB::raw`), gunakan:
+- `row.bytes("foto")?` (`Result<Vec<u8>, sqlx::Error>`) — otomatis mendecode baik array byte JSON maupun string Base64 (termasuk dari `mssql_adapter::try_row_to_json`).
+- `row.opt_bytes("foto")?` (`Result<Option<Vec<u8>>, sqlx::Error>`).
+- `row.base64("foto")?` (`Result<String, sqlx::Error>`).
+
+### C. Ekspresi Aman (`Expr`) & `string_agg`
+
+Gunakan builder ekspresi `pakem::prelude::*` (`col`, `val`, `cast`, `rtrim`, `ltrim`, `trim`, `upper`, `lower`, `coalesce`, `len`, `substr`, `concat`, `string_agg`):
+
+```rust
+let laporan = Pegawai::query(req.db())
+    .select_expr(string_agg(Pegawai::NAMA, ", "), Some("daftar_nama"))
+    .group_by("dept")
+    .get()
+    .await?;
+// MSSQL/Postgres: STRING_AGG(pegawai.nama, ?) AS [daftar_nama] / "daftar_nama"
+// MySQL: GROUP_CONCAT(pegawai.nama SEPARATOR ?)
+// SQLite: GROUP_CONCAT(pegawai.nama, ?)
+```
+
+### D. Query Mentah Berparameter (`DB::raw`, `DB::exec`, `DB::proc`) & `TableQueryBuilder` Lanjutan
+
+Jika membutuhkan SQL mentah, **jangan merakit SQL dengan `format!`**. `DB::raw` dan `DB::exec` menerima `&str` / `String` berparameter (`?`) dan otomatis mengonversi placeholder `?` menjadi `@P1, @P2` (MSSQL) atau `$1, $2` (PostgreSQL) **hanya di luar** literal string `'...'`, identifier kutip, dan komentar `--` / `/* ... */`:
+
+```rust
+// SELECT multi-baris, 1 baris, DTO, atau skalar (termasuk BLOB)
+let rows = DB::raw(req.db(), "SELECT TOP 10 kd_pegawai, nama FROM dbo.pegawai WHERE dept = ?", ["IT"])
+    .get().await?;
+let nama = DB::raw(req.db(), "SELECT nama FROM dbo.pegawai WHERE kd_pegawai = ?", [kode])
+    .value_string().await?;
+let total = DB::raw(req.db(), "SELECT COUNT(*) FROM dbo.pegawai", ())
+    .value_int().await?;
+let foto = DB::raw(req.db(), "SELECT foto FROM dbo.pegawai WHERE kd_pegawai = ?", [kode])
+    .value_bytes().await?;
+
+// Mutasi berparameter
+let affected = DB::exec(req.db(), "UPDATE dbo.pegawai SET nama = ? WHERE kd_pegawai = ?", [nama_baru, kode]).await?;
+
+// Stored Procedure
+let hasil_sp = DB::proc(req.db(), "dbo.sp_rekap_gaji", [2026i64, 12i64]).await?;
+```
+
+> [!IMPORTANT]
+> `mssql_adapter::query_first` dan `query_first_params` kini berstatus `#[deprecated(note = "gunakan DB::raw")]`. Selalu gunakan `Model::native`, `Model::query`, atau `DB::raw` berparameter.
+
+Pada `req.table(...)` / `TableQueryBuilder`, tersedia juga:
+- Multi-kolom `.order_by(col, dir)` (berantai tanpa menimpa urutan sebelumnya).
+- `.where_op`, `.or_where`, `.or_where_eq`, `.or_where_ne`, `.or_where_like`, `.or_where_gt`, `.or_where_gte`, `.or_where_lt`, `.or_where_lte`, `.or_where_null`, `.or_where_not_null`, `.or_where_group(|g| ...)`, `.where_raw(sql, binds)`, `.or_where_raw(sql, binds)`, serta `.where_date` / `.where_year` / `.where_month` (dan varian `.or_where_*`).
+- Pada **MSSQL (SQL Server 2012+)**: `.limit(n)` otomatis menghasilkan `SELECT TOP (n) ...` (dan `ORDER BY (SELECT NULL) OFFSET ... ROWS FETCH NEXT ... ROWS ONLY` saat memakai `.offset(...)`), dan filter `TableQueryBuilder` menerima `V: Into<Value>` agar string numerik (seperti `"123456"`) tetap di-bind sebagai `NVARCHAR` tanpa memicu error `8114` (`nvarchar` to `bigint`).
+
+### E. Fitur T-SQL (`top`, `table_hint`, `with_cte`, `outer_apply_sub`, `cross_apply_sub`)
+
+```rust
+let sub_aktif = Pegawai::query(req.db()).where_eq("is_active", true);
+let sub_terbaru = Absensi::query(req.db()).top(1).order_col(Absensi::ID.desc());
+
+let data = Pegawai::query(req.db())
+    .with_cte("pegawai_aktif", sub_aktif)
+    .table_hint("NOLOCK") // Whitelist: NOLOCK, READPAST, UPDLOCK, ROWLOCK, HOLDLOCK, NOWAIT
+    .outer_apply_sub(sub_terbaru, "absen_terakhir")
+    .top(25)
+    .get()
+    .await?;
+```
+
+### F. Helper Gambar & Penerimaan `preview_avatar`
+
+Crate `pakem` menyediakan helper media di `pakem::prelude::*` (`sniff_mime`, `data_url`, `strip_ole_header` untuk memotong header OLE warisan Delphi/VB/Access) serta `req.image(bytes)` yang otomatis mengisi header `Content-Type`, `ETag`, dan `Cache-Control`:
+
+```rust
+pub async fn preview_avatar(req: Request) -> PakemResult {
+    let identifier = req.query_val("identifier").unwrap_or_default();
+    let identifier = identifier.trim();
+    if identifier.is_empty() {
+        return req.ok(json!({ "found": false, "name": null, "avatar_data_url": null }));
+    }
+
+    let Some(user) = User::find_by_identifier(req.db(), identifier).await? else {
+        return req.ok(json!({ "found": false, "name": null, "avatar_data_url": null }));
+    };
+
+    let kode = user.kode_pegawai.trim();
+    let foto: Option<Vec<u8>> = if kode.is_empty() {
+        None
+    } else {
+        Pegawai::native(req.db())
+            .where_col(Pegawai::KD_PEGAWAI.cast("VARCHAR(50)").eq(kode))
+            .value(Pegawai::FOTO)
+            .await?
+            .filter(|b| !b.is_empty())
+    };
+
+    req.ok(json!({
+        "found": true,
+        "name": user.name,
+        "avatar_data_url": foto.map(|b| data_url(&b)),
+    }))
+}
+
+// Atau langsung sajikan sebagai response gambar biner dengan ETag & Cache-Control:
+pub async fn avatar_image(req: Request) -> PakemResult {
+    let kode = req.query_val("kode").unwrap_or_default();
+    let Some(bytes) = Pegawai::native(req.db())
+        .where_col(Pegawai::KD_PEGAWAI.eq(kode.trim()))
+        .value(Pegawai::FOTO)
+        .await?
+        .filter(|b| !b.is_empty())
+    else {
+        return req.not_found("Foto tidak ditemukan");
+    };
+    req.image(bytes)
+}
+```
 
 ---
 
