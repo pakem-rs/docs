@@ -1,268 +1,268 @@
-# 📘 Modul 03: Controller & Request Handling
+# 📘 Modul 03: Controller Bersih, Request, Service & Piagam Kesederhanaan
 
-Controller bertanggung jawab menerima request dari client, memanggil model atau service untuk memproses logika bisnis, dan mengembalikan hasil dalam bentuk halaman HTML (View) atau format JSON (API).
+> 🌐 **Language / Bahasa:** [Bahasa Indonesia](./03_controller_dan_request.md) · [English](./en/03_controller_dan_request.md)
 
-Di Pakem Framework, Controller dirancang dengan filosofi **Zero Boilerplate**. Anda tidak perlu menuliskan puluhan extractor mentah Axum (`State`, `Path`, `Query`, `Session`, `CsrfToken`, dsb.). Sebagai gantinya, Pakem menyediakan **Unified `Request` Bundle** dan response return type **`impl IntoResponse`** atau **`PakemResult`** yang sangat ekspresif, bersih, dan mudah dibaca!
+Di **Pakem Phase 9**, Anda menulis kode aplikasi hanya dengan `struct`, `impl`, `async fn`, `.await`, nama tipe, dan nama method. Semua kerumitan Rust—generic `<>`, referensi `&`, closure `|x|`, lifetime `'a`, trait bound, turbofish `::<T>`, hingga lapisan extractor Axum—ditangani otomatis di *core* framework.
+
+```text
+Request DTO  ──►  Controller  ──►  Service  ──►  Repository  ──►  Model
+(#[request])      (#[controller])  (#[service])  (#[repository])  (PakemModel)
+```
+
+| Lapis | Tugas Utama | Letak Berkas |
+| --- | --- | --- |
+| **Request & Filter** | Validasi input deklaratif (`#[rules]`) & filter kueri URL (`#[filter]`) | `src/app/requests/`, `src/app/filters/` |
+| **Controller** | Menerima rute & parameter bersih, memanggil service, mengembalikan `Reply` | `src/app/controllers/` |
+| **Service** | Logika bisnis, transaksi otomatis (`#[transactional]`), dan audit (`#[audit]`) | `src/app/services/` |
+| **Repository** | Kueri terstruktur dengan daftar putih kolom & paginasi | `src/app/repositories/` |
+| **Middleware & Provider** | Cegatan rute (`#[middleware]`) & inisialisasi aplikasi (`#[provider]`) | `src/app/middleware/`, `src/app/providers/` |
 
 ---
 
-## 1. Membuat Controller (`canting make:controller`)
+## 1. Rust dalam 10 Kata (Untuk Pengguna Baru)
 
-Gunakan CLI Pakem untuk membuat controller baru:
+Anda tidak perlu menguasai seluruh buku Rust untuk mulai produktif di Pakem. Cukup kenali 10 kata kunci ini:
+
+1. `struct` — cetakan data (seperti *class* tanpa method).
+2. `impl` — blok tempat menulis fungsi milik sebuah `struct`.
+3. `pub` — bisa dipanggil dari berkas lain.
+4. `fn` — deklarasi fungsi.
+5. `async` — fungsi bisa menunggu proses I/O (database/jaringan).
+6. `.await` — menunggu hasil proses `async` sampai selesai.
+7. `let` — membuat variabel baru.
+8. `String` / `i64` / `bool` — tipe teks, angka bulat, dan benar/salah.
+9. `Option` — nilai yang boleh kosong (`Some(x)` atau `None`).
+10. `use` — mengimpor alat; di kode aplikasi cukup 1 baris `use crate::app::prelude::*;`.
+
+---
+
+## 2. Scaffolding Kilat dengan `canting`
 
 ```bash
-canting make:controller DashboardController
+canting make:crud Post
 ```
-Perintah ini akan membuat file `src/app/controllers/dashboard_controller.rs` dan otomatis mendaftarkannya ke dalam `src/app/controllers/mod.rs`.
+
+Atau buat per komponen:
+
+```bash
+canting make:request CreatePost
+canting make:filter PostFilter
+canting make:service PostService
+canting make:controller PostController
+canting make:middleware AuthMiddleware
+```
+
+Semua hasil generator sudah mematuhi **Piagam Kesederhanaan Pakem** dan lolos `canting lint` tanpa peringatan.
 
 ---
 
-## 2. Controller Halaman Web (View Rendering)
+## 3. Clean Controller (`#[controller]`)
 
-Berikut adalah contoh penulisan controller standar produksi di Pakem. Perhatikan betapa bersih dan elegannya kode tanpa boilerplate:
+Controller ditulis sebagai `impl` biasa dengan atribut rute (`#[get]`, `#[post]`, `#[put]`, `#[delete]`, `#[patch]`) dan tipe kembalian `Reply`:
 
 ```rust
-use pakem::prelude::*;
-use axum::response::IntoResponse;
-use crate::app::models::user::User;
+// src/app/controllers/post_controller.rs
+use crate::app::prelude::*;
 
-pub struct DashboardController;
+/// Mengelola endpoint artikel.
+#[controller("/posts")]
+impl PostController {
+    /// Daftar artikel berfilter dan berpaginasi.
+    #[get("/")]
+    pub async fn index(filter: PostFilter) -> Reply {
+        PostRepository::search(filter).await
+    }
 
-impl DashboardController {
-    /// GET /dashboard
-    /// Menggunakan Request bundle untuk akses instan ke State, DB, Session, dan User.
-    pub async fn index(req: Request) -> impl IntoResponse {
-        // Karena route ini dilindungi auth middleware, req.user dijamin berisi data user
-        let user = req.user.clone().expect("Unauthorized access to dashboard");
+    /// Menampilkan satu artikel berdasarkan parameter `{post}` (otomatis 404 bila tidak ada).
+    #[get("/{post}")]
+    pub async fn show(post: Post) -> Reply {
+        post
+    }
 
-        // 🔥 EAGER LOADING IN ACTION (N+1 Solution)
-        // Mengambil semua user beserta relasi post mereka dalam 2 query SQL optimal
-        let users = User::query(req.db())
-            .with("posts")
-            .get()
-            .await
-            .unwrap_or_default();
+    /// Menyimpan artikel baru dengan status HTTP 201 dan otorisasi.
+    #[post("/", status = 201)]
+    #[authorize("posts.create")]
+    pub async fn store(form: CreatePost) -> Reply {
+        PostService::publish(form).await
+    }
 
-        // Merender template Blade — Bersih, Human-Readable, Tanpa Tanda '&'
-        View::make("dashboard.index")
-            .with("title", "Dashboard — Pakem")
-            .with("user_id", user.sub.clone())
-            .with("email", user.email.clone())
-            .with("role", user.role.clone())
-            .with("user", user)
-            .with("users", users)
-            .render(req)
-            .await
+    /// Menghapus artikel dengan pemeriksaan izin sebelum query binding.
+    #[delete("/{post}")]
+    #[authorize("posts.delete")]
+    pub async fn destroy(post: Post) -> Reply {
+        PostService::remove(post).await
     }
 }
 ```
 
-> 💡 **Tips:** Anda juga dapat menggunakan shortcut `req.view("dashboard.index")` yang ekuivalen dengan `View::make("dashboard.index")`:
-> ```rust
-> req.view("dashboard.index")
->     .with("title", "Dashboard — Pakem")
->     .render(&req)
->     .await
-> ```
+### Cara Kerja di Balik Layar
+- **Konteks Ambient (`Ctx`)**: Anda dapat mengakses `db()`, `user()`, `view(...)`, `redirect(...)`, `back()`, dan `flash(...)` langsung tanpa meneruskan `req` atau `&db`.
+- **Route-Model Binding**: Parameter `post: Post` otomatis dicari ke database berdasarkan `{post}` di path. Jika tidak ditemukan, framework langsung mengembalikan HTTP 404.
+- **Otorisasi Berlapis**: `#[authorize("posts.delete")]` dievaluasi **sebelum** query route-model binding sehingga tidak membocorkan apakah ID ada/tidak kepada pengguna tanpa izin (HTTP 403). Untuk pengecekan berbasis resource setelah binding, gunakan `#[can("update", post)]`.
+- **Satu Ekspresi Akhir**: Tidak perlu menulis `return` atau membungkus `Ok(...)`; tipe apa pun yang mengimplementasikan `IntoReply` (`String`, `Model`, `Page<T>`, `Resource`, `Redirect`, `View`, `Result<T, E>`) otomatis dikonversi menjadi respons HTTP.
 
 ---
 
-## 3. Anatomi Unified `Request` Bundle
+## 4. Validasi Deklaratif (`#[request]` & `#[rules]`)
 
-Objek `Request` (`pakem::core::request::Request` atau via `pakem::prelude::*`) menyediakan akses langsung ke seluruh konteks aplikasi hanya dengan satu parameter:
+Gunakan `#[request]` dengan atribut `#[rules("...")]` bergaya Laravel:
 
-| Method / Properti | Fungsi | Contoh Penggunaan |
-| :--- | :--- | :--- |
-| `req.db()` | Mengambil referensi pool database (`&DatabasePool`) | `User::all(req.db()).await?` |
-| `req.user` / `req.user()` | Mengambil objek user yang sedang login (`Option<AuthUser>`) | `let uid = req.user.as_ref()?.sub;` |
-| `req.is_authenticated()` | Mengecek apakah pengunjung sudah login | `if req.is_authenticated() { ... }` |
-| `req.is_guest()` | Mengecek apakah pengunjung adalah tamu (belum login) | `if req.is_guest() { ... }` |
-| `req.session` | Mengakses session storage secara langsung | `req.session.insert("cart", cart).await` |
-| `req.session_get<T>(key)` | Mengambil nilai dari session | `let cart: Option<Cart> = req.session_get("cart").await;` |
-| `req.token` | Mengambil token CSRF aktif | `let csrf = req.token.authenticity_token();` |
-| `req.param("id")` | Mengambil path parameter rute (`:id`) | `let id_str = req.param("id");` |
-| `req.id_or_fail()?` | Mengambil `:id` sebagai `i64` (otomatis 400 jika bukan angka) | `let id = req.id_or_fail()?;` |
-| `req.query_val("search")` | Mengambil nilai query parameter URL (`?search=...`) | `let search = req.query_val("search");` |
-| `req.pagination()` | Mengambil tuple `(page, per_page)` dari URL (`?page=1&per_page=10`) | `let (page, per_page) = req.pagination();` |
-| `req.storage()` | Mengambil instance File Storage Manager | `req.storage().put("avatars/u1.jpg", &bytes)` |
-| `req.redirect("/path")` | Redirect fluen ke URL lain | `req.redirect("/login").go(req).await` |
-| `req.back()` | Redirect kembali ke halaman asal (Referer) | `req.back().go(req).await` |
-
----
-
-## 4. Menangani Form HTML dengan Auto-Validation (`ValidatedForm<T>`)
-
-Ketika menangani form web konvensional, Pakem menyediakan `ValidatedForm<T>` yang bekerja persis seperti validasi form di Laravel:
-
-1. Jika validasi **berhasil**, payload langsung siap digunakan.
-2. Jika validasi **gagal**, Pakem secara otomatis:
-   - Me-redirect user kembali ke halaman form sebelumnya (`Referer`).
-   - Menyimpan seluruh pesan error ke dalam Session Flash `_errors`.
-   - Menyimpan input lama ke dalam Session Flash `_old` (sehingga form tidak kosong kembali).
-
-### A. Definisi Request DTO (`src/app/requests/create_post_request.rs`)
 ```rust
-use serde::{Deserialize, Serialize};
-use validator::Validate;
+// src/app/requests/post_request.rs
+use crate::app::prelude::*;
 
-#[derive(Debug, Deserialize, Serialize, Validate, Clone)]
-pub struct CreatePostRequest {
-    #[validate(length(min = 5, message = "Judul postingan minimal 5 karakter"))]
+/// Input pembuatan artikel baru.
+#[request]
+#[authorize("posts.create")]
+pub struct CreatePost {
+    #[rules("required|min:5|max:100")]
     pub title: String,
 
-    #[validate(length(min = 20, message = "Konten artikel minimal 20 karakter"))]
+    #[rules("required|min:20")]
     pub content: String,
+
+    #[rules("nullable|exists:categories,id")]
+    pub category_id: Option<i64>,
 }
 ```
 
-### B. Controller Handler
+| Aturan | Keterangan |
+| --- | --- |
+| `required` | Wajib diisi dan tidak kosong |
+| `nullable` | Boleh `None` / kosong |
+| `min:N` / `max:N` | Panjang minimum/maksimum string atau nilai angka |
+| `email` / `url` | Format email atau URL valid |
+| `confirmed` | Harus cocok dengan `<field>_confirmation` |
+| `in:a,b,c` | Harus salah satu dari daftar nilai |
+| `unique:tabel,kolom` | Memeriksa keunikan di database (async) |
+| `exists:tabel,kolom` | Memeriksa keberadaan foreign key di database (async) |
+
+Jika validasi gagal:
+- Permintaan API/JSON otomatis menerima **HTTP 422** berformat JSON dengan pesan berbahasa Indonesia.
+- Permintaan form HTML otomatis me-redirect kembali dengan *flash error* dan input lama (*old input*).
+
+---
+
+## 5. Filter URL, Paginasi & Resource (`#[filter]`, `Page`, `Resource`)
+
 ```rust
-use pakem::prelude::*;
-use axum::response::IntoResponse;
-use crate::app::requests::create_post_request::CreatePostRequest;
-use crate::app::models::post::Post;
+// src/app/filters/post_filter.rs
+use crate::app::prelude::*;
 
-pub async fn store(
-    req: Request,
-    ValidatedForm(form): ValidatedForm<CreatePostRequest>,
-) -> impl IntoResponse {
-    let mut post = Post {
-        title: form.title,
-        content: form.content,
-        user_id: req.user.as_ref().map(|u| u.id).unwrap_or(1),
-        ..Default::default()
-    };
-    
-    post.save(req.db()).await.expect("Gagal menyimpan postingan");
+/// Filter daftar artikel dari parameter query URL.
+#[filter]
+pub struct PostFilter {
+    #[filter(op = "like", column = "title")]
+    pub search: Option<String>,
 
-    req.redirect("/posts")
-        .with_success("Postingan berhasil diterbitkan!")
-        .go(req)
-        .await
+    #[filter(op = "eq", column = "category_id")]
+    pub category_id: Option<i64>,
+
+    #[filter(sort, allowed = ["created_at", "title"])]
+    pub sort: Option<String>,
+}
+```
+
+Semua kolom yang diizinkan masuk ke daftar putih (*whitelist*) secara eksplisit sehingga aman dari injeksi nama kolom SQL. Gunakan `Page<T>` untuk paginasi otomatis (`page` & `per_page`) dan `#[derive(Resource)]` untuk membentuk payload JSON respons yang rapi.
+
+---
+
+## 6. Service, Repository, Transaksi & Audit (`#[service]`, `#[repository]`)
+
+```rust
+// src/app/services/post_service.rs
+use crate::app::prelude::*;
+
+/// Layanan bisnis penerbitan artikel.
+#[service]
+impl PostService {
+    /// Menerbitkan artikel dalam transaksi database dan mencatat jejak audit.
+    #[transactional]
+    #[audit("post.publish")]
+    pub async fn publish(form: CreatePost) -> Reply {
+        PostRepository::insert(form).await
+    }
+}
+```
+
+- `#[transactional]`: Otomatis memulai transaksi, `commit` jika `Ok`, `rollback` jika `Err` atau panic, serta mendukung *savepoint* bila dipanggil bersarang.
+- `#[audit("aksi")]`: Mencatat aktor (`user()`), IP, aksi, dan waktu setelah operasi sukses. Field sensitif dapat ditandai agar tidak tercatat.
+- Pemisahan arah dependensi: Service boleh memanggil Repository, tetapi Repository tidak boleh memanggil Service (ditegakkan oleh `canting lint` rule `L011`).
+
+---
+
+## 7. Middleware & Provider Berbasis Fungsi
+
+```rust
+// src/app/middleware/request_logger.rs
+use crate::app::prelude::*;
+
+/// Mencatat waktu pemrosesan setiap request.
+#[middleware]
+pub async fn request_logger(next: Next) -> Reply {
+    next.run().await
+}
+```
+
+```rust
+// src/app/providers/app_provider.rs
+use crate::app::prelude::*;
+
+/// Mendaftarkan service dan konfigurasi awal saat boot.
+#[provider]
+pub async fn register_app() {
+    // Inisialisasi aplikasi
 }
 ```
 
 ---
 
-## 5. Menangani RESTful API dengan `ValidatedJson<T>` & `PakemResult`
+## 8. Tooling Penjaga Kesederhanaan (`canting lint` & `canting check`)
 
-Untuk rute API JSON, handler mengembalikan `PakemResult` (alias untuk `Result<Response, AppError>`). Objek `Request` memiliki serangkaian response helper instan:
+### `canting lint`
+Memeriksa berkas aplikasi terhadap 11 aturan **Piagam Kesederhanaan Pakem** (`L001`–`L011`), di antaranya melarang generic `<>` di kode aplikasi (`L001`), `&` referensi manual (`L002`), closure di controller/service/repository (`L003`), `.unwrap()`/`expect()` (`L004`), `return` di controller (`L005`), `tokio::spawn` langsung (`L006`), `format!` SQL (`L007`), kurangnya komentar doc publik (`L008`), lebih dari satu `?` (`L009`), `use` tambahan selain `prelude::*` (`L010`), dan pelanggaran arah dependensi repository->service (`L011`).
 
+Jika ada kasus khusus yang memang disengaja, tambahkan komentar pengecualian:
 ```rust
-use pakem::prelude::*;
-use crate::app::models::product::Product;
-use crate::app::requests::product_request::CreateProductRequest;
-
-pub struct ApiProductController;
-
-impl ApiProductController {
-    /// GET /api/products — Ambil daftar produk dengan pagination
-    pub async fn index(req: Request) -> PakemResult {
-        let (page, per_page) = req.pagination();
-        let paginator = Product::paginate(req.db(), page, per_page).await?;
-        req.paginate(paginator)
-    }
-
-    /// GET /api/products/:id — Detail satu produk
-    pub async fn show(req: Request) -> PakemResult {
-        let id = req.id_or_fail()?;
-        match Product::find(req.db(), id).await? {
-            Some(product) => req.ok(product),
-            None => req.not_found("Produk tidak ditemukan"),
-        }
-    }
-
-    /// POST /api/products — Validasi otomatis payload JSON & simpan
-    pub async fn store(
-        req: Request,
-        ValidatedJson(payload): ValidatedJson<CreateProductRequest>,
-    ) -> PakemResult {
-        let mut product = Product {
-            name: payload.name,
-            price: payload.price,
-            ..Default::default()
-        };
-        let id = product.save(req.db()).await?;
-        product.id = id;
-
-        req.created_with(product, "Produk berhasil ditambahkan")
-    }
-
-    /// PUT /api/products/:id — Update produk
-    pub async fn update(
-        req: Request,
-        ValidatedJson(payload): ValidatedJson<CreateProductRequest>,
-    ) -> PakemResult {
-        let id = req.id_or_fail()?;
-        let mut product = match Product::find(req.db(), id).await? {
-            Some(p) => p,
-            None => return req.not_found("Produk tidak ditemukan"),
-        };
-
-        product.name = payload.name;
-        product.price = payload.price;
-        product.save(req.db()).await?;
-
-        req.success(product, "Produk berhasil diperbarui")
-    }
-
-    /// DELETE /api/products/:id — Hapus produk
-    pub async fn destroy(req: Request) -> PakemResult {
-        let id = req.id_or_fail()?;
-        if Product::destroy(req.db(), id).await? {
-            req.success(serde_json::json!({ "id": id }), "Produk berhasil dihapus")
-        } else {
-            req.not_found("Produk tidak ditemukan")
-        }
-    }
-}
+// pakem:izinkan(L002) butuh referensi untuk API eksternal
 ```
+Atau atur tingkat keparahan (`error`, `warn`, `info`, `off`) di `canting.toml` pada bagian `[lint]`.
 
-### Ringkasan Helper Respon JSON di `Request`:
-- `req.ok(data)` ➔ HTTP 200 `{ "success": true, "data": ... }`
-- `req.success(data, "Pesan")` ➔ HTTP 200 `{ "success": true, "message": "...", "data": ... }`
-- `req.created_with(data, "Pesan")` ➔ HTTP 201 `{ "success": true, "message": "...", "data": ... }`
-- `req.paginate(paginator)` ➔ HTTP 200 dengan data pagination terstandar
-- `req.not_found("Pesan")` ➔ HTTP 404 `{ "success": false, "error": "..." }`
-- `req.bad_request("Pesan")` ➔ HTTP 400 `{ "success": false, "error": "..." }`
-- `req.unauthorized("Pesan")` ➔ HTTP 401 `{ "success": false, "error": "..." }`
+### `canting check`
+Membungkus `cargo check` dan menerjemahkan error compiler Rust (`E0382`, `E0308`, `E0277`, `E0599`, `E0425`, `E0433`, `E0499`, `E0502`, `E0106`) ke dalam penjelasan berbahasa Indonesia yang mudah dipahami beserta saran perbaikannya.
 
 ---
 
-## 6. Upload Berkas Multipart (`req.storage()`)
+## 9. Naik ke Rust Biasa (Tangga 3 Tingkat)
 
-Pakem mempermudah penanganan berkas unggahan melalui abstraksi storage:
+Pakem tidak mengunci Anda di dalam macro. Kapan pun sebuah handler membutuhkan kendali penuh, Anda dapat naik tingkat secara bertahap:
 
-```rust
-use pakem::prelude::*;
-use axum::extract::Multipart;
+| Tingkat | Kapan Dipakai | Contoh Gaya Kode |
+| --- | --- | --- |
+| **Tingkat 1: Macro Bersih (Phase 9)** | 90% endpoint CRUD, validasi, otorisasi, filter | `#[controller("/posts")]` + `#[get("/")] pub async fn index(filter: PostFilter) -> Reply` |
+| **Tingkat 2: Rust dengan Helper (`Request` / `PakemResult`)** | Handler yang butuh akses header/multipart/query dinamis penuh | `pub async fn index(req: Request) -> PakemResult { req.view("posts.index").render().await }` |
+| **Tingkat 3: Axum & SQLx Langsung (`core/` / `FromContext`)** | Optimasi tingkat rendah, streaming khusus, atau protokol kustom | Extractor Axum langsung atau `DB::raw(db(), sql, binds)` |
 
-pub async fn upload_avatar(req: Request, mut multipart: Multipart) -> PakemResult {
-    while let Some(field) = multipart.next_field().await.map_err(|e| AppError::BadRequest(e.to_string()))? {
-        let name = field.name().unwrap_or("").to_string();
-        if name == "avatar" {
-            let file_name = field.file_name().unwrap_or("avatar.jpg").to_string();
-            let data = field.bytes().await.map_err(|e| AppError::BadRequest(e.to_string()))?;
-
-            // Simpan berkas ke storage/app/public/avatars/
-            let target_path = format!("avatars/{}", file_name);
-            req.storage().put(&target_path, &data)
-                .map_err(|e| AppError::InternalError(format!("Gagal upload: {}", e)))?;
-
-            return req.success(
-                serde_json::json!({ "path": target_path }),
-                "Avatar berhasil diunggah"
-            );
-        }
-    }
-
-    req.bad_request("Field avatar tidak ditemukan dalam form")
-}
-```
+> `#[controller]` tetap mengizinkan `req: Request` sebagai parameter handler jika suatu endpoint membutuhkan jalan keluar (*escape hatch*) ke Tingkat 2.
 
 ---
 
-### Navigasi Modul:
-- **Sebelumnya**: [Modul 02: Routing & Middleware](./02_routing_dan_middleware.md) 
-- **Berikutnya**: [Modul 04: Model & Eloquent ORM](./04_model_dan_eloquent_orm.md) ➔
-- **Kembali ke**: [Daftar Isi Dokumentasi](./README.md)
+## 10. Panduan Migrasi dari Phase 5 ke Phase 9
+
+Gaya Phase 5 (`req: Request -> PakemResult`, `ValidatedForm<T>`, `ValidatedJson<T>`) **tetap didukung penuh** dan tidak dihapus. Anda bisa bermigrasi modul demi modul secara bertahap:
+
+1. **Ubah `use` di controller/request/service** menjadi satu baris:
+   ```rust
+   use crate::app::prelude::*;
+   ```
+2. **Ganti struct `ValidatedForm` / `Validator` manual** menjadi `#[request]` + `#[rules("...")]`.
+3. **Tambahkan `#[controller("/prefix")]`** pada `impl NamaController` dan pindahkan definisi route dari file routes ke atribut `#[get]`, `#[post]`, `#[put]`, `#[delete]`.
+4. **Ganti parameter `req: Request` menjadi parameter langsung**:
+   - `let form: CreatePost = ...` ➔ `form: CreatePost`
+   - `let id = req.id_or_fail()?; let post = Post::find(req.db(), id).await?.or_404("Post")?;` ➔ `post: Post` pada `#[get("/{post}")]`
+   - Return `PakemResult` ➔ `Reply` (kembalikan ekspresi langsung tanpa `Ok(...)`).
+5. **Jalankan pemeriksaan**:
+   ```bash
+   canting lint
+   canting check
+   ```
