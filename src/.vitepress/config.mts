@@ -85,7 +85,7 @@ export default defineConfig({
             'operatingSystem': 'Linux, macOS, Windows',
             'applicationCategory': 'DeveloperApplication',
             'programmingLanguage': 'Rust',
-            'softwareVersion': '1.2.1',
+            'softwareVersion': '1.8.0',
             'license': 'https://opensource.org/licenses/MIT',
             'description': 'Productivity · Performance · Safety · Simplicity. Menenun mahakarya perangkat lunak modern dengan ketelitian canting dan kekuatan pakem berkecepatan native Rust.',
             'url': 'https://pakem.my.id/',
@@ -143,7 +143,7 @@ export default defineConfig({
           { text: 'Pakem Telescope', link: '/11_observabilitas_dan_telescope' },
         ]
       },
-      { text: 'v1.2.6', link: 'https://github.com/pakem-rs/framework/releases' }
+      { text: 'v1.8.0', link: 'https://github.com/pakem-rs/framework/releases' }
     ],
 
     sidebar: [
@@ -160,6 +160,8 @@ export default defineConfig({
           { text: '02. Routing & Middleware', link: '/02_routing_dan_middleware' },
           { text: '03. Controller & Unified Request', link: '/03_controller_dan_request' },
           { text: '05. Native Blade Template Engine', link: '/05_blade_template_engine' },
+          { text: '📖 Buku Resep (PHP / JS → Pakem)', link: '/recipes' },
+          { text: '📚 Kamus Rust & Cheat Sheet', link: '/kamus_dan_cheat_sheet' },
         ]
       },
       {
