@@ -18,6 +18,7 @@ export default defineConfig({
     ['link', { rel: 'image_src', href: 'https://pakem.my.id/og-image.png' }],
     ['link', { rel: 'canonical', href: 'https://pakem.my.id/' }],
     ['meta', { name: 'theme-color', content: '#6366f1' }],
+    ['meta', { name: 'google-site-verification', content: 'wiYUkQzGxhoSv8dkVd84L45ZMVF7fFrQk8Ht5MNYkfw' }],
     ['meta', { name: 'author', content: 'Pakem Framework Core Team' }],
     ['meta', { name: 'keywords', content: 'pakem, pakem framework, rust web framework, axum, tokio, canting cli, indonesian rust framework, high performance web backend, blade rust, orm rust' }],
     ['meta', { name: 'robots', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' }],
@@ -85,7 +86,7 @@ export default defineConfig({
             'operatingSystem': 'Linux, macOS, Windows',
             'applicationCategory': 'DeveloperApplication',
             'programmingLanguage': 'Rust',
-            'softwareVersion': '1.8.0',
+            'softwareVersion': '1.9.0',
             'license': 'https://opensource.org/licenses/MIT',
             'description': 'Productivity · Performance · Safety · Simplicity. Menenun mahakarya perangkat lunak modern dengan ketelitian canting dan kekuatan pakem berkecepatan native Rust.',
             'url': 'https://pakem.my.id/',
@@ -143,7 +144,7 @@ export default defineConfig({
           { text: 'Pakem Telescope', link: '/11_observabilitas_dan_telescope' },
         ]
       },
-      { text: 'v1.8.0', link: 'https://github.com/pakem-rs/framework/releases' }
+      { text: 'v1.9.0', link: 'https://github.com/pakem-rs/framework/releases' }
     ],
 
     sidebar: [
