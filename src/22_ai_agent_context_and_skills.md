@@ -113,3 +113,26 @@ Jangan mengaktifkan mode auto-run penuh pada AI Agent untuk operasi krusial (sep
 
 ### D. Model Lokal untuk Proprietary IP
 Untuk kode rahasia inti atau modul perbankan/finansial yang tidak boleh keluar ke cloud publik, sambungkan IDE Anda ke model lokal (melalui **Ollama** atau **LM Studio**) sehingga inferensi berjalan 100% di mesin internal intranet.
+
+---
+
+## 5. AI-Friendly Manifest (`pakem::manifest` & `canting manifest`)
+
+Mulai `pakem 1.10.0` (`pakem-derive 1.6.0` + `canting 1.6.0`), AI agent dapat membaca peta lengkap route, permission `#[authorize]`, aturan `#[request]`, `#[view_composer]`, dan action/component slot dari **satu file ringkas** tanpa memindai puluhan file sumber:
+
+```bash
+canting manifest             # pakem-manifest.json (minified)
+canting manifest --pretty    # pakem-manifest.json (terformat)
+canting manifest --format md # pakem-manifest.md (tabel 1 baris per item)
+```
+
+Setiap entri dikumpulkan secara zero-alloc (`'static` + `Copy`) lewat `inventory`, disortir deterministik, dan diperiksa integritasnya (`MAN-E001`, `MAN-E002`, `MAN-W002`). Endpoint dev-only `dev_manifest_handler` hanya dikompilasi di `#[cfg(all(debug_assertions, feature = "manifest"))]`.
+
+---
+
+## 6. Opt-In Sandboxed Workflow (`pakem::flow`)
+
+Jika aplikasi memerlukan aturan persetujuan/notifikasi deklaratif yang bisa diperbarui tanpa kompilasi ulang, aktifkan feature `flow` (default **OFF**):
+
+- Gunakan lexer 7-token zero-copy (`lex_flow`), kompilasi startup sekali lewat `compile_flow_file`, dan eksekusi terisolasi dengan `FlowEngine` (`max_steps`, `max_depth`, `timeout`) + `FlowScope` lokal tanpa lock melewati `.await`.
+- Seluruh nilai `${key}` yang diinterpolasi ke pesan melewati `interpolate_plain_escaped` (HTML-escaped, anti-XSS & anti-SQLi), serta hot-reload atomik menjaga `Arc<CompiledFlow>` lama tetap aktif jika file baru gagal divalidasi.

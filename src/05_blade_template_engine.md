@@ -349,4 +349,24 @@ Metode `.render(req).await` (atau `.render(&req).await`) secara otomatis:
 ### Navigasi Modul:
 - **Sebelumnya**: [Modul 04: Model & Eloquent ORM](./04_model_dan_eloquent_orm.md) 
 - **Berikutnya**: [Modul 06: WASM Sandbox & Plugin](./06_wasm_sandbox_dan_plugin.md) ➔
+---
+
+## 11. Static View Guard (`verify_views`), Arena AST & Component Slots (`pakem-blade 1.4.0`)
+
+`pakem-blade` mendukung ekstensi `.blade.rs`, `.blade`, `.blade.php`, dan `.html`, serta memindahkan validasi struktural ke fase **Analyze** saat aplikasi boot (0 ns di request hot-path):
+
+- **Startup View Guard**:
+  ```rust
+  let app = Application::new()
+      .verify_views() // atau .verify_views_dir("resources/views")
+      .with_web(routes::web::router());
+  ```
+  `analyze_dir` memakai `SafeIncludeRoot` (anti path-traversal & symlink escape) dan **3-color DFS**: *diamond include* lolos bersih, sedangkan siklus (`BLADE-E006`), target hilang (`BLADE-E002`), duplikasi `@section` (`BLADE-W001`), dan batas kedalaman (`BLADE-E005`) dilaporkan dengan format `file:line:col`.
+- **Zero-Copy Arena AST & Component Slots (`<x-...>`)**:
+  - Komponen diletakkan di `resources/views/components/<nama>.blade.rs` (atau `.blade`), dapat mendeklarasikan `@props(['title', 'variant' => 'info'])`, serta merender `{!! $slot !!}` dan `{!! $slot_header !!}` / `{!! $slots.header !!}`.
+  - Scope komponen terisolasi dari variabel lokal halaman pemanggil, sedangkan isi `<x-slot:...>` dievaluasi secara lazy di dalam scope pemanggil tanpa alokasi `String` per level dan tetap mematuhi batas `SafeHtml`.
+  - Typo slot (`BLADE-E012`), prop wajib hilang (`BLADE-E011`), dan tag tidak cocok (`BLADE-E020`) dicegat sebelum server menerima trafik.
+
+---
+
 - **Kembali ke**: [Daftar Isi Dokumentasi](./README.md)
