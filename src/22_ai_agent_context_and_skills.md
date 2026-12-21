@@ -118,7 +118,7 @@ Untuk kode rahasia inti atau modul perbankan/finansial yang tidak boleh keluar k
 
 ## 5. AI-Friendly Manifest (`pakem::manifest` & `canting manifest`)
 
-Mulai `pakem 1.10.0` (`pakem-derive 1.6.0` + `canting 1.6.0`), AI agent dapat membaca peta lengkap route, permission `#[authorize]`, aturan `#[request]`, `#[view_composer]`, dan action/component slot dari **satu file ringkas** tanpa memindai puluhan file sumber:
+Mulai `pakem 1.11.0` (`pakem-blade 1.5.0`, `pakem-derive 1.6.0`, `canting 1.6.0`), AI agent dapat membaca peta lengkap route, permission `#[authorize]`, aturan `#[request]`, `#[view_composer]`, komponen Blade (`components/*.blade*`), dan action slot dari **satu file ringkas** tanpa memindai puluhan file sumber:
 
 ```bash
 canting manifest             # pakem-manifest.json (minified)
@@ -126,7 +126,7 @@ canting manifest --pretty    # pakem-manifest.json (terformat)
 canting manifest --format md # pakem-manifest.md (tabel 1 baris per item)
 ```
 
-Setiap entri dikumpulkan secara zero-alloc (`'static` + `Copy`) lewat `inventory`, disortir deterministik, dan diperiksa integritasnya (`MAN-E001`, `MAN-E002`, `MAN-W002`). Endpoint dev-only `dev_manifest_handler` hanya dikompilasi di `#[cfg(all(debug_assertions, feature = "manifest"))]`.
+Setiap entri dikumpulkan secara zero-alloc (`'static` + `Copy`) lewat `pakem_blade::meta::ManifestEntry` (`inventory`), digabung dengan komponen Blade melalui `build_manifest_with_views("resources/views")`, disortir deterministik, dan diperiksa integritasnya (`MAN-E001`, `MAN-E002`, `MAN-W002`). Endpoint dev-only `dev_manifest_handler` hanya dikompilasi di `#[cfg(all(debug_assertions, feature = "manifest"))]`.
 
 ---
 
