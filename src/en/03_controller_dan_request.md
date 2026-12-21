@@ -2,7 +2,7 @@
 
 > 🌐 **Language / Bahasa:** [Bahasa Indonesia](../03_controller_dan_request.md) · [English](./03_controller_dan_request.md)
 
-In **Pakem Phase 9**, application code uses only `struct`, `impl`, `async fn`, `.await`, type names, and method calls. Rust's heavier syntax—generics `<>`, manual `&` references, closures `|x|`, lifetimes `'a`, trait bounds, turbofish `::<T>`, and raw Axum extractors—lives inside the core framework and macro expansions.
+In **Pakem Framework**, application code uses only `struct`, `impl`, `async fn`, `.await`, type names, and method calls. Rust's heavier syntax—generics `<>`, manual `&` references, closures `|x|`, lifetimes `'a`, trait bounds, turbofish `::<T>`, and raw Axum extractors—lives inside the core framework and macro expansions.
 
 ```text
 Request DTO  ──►  Controller     ──►  Service      ──►  Repository      ──►  Model
@@ -226,7 +226,7 @@ Pakem never locks you inside macros. Whenever an endpoint needs lower-level cont
 
 | Level | When to Use | Style |
 | --- | --- | --- |
-| **Level 1: Clean Macros (Phase 9)** | 90% of CRUD, validation, authorization, filtering | `#[controller("/posts")]` + `#[get("/")] pub async fn index(filter: PostFilter) -> Reply` |
+| **Level 1: Clean Macros (Recommended)** | 90% of CRUD, validation, authorization, filtering | `#[controller("/posts")]` + `#[get("/")] pub async fn index(filter: PostFilter) -> Reply` |
 | **Level 2: Helper Rust (`Request` / `PakemResult`)** | Custom headers, multipart uploads, dynamic query inspection | `pub async fn index(req: Request) -> PakemResult { req.view("posts.index").render().await }` |
 | **Level 3: Raw Axum & SQLx (`core/` / `FromContext`)** | Low-level streaming, custom extractors, raw SQL | Direct Axum extractors or `DB::raw(db(), sql, binds)` |
 
@@ -234,9 +234,9 @@ Pakem never locks you inside macros. Whenever an endpoint needs lower-level cont
 
 ---
 
-## 10. Migrating from Phase 5 to Phase 9
+## 10. Migrating from Classic `Request` Handlers to Clean Macros
 
-Phase 5 controllers (`req: Request -> PakemResult`, `ValidatedForm<T>`, `ValidatedJson<T>`) **remain fully supported**. Migrate module by module when ready:
+Classic `Request` handlers (`req: Request -> PakemResult`, `ValidatedForm<T>`, `ValidatedJson<T>`) **remain fully supported**. Migrate module by module when ready:
 
 1. Replace multi-line imports with `use crate::app::prelude::*;`.
 2. Convert `ValidatedForm` / `validator` structs to `#[request]` + `#[rules("...")]`.

@@ -112,7 +112,7 @@ pub async fn show(req: Request) -> PakemResult {
 ## 4. Ownership, Borrowing (`&T`), `Arc`, dan Ergonomi Tanpa `&req`
 
 ### Use Pakem
-Di Pakem Phase 5 (`v1.4.0`), `req.view(...)` dan `req.redirect(...)` menyimpan konteks yang dibutuhkan (`Session`, `AppState`, `CsrfToken`, `Locale`) di dalam builder (`BoundViewBuilder` & `BoundRedirect`), sehingga Anda cukup menulis:
+Di Pakem, `req.view(...)` dan `req.redirect(...)` menyimpan konteks yang dibutuhkan (`Session`, `AppState`, `CsrfToken`, `Locale`) di dalam builder (`BoundViewBuilder` & `BoundRedirect`), sehingga Anda cukup menulis:
 
 ```rust
 pub async fn store(
@@ -197,4 +197,4 @@ Agar Anda melihat bagaimana seluruh bagian Pakem saling terhubung dalam satu apl
 | **Auth & Security** | `Auth`, `AuthUser`, `BruteForceGuard`, RBAC, `SandiAN` | Session & JWT auth, `req.user_or_fail()?`, `req.authorize("izin")?`, bcrypt/argon2, & proteksi CSRF/WAF |
 | **Infra Batteries-Included** | `Storage` (Local/S3), `Cache` (Moka/Redis), `Queue`, `Scheduler`, `Mail`, `Events` | Fasilitas produksi siap pakai langsung dari `req.storage()`, `req.cache()`, `req.dispatch()`, & `req.mail()` |
 | **Ekstensibilitas** | `wasmi` (`@wasm`), `indonesian-script` (`@eval_is`) | Menjalankan plugin WASM terisolasi & skrip bisnis berbahasa Indonesia dengan hot-reload |
-| **Tooling CLI** | `canting` (`new`, `make:crud`, `make:service`, `migrate`, `tinker`, `serve`) | Mempercepat scaffolding kode standar Phase 5, migrasi DB, seeding (`Faker`), & pengembangan lokal |
+| **Tooling CLI** | `canting` (`new`, `make:crud`, `make:service`, `migrate`, `tinker`, `manifest`, `serve`) | Mempercepat scaffolding kode standar MVC, migrasi DB, seeding (`Faker`), ekspor manifest AI, & pengembangan lokal |

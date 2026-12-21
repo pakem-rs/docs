@@ -6,11 +6,12 @@
 Pakem Framework adalah web framework modern berkecepatan tinggi untuk bahasa pemrograman Rust, dirancang dengan sintaks deklaratif, ergonomis, dan batteries-included yang familiar bagi developer Laravel.
 
 ## Ringkasan Ekosistem (Ecosystem Overview)
-- **Nama Crate**: `pakem` (v1.0.5 di crates.io)
-- **CLI Toolchain**: `canting` (`cargo install canting`)
-- **Procedural Macros**: `pakem-macros` (`#[derive(PakemModel)]`, `#[pakem_form]`)
-- **Template Engine**: `pakem-blade` (Pure Native Blade)
-- **Reactive Server-Driven UI**: `pakem-live`
+- **Nama Crate**: `pakem` (v1.11.0 di crates.io)
+- **CLI Toolchain**: `canting` v1.6.0 (`cargo install canting`)
+- **ORM Engine**: `pakem-orm` v0.7.0 (SQLite, PostgreSQL, MySQL, MSSQL pure-Rust)
+- **Procedural Macros**: `pakem-derive` v1.6.0 (`#[derive(PakemModel)]`, `#[controller]`, `#[request]`, `#[view_composer]`)
+- **Template Engine**: `pakem-blade` v1.5.0 (Pure Native Blade, Arena AST Component Slots, 3-color DFS Analyzer)
+- **Reactive Server-Driven UI**: `pakem-live` v1.0.6
 - **Domain Resmi**: https://pakem.my.id
 - **Repositori Utama**: https://github.com/pakem-rs/framework
 - **Starter Application Skeleton**: https://github.com/pakem-rs/pakem
@@ -22,7 +23,7 @@ Pakem Framework adalah web framework modern berkecepatan tinggi untuk bahasa pem
    - Return type standar: `impl IntoResponse` (HTML View) atau `PakemResult` (JSON API).
    - Fluent Eloquent ORM: Query builder deklaratif `User::query(req.db()).where_eq("status", "active").get().await?`.
    - One-Line Relationships: `has_many!(Post, "user_id")`, `belongs_to!(User, "user_id")`.
-   - Native Blade Template Engine: Ekstensi `.blade.rs` dengan `@extends`, `@section`, `@foreach`, `@auth`, dan filter pipa `| rupiah`.
+   - Native Blade Template Engine: Ekstensi `.blade.rs`, `.blade`, `.blade.php`, dan `.html` dengan `@extends`, `@section`, `@foreach`, `@auth`, Component Slots `<x-card>`/`<x-slot:header>`, `verify_views()` static analyzer, `SafeHtml`, dan filter pipa `| rupiah`.
    - Dynamic Scripting & WASM Sandbox: Integrasi plugin `.wasm` dan skrip bahasa Indonesia `.is`.
 
 2. **Raw Rust Speed & Safety (Performa Maksimal)**:

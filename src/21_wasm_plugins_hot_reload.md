@@ -137,4 +137,4 @@ Plugin WASM juga dapat digunakan langsung sebagai pipeline filter di template Bl
 ---
 
 ## 🎯 Kesimpulan
-Dengan kehadiran **Pakem Tinker** dan **Dynamic WASM Plugin Registry**, Pakem Framework v1.0.0 resmi menetapkan standar baru bagi arsitektur framework backend modern: **produktif, seindah Laravel, dan secepat serta seaman Rust!**
+Dengan kehadiran **Pakem Tinker** dan **Dynamic WASM Plugin Registry**, Pakem Framework resmi menetapkan standar baru bagi arsitektur framework backend modern: **produktif, seindah Laravel, dan secepat serta seaman Rust!**

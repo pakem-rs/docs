@@ -2,7 +2,7 @@
 
 > 🌐 **Language / Bahasa:** [Bahasa Indonesia](./03_controller_dan_request.md) · [English](./en/03_controller_dan_request.md)
 
-Di **Pakem Phase 9**, Anda menulis kode aplikasi hanya dengan `struct`, `impl`, `async fn`, `.await`, nama tipe, dan nama method. Semua kerumitan Rust—generic `<>`, referensi `&`, closure `|x|`, lifetime `'a`, trait bound, turbofish `::<T>`, hingga lapisan extractor Axum—ditangani otomatis di *core* framework.
+Di **Pakem Framework**, Anda menulis kode aplikasi hanya dengan `struct`, `impl`, `async fn`, `.await`, nama tipe, dan nama method. Semua kerumitan Rust—generic `<>`, referensi `&`, closure `|x|`, lifetime `'a`, trait bound, turbofish `::<T>`, hingga lapisan extractor Axum—ditangani otomatis di *core* framework.
 
 ```text
 Request DTO  ──►  Controller  ──►  Service  ──►  Repository  ──►  Model
@@ -239,7 +239,7 @@ Pakem tidak mengunci Anda di dalam macro. Kapan pun sebuah handler membutuhkan k
 
 | Tingkat | Kapan Dipakai | Contoh Gaya Kode |
 | --- | --- | --- |
-| **Tingkat 1: Macro Bersih (Phase 9)** | 90% endpoint CRUD, validasi, otorisasi, filter | `#[controller("/posts")]` + `#[get("/")] pub async fn index(filter: PostFilter) -> Reply` |
+| **Tingkat 1: Macro Bersih (Direkomendasikan)** | 90% endpoint CRUD, validasi, otorisasi, filter | `#[controller("/posts")]` + `#[get("/")] pub async fn index(filter: PostFilter) -> Reply` |
 | **Tingkat 2: Rust dengan Helper (`Request` / `PakemResult`)** | Handler yang butuh akses header/multipart/query dinamis penuh | `pub async fn index(req: Request) -> PakemResult { req.view("posts.index").render().await }` |
 | **Tingkat 3: Axum & SQLx Langsung (`core/` / `FromContext`)** | Optimasi tingkat rendah, streaming khusus, atau protokol kustom | Extractor Axum langsung atau `DB::raw(db(), sql, binds)` |
 
@@ -247,9 +247,9 @@ Pakem tidak mengunci Anda di dalam macro. Kapan pun sebuah handler membutuhkan k
 
 ---
 
-## 10. Panduan Migrasi dari Phase 5 ke Phase 9
+## 10. Panduan Migrasi dari Handler `Request` ke Macro Bersih
 
-Gaya Phase 5 (`req: Request -> PakemResult`, `ValidatedForm<T>`, `ValidatedJson<T>`) **tetap didukung penuh** dan tidak dihapus. Anda bisa bermigrasi modul demi modul secara bertahap:
+Gaya handler klasik (`req: Request -> PakemResult`, `ValidatedForm<T>`, `ValidatedJson<T>`) **tetap didukung penuh** dan tidak dihapus. Anda bisa bermigrasi modul demi modul secara bertahap:
 
 1. **Ubah `use` di controller/request/service** menjadi satu baris:
    ```rust

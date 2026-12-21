@@ -684,7 +684,7 @@ Product::query(req.db()).where_eq("id", 1).force_delete().await?;
 
 ---
 
-## 14. JOIN, Grup Kondisi, Subquery & `Row` Ergonomis (Phase 6)
+## 14. JOIN, Grup Kondisi, Subquery & `Row` Ergonomis
 
 ### A. Fluent JOIN pada `QueryBuilder` & `TableQueryBuilder`
 
@@ -753,7 +753,7 @@ let dto: UserPegawai = req.table("users AS u").await?
 
 ---
 
-## 15. Native MSSQL, BLOB/Lazy, `Expr`/`Ident`, `DB::raw`, T-SQL, & Helper Gambar (Phase 7)
+## 15. Native MSSQL, BLOB/Lazy, `Expr`/`Ident`, `DB::raw`, T-SQL, & Helper Gambar
 
 ### A. `Model::native(req.db())` & Typed Columns (`Column::cast`)
 
@@ -916,7 +916,7 @@ pub async fn avatar_image(req: Request) -> PakemResult {
 
 ---
 
-## Helper Query & Koleksi (Phase 10)
+## 16. Helper Query & Koleksi (`Search`, `RowsExt`, `Number`)
 
 Untuk pencarian banyak kolom yang aman dari wildcard dan injeksi SQL, penomoran dokumen aman konkurensi, serta agregasi `Vec<Row>` tanpa closure:
 - **`Search` & `where_search`**: `qb.where_search(Search::new(term).columns(["..."]).related(...))`
