@@ -34,13 +34,13 @@ cargo install canting --force
 
 ### Cara 2: Pasang Langsung dari Repositori GitHub Resmi
 ```bash
-cargo install --git https://github.com/pakem-rs/framework.git canting --force
+cargo install --git https://github.com/pakem-rs/canting.git canting --force
 ```
 
 Setelah instalasi selesai, verifikasi dengan menjalankan:
 ```bash
-pakem --version
-pakem --help
+canting --version
+canting --help
 ```
 
 ### Cara 3: Auto-Upgrade Toolchain & Dependensi Proyek
