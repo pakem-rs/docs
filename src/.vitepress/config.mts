@@ -86,7 +86,7 @@ export default defineConfig({
             'operatingSystem': 'Linux, macOS, Windows',
             'applicationCategory': 'DeveloperApplication',
             'programmingLanguage': 'Rust',
-            'softwareVersion': '1.9.0',
+            'softwareVersion': '1.12.0',
             'license': 'https://opensource.org/licenses/MIT',
             'description': 'Productivity · Performance · Safety · Simplicity. Menenun mahakarya perangkat lunak modern dengan ketelitian canting dan kekuatan pakem berkecepatan native Rust.',
             'url': 'https://pakem.my.id/',
@@ -204,6 +204,7 @@ export default defineConfig({
         text: '🤖 AI Ecosystem & Hardware Bridge',
         items: [
           { text: '22. AI Context & Agent Skills', link: '/22_ai_agent_context_and_skills' },
+          { text: '28. Manifest, Doctor & MCP', link: '/28_manifest_doctor_dan_mcp' },
           { text: '23. Pakem Hardware Bridge', link: '/23_pakem_hardware_bridge' },
           { text: '24. Pakem Desktop Engine', link: '/24_pakem_desktop_engine' },
         ]
@@ -219,6 +220,7 @@ export default defineConfig({
         items: [
           { text: '26. KontakManajer (Auth + Forms + Upload)', link: '/26_tutorial_contact_manager' },
           { text: '27. Memahami Konsep Rust di Balik Pakem', link: '/27_memahami_konsep_rust' },
+          { text: '29. Trait, Helper & Macro Rust', link: '/29_trait_helper_dan_macro_rust' },
         ]
       },
       {

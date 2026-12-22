@@ -3,7 +3,7 @@
 > **Filosofi Desain Pakem:**  
 > *"Productivity · Performance · Safety · Simplicity — Dokumentasi RESTful API terstandarisasi otomatis tanpa boilerplate, dengan pengujian HTTP in-memory yang ringkas."*
 
-Pakem Framework v0.8.0 menghadirkan **API-First Suite & Testing Ergonomics** yang mengubah cara pengembang membangun dan menguji backend REST API di Rust:
+Pakem Framework v1.12.0 menghadirkan **API-First Suite & Testing Ergonomics** yang mengubah cara pengembang membangun dan menguji backend REST API di Rust:
 1. **Route Metadata & OpenAPI v3 Auto-Generation**: Tambahkan metadata ekspresif langsung pada method chaining router Pakem (`.summary()`, `.description()`, `.tag()`, `.deprecated()`).
 2. **Built-in Swagger UI Endpoint**: Cukup panggil `.swagger_ui("/docs", ...)` pada router, maka visualisasi interaktif Swagger UI siap digunakan di browser.
 3. **CLI Exporter**: Perintah `canting route:openapi` dan `canting export:postman` untuk ekspor instan ke CI/CD maupun Postman/Insomnia.
@@ -194,4 +194,76 @@ async fn test_database_state() {
     app.assert_database_count("users", 1).await;
 }
 ```
+
+---
+
+## 🧪 4. Isolasi Transaksi `TestTxGuard` & Stateful `TestClient` (`pakem v1.12.0`)
+
+Untuk pengujian integrasi yang bersih tanpa mengotori database, aktifkan feature `testing` **hanya di `[dev-dependencies]`** (jangan pernah diaktifkan di `[dependencies]` produksi):
+
+```toml
+[dev-dependencies]
+pakem = { version = "1.12.0", features = ["testing"] }
+```
+
+### A. Auto-Rollback Database dengan `TestTxGuard` & `SAVEPOINT`
+
+```rust
+use pakem::testing::{TestTxGuard, run_tx_test, tx_on_commit_named};
+
+#[tokio::test]
+async fn test_isolasi_transaksi() {
+    let guard = TestTxGuard::begin(&pool).await.unwrap();
+
+    guard.scope(|| async {
+        // Transaksi bersarang otomatis memakai SAVEPOINT (pakem_sp_<n>)
+        // Hook tx_on_commit / tx_on_commit_named TIDAK dieksekusi saat mode rollback
+        tx_on_commit_named("kirim_email", || {
+            // Tidak dijalankan selama pengujian auto-rollback
+        });
+    }).await;
+
+    guard.assert_commit_hook_count(1);
+    assert_eq!(guard.commit_hook_names(), vec!["kirim_email"]);
+
+    // Seluruh perubahan di-rollback secara deterministik
+    guard.rollback().await.unwrap();
+}
+```
+
+### B. Stateful `TestClient`, `CookieJar` & Redirect Guard
+
+```rust
+use axum::http::StatusCode;
+use pakem::testing::{TestClient, extract_csrf_token};
+use serde_json::json;
+
+let client = TestClient::new(router);
+
+// 1. Kirim JSON API dan verifikasi header x-request-id
+client
+    .post_json("/api/v1/contacts", &json!({ "name": "Budi" }))
+    .await
+    .assert_status(StatusCode::CREATED)
+    .assert_json_path("ok", true)
+    .assert_header_exists("x-request-id");
+
+// 2. Ekstrak token CSRF dari halaman HTML dan kirim form
+let form_page = client.get("/contacts/create").await;
+if let Some(tok) = extract_csrf_token(&form_page.text()) {
+    let res = client
+        .with_csrf_token(tok)
+        .post_form("/contacts", &[("name", "Siti")])
+        .await;
+    res.assert_redirect_contains("/contacts");
+    let _after = client.follow_redirect(&res).await; // maks. 10 hop
+}
+```
+
+Assertion tambahan yang tersedia pada `TestResponse`:
+- `assert_header_exists(key)`
+- `location() -> Option<&str>`
+- `assert_redirect_contains(needle)`
+- `assert_validation_error(field)` (memeriksa JSON path `errors.<field>`)
+
 

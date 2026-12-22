@@ -38,6 +38,68 @@ Dengan kehadiran arsitektur WASM Native Hybrid di Pakem v0.2.0, Telescope menyer
 - **Memory Allocation**: Halaman memori virtual WebAssembly yang dialokasikan per fungsi guest.
 - **Execution Latency**: Durasi eksekusi transformasi string dan evaluasi skrip dalam skala mikrodetik (`μs`).
 
+---
+
+## 4. Health Endpoints Produksi (`/health/live` & `/health/ready`)
+
+Mulai `pakem v1.12.0`, tersedia modul `pakem::health` untuk pemeriksaan kesehatan aplikasi yang aman bagi load balancer dan orchestrator (Kubernetes, Docker, systemd):
+
+- **`GET /health/live`**: Liveness tanpa query DB/disk/jaringan (`200 OK`, `Cache-Control: no-store`, body `{"status":"ok"}`).
+- **`GET /health/ready`**: Menjalankan daftar implementasi trait `HealthCheck` dengan batas timeout per-check (`PAKEM_HEALTH_TIMEOUT_MS`, default `2000 ms`).
+
+### Trait `HealthCheck` & Contoh Penggunaan
+
+```rust
+use pakem::health::{BoxHealthFuture, HealthCheck, default_health_timeout, health_router};
+use std::sync::Arc;
+
+struct DatabaseCheck;
+
+impl HealthCheck for DatabaseCheck {
+    fn name(&self) -> &'static str {
+        "db"
+    }
+
+    fn required(&self) -> bool {
+        true // false untuk layanan opsional (hasil gagal -> 200 "degraded")
+    }
+
+    fn check(&self) -> BoxHealthFuture {
+        Box::pin(async move {
+            // Lakukan ping SELECT 1 native di sini
+            Ok(())
+        })
+    }
+}
+
+let health = health_router(vec![Arc::new(DatabaseCheck)], default_health_timeout());
+```
+
+Seluruh respons `/health/ready` bersifat *coarse-grained* (`"ok"`, `"degraded"`, atau `"fail"`). DSN, pesan error SQL, hostname, port, dan versi framework tidak pernah dikirim ke klien publik — detail error hanya dicatat ke log server via `tracing::error!`.
+
+---
+
+## 5. Propagasi `x-request-id` & Slow-Query Redaction
+
+- **Middleware `request_id_middleware` (`pakem::request_id`)**:
+  - Memvalidasi header `x-request-id` masuk (`1..=64` byte `[A-Za-z0-9._-]`) atau membangkitkan UUID v7 baru bila tidak valid/kosong.
+  - Menyisipkan `RequestId(Arc<str>)` ke `Request::extensions`, mempropagasi ke `pakem_orm::ambient::scope_request_id(...)` (`current_request_id()`), span `tracing`, dan mengembalikan header `x-request-id` pada setiap respons.
+- **Slow-Query Log Produksi (`pakem_orm::ambient`)**:
+  - Gunakan `QueryObsConfig::from_env()` (`PAKEM_SLOW_QUERY_MS` default `200`, `PAKEM_SLOW_QUERY_ERROR_MS` default `2000`, `PAKEM_QUERY_FINGERPRINT_MAX_LEN` default `240`).
+  - `fingerprint_sql(sql, max_len)` secara otomatis meredaksi literal `'...'` dan angka berdiri sendiri menjadi `?` agar tidak ada data sensitif yang bocor ke log produksi.
+
+---
+
+## 6. Aset Hash-Busted & `compat.toml`
+
+- **Pure-Rust Asset Pipeline (`canting v1.8.0`)**:
+  ```powershell
+  canting assets build --in resources/assets --out public/build --clean
+  ```
+  Menghasilkan `public/build/pakem-assets.json` (`kind: "pakem-asset-manifest"`) lengkap dengan hash SHA-256 12-hex dan SRI `sha384-`. Di runtime, muat dengan `pakem::assets::load_asset_manifest(...)`, lalu gunakan `url_for("css/app.css")`, `tag_for("css/app.css", nonce)`, dan `asset_cache_control(true)`.
+- **Matriks Kompatibilitas (`compat.toml`)**:
+  File `compat.toml` (`kind = "pakem-compat-matrix"`) menyimpan rentang versi resmi ekosistem (`pakem`, `pakem-orm`, `pakem-derive`, `pakem-blade`, `canting`, `pakem-live`, `indonesian-script`) untuk lini rilis `1.12`.
+
 Data ini otomatis disuntikkan oleh `PakemPluginManager::get_metrics()` dan dapat diinspeksi secara detail per request.
 
 ---
