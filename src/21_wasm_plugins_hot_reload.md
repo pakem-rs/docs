@@ -1,6 +1,6 @@
 # 🧩 Modul 21 — Dynamic WASM Plugin Registry & Zero-Downtime Hot-Reloading
 
-> *"Look like Laravel, Run at Rust Speed. Menghadirkan ekosistem ekstensi WebAssembly terisolasi dengan kemampuan hot-reloading tanpa downtime dan proteksi kegagalan berstandar militer."*
+> *"Crafted with Canting Precision, Built Native in Rust. Menghadirkan ekosistem ekstensi WebAssembly terisolasi dengan kemampuan hot-reloading tanpa downtime dan proteksi kegagalan berstandar militer."*
 
 Selamat datang di **Modul 21 Dokumentasi Resmi Pakem Framework**! Pada modul ini, kita akan mempelajari arsitektur **Dynamic WebAssembly (WASM) Plugin Registry**, fitur enterprise Pakem yang memungkinkan penambahan logika kustom, filter template, dan lifecycle hooks pihak ketiga tanpa pernah mengorbankan kestabilan server inti (*zero-crash guarantee*).
 

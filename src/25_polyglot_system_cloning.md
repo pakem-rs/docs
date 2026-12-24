@@ -1,7 +1,7 @@
 # 🧬 Modul 25: Polyglot System Cloning Suite
 
 > **Visi:**  
-> *"Look like Laravel, Run at Rust Speed. Migrasikan skema database dan kontrak API dari sistem Anda yang sudah berjalan di PostgreSQL, MySQL, SQLite, .NET, Golang, atau Java ke performa ekstrem Rust dalam hitungan detik."*
+> *"Productivity · Performance · Safety · Simplicity — Migrasikan skema database dan kontrak API dari sistem Anda yang sudah berjalan di PostgreSQL, MySQL, SQLite, .NET, Golang, atau Java ke performa ekstrem Rust dalam hitungan detik."*
 
 <p align="center">
   <img src="/demo-polyglot-clone.gif" alt="Pakem Polyglot System Cloner Demo" style="border-radius: 8px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4); margin: 20px 0;">

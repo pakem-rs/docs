@@ -1,6 +1,6 @@
 # 🔮 Modul 20 — Pakem Tinker (Interactive CLI REPL Shell)
 
-> *"Look like Laravel, Run at Rust Speed. Menghadirkan konsol interaktif paling intuitif untuk berinteraksi langsung dengan aplikasi, database, dan service Pakem tanpa membuat route pengujian sementara."*
+> *"Crafted with Canting Precision, Built Native in Rust. Menghadirkan konsol interaktif paling intuitif untuk berinteraksi langsung dengan aplikasi, database, dan service Pakem tanpa membuat route pengujian sementara."*
 
 Selamat datang di **Modul 20 Dokumentasi Resmi Pakem Framework**! Pada modul ini, kita akan mempelajari serba-serbi **Pakem Tinker**, alat bantu produktivitas berbasis REPL (*Read-Eval-Print Loop*) yang terinspirasi oleh `php artisan tinker` Laravel, namun dibangun dengan kekuatan native Rust.
 

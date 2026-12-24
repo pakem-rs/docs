@@ -118,7 +118,7 @@ canting serve</code></pre>
   <details style="margin-top: 1rem; padding: 1rem 1.5rem; background: var(--vp-c-bg-soft); border-radius: 10px;">
     <summary style="font-weight: 700; cursor: pointer; color: var(--vp-c-text-1);">Seberapa cepat performa Pakem Framework?</summary>
     <p style="margin-top: 0.75rem; color: var(--vp-c-text-2); line-height: 1.6;">
-      Pada benchmark terukur di mesin Windows (64 koneksi konkuren, `--release`), **Pakem 1.0.5** mencapai <strong>61.390 RPS</strong> (`/plaintext`) dan <strong>34.090 RPS</strong> (`/db-users` SQLite) dalam mode minimal (<code>.without_default_middleware()</code>), serta <strong>7.365 RPS</strong> dalam mode full-stack default — 8× hingga 12,4× lebih cepat dibanding Laravel 13 Octane FrankenPHP (~652 RPS) pada mesin yang sama.
+      Pada benchmark terukur awal di mesin Windows (64 koneksi konkuren, `--release`, **baseline Pakem 1.0.5** sebelum penambahan modul ORM & macro lanjutan), Pakem mencapai <strong>61.390 RPS</strong> (`/plaintext`) dan <strong>34.090 RPS</strong> (`/db-users` SQLite) dalam mode minimal (<code>.without_default_middleware()</code>), serta <strong>7.365 RPS</strong> dalam mode full-stack default — 8× hingga 12,4× lebih cepat dibanding Laravel 13 Octane FrankenPHP (~652 RPS) pada mesin yang sama.
     </p>
   </details>
 
