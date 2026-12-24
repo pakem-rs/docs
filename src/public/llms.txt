@@ -1,9 +1,9 @@
 # Pakem Framework
 
-> Look like Laravel, Run at Rust Speed.
-> Menenun mahakarya perangkat lunak modern dengan ketelitian canting dan kekuatan pakem berkecepatan Rust.
+> Productivity · Performance · Safety · Simplicity.
+> Menenun mahakarya perangkat lunak modern dengan ketelitian canting dan kekuatan pakem berkecepatan native Rust.
 
-Pakem Framework adalah web framework modern berkecepatan tinggi untuk bahasa pemrograman Rust, dirancang dengan sintaks deklaratif, ergonomis, dan batteries-included yang familiar bagi developer Laravel.
+Pakem Framework adalah web framework modern berkecepatan tinggi untuk bahasa pemrograman Rust, dirancang mandiri dengan sintaks deklaratif, ergonomis, dan batteries-included yang bersih serta mudah dirawat.
 
 ## Ringkasan Ekosistem (Ecosystem Overview)
 - **Nama Crate**: `pakem` (v1.12.0 di crates.io)
@@ -19,7 +19,7 @@ Pakem Framework adalah web framework modern berkecepatan tinggi untuk bahasa pem
 - **Lisensi**: MIT Open Source License
 
 ## Pilar Utama Arsitektur (Architectural Pillars)
-1. **Laravel Elegance (Ergonomi Tanpa Boilerplate)**:
+1. **Pakem Elegance (Ergonomi Tanpa Boilerplate)**:
    - Satu parameter tunggal pada controller: `req: Request` (Unified Request bundle).
    - Return type standar: `impl IntoResponse` (HTML View) atau `PakemResult` (JSON API).
    - Fluent Eloquent ORM: Query builder deklaratif `User::query(req.db()).where_eq("status", "active").get().await?`.

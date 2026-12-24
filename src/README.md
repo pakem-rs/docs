@@ -1,6 +1,6 @@
 # 📚 Dokumentasi Resmi Pakem Framework (v1.12.0)
 
-> *"Look like Laravel, Run at Rust Speed. Menghadirkan Developer Experience termanis dengan performa raw speed, memory safety, dan keamanan tingkat enterprise."*
+> *"Productivity · Performance · Safety · Simplicity — Crafted with Canting Precision, Built Native in Rust. Menenun mahakarya perangkat lunak modern dengan ketelitian canting dan konvensi pakem berkecepatan native Rust."*
 
 Selamat datang di pusat dokumentasi resmi **Pakem Framework**! Dokumentasi ini disusun secara berseri (*per episode/modul*) agar mudah dipahami, terstruktur secara profesional, dan mencakup seluruh fitur framework dari instalasi hingga deployment produksi berskala enterprise.
 
@@ -49,7 +49,7 @@ Klik tautan di bawah untuk mempelajari setiap modul secara mendalam:
 ## 🌟 Tiga Pilar Utama Pakem (The 3 Pillars)
 
 1. **⚡ Fast (Rust Raw Speed)**: Dibangun di atas Tokio Async Runtime dan Axum 0.8 Engine. Zero-cost abstractions, throughput hingga ~61.390 RPS (minimal) dan ~7.365 RPS (full-stack + DB) pada uji lokal.
-2. **🎨 Beauty (Laravel Elegance)**: Sintaksis deklaratif, ekspresif, dan human-readable. Unified `Request` bundle & Typed Extractors (`ExtractDb`), Fluent Query Builder, Native Blade Template, dan Starter Kit Aurora.
+2. **🎨 Beauty (Pakem Elegance)**: Sintaksis deklaratif, ekspresif, dan human-readable yang lahir dari konvensi mandiri Pakem — Unified `Request` bundle, `PakemResult`, Fluent Query Builder (`pakem-orm`), Native Blade Template, dan Starter Kit Aurora.
 3. **🛡️ Safety (Enterprise Resilience)**: Jaminan keamanan memori dari Rust, panic recovery best-effort pada handler async, granular RBAC, serta audit log untuk membantu kontrol kepatuhan (seperti SOC 2 / ISO 27001).
 
 ---

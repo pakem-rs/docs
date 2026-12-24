@@ -101,7 +101,7 @@ canting serve</code></pre>
 <div style="margin-top: 4.5rem;">
   <h2>🏛️ Arsitektur & Filosofi Pakem</h2>
   <p style="color: var(--vp-c-text-2); font-size: 1.05rem; line-height: 1.7;">
-    <strong>Pakem Framework</strong> adalah full-stack web application framework modern untuk bahasa pemrograman <strong>Rust</strong>. Dirancang dengan filosofi <em>Convention over Configuration</em> (Pakem), framework ini menghadirkan pengalaman pengembangan (Developer Experience) seindah dan seekspresif <strong>Laravel</strong>, namun berjalan di atas kecepatan ekstrem mesin asinkron <strong>Tokio</strong> dan <strong>Axum</strong> tanpa beban Garbage Collector.
+    <strong>Pakem Framework</strong> adalah full-stack web application framework modern untuk bahasa pemrograman <strong>Rust</strong>. Dirancang dengan filosofi <em>Convention over Configuration</em> (Pakem) dan kemandirian arsitektur native Rust, framework ini menghadirkan pengalaman pengembangan (Developer Experience) yang bersih, deklaratif, dan ekspresif di atas mesin asinkron <strong>Tokio</strong> dan <strong>Axum</strong> tanpa beban Garbage Collector.
   </p>
 </div>
 

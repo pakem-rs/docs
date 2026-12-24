@@ -237,7 +237,7 @@ export default defineConfig({
     ],
 
     footer: {
-      message: 'Dirilis di bawah Lisensi MIT. Look like Laravel, Run at Rust Speed.',
+      message: 'Dirilis di bawah Lisensi MIT. Crafted with Canting Precision, Built Native in Rust.',
       copyright: 'Copyright © 2026 Pakem Framework Core Team'
     },
 
