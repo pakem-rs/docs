@@ -51,18 +51,17 @@ features:
 use pakem::prelude::*;
 
 // Satu parameter tunggal, bersih, dan ekspresif!
-pub async fn index(req: Request) -> impl IntoResponse {
+pub async fn index(req: Request) -> PakemResult {
     let users = User::native(req.db())
         .where_col(User::IS_ACTIVE.eq(true))
         .order_col(User::CREATED_AT.desc())
         .get()
-        .await
-        .unwrap_or_default();
+        .await?;
 
-    View::make("users.index")
+    req.view("users.index")
         .with("title", "Daftar Pengguna")
         .with("users", users)
-        .render(req)
+        .render()
         .await
 }
 ```

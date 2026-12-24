@@ -144,7 +144,7 @@ export default defineConfig({
           { text: 'Pakem Telescope', link: '/11_observabilitas_dan_telescope' },
         ]
       },
-      { text: 'v1.9.0', link: 'https://github.com/pakem-rs/framework/releases' }
+      { text: 'v1.12.0', link: 'https://github.com/pakem-rs/framework/releases' }
     ],
 
     sidebar: [

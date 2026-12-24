@@ -1,4 +1,4 @@
-# 📚 Dokumentasi Resmi Pakem Framework (v1.11.0)
+# 📚 Dokumentasi Resmi Pakem Framework (v1.12.0)
 
 > *"Look like Laravel, Run at Rust Speed. Menghadirkan Developer Experience termanis dengan performa raw speed, memory safety, dan keamanan tingkat enterprise."*
 
@@ -36,6 +36,13 @@ Klik tautan di bawah untuk mempelajari setiap modul secara mendalam:
 | **22** | [**AI-Ready Architecture & Agent Skills**](./22_ai_agent_context_and_skills.md) | Universal AI context auto-scaffolding (`AGENTS.md`, `.cursorrules`, Copilot, Claude), `make:ai-context`, `make:ai-skill`, Reverse-Engineer skill, dan native LLM facade (`Ai::gemini()`, `Ai::openai()`, `Ai::claude()`). |
 | **23** | [**Pakem Hardware Bridge**](./23_pakem_hardware_bridge.md) | WebAssembly & WebUSB/WebSerial client bridge untuk Printer Thermal (ESC/POS), Barcode Scanner (EAN-13), Fingerprint Biometrik, dan Camera Scanner. |
 | **24** | [**Pakem Desktop Compilation Engine**](./24_pakem_desktop_engine.md) | Single executable standalone native desktop GUI application (.exe di Windows, Linux binary, macOS), `desktop.toml`, `canting desktop:run`, dan `canting desktop:build`. |
+| **25** | [**Polyglot System Cloning Suite**](./25_polyglot_system_cloning.md) | Reverse-cloning skema database (`canting clone:db`) dan OpenAPI/Swagger (`canting clone:api`) menjadi Model, Migrasi, Relasi, dan Controller Pakem. |
+| **26** | [**Tutorial Proyek: KontakManajer**](./26_tutorial_contact_manager.md) | Tutorial lengkap membangun aplikasi autentikasi, CRUD, validasi, upload gambar, dan Blade dari nol dengan `PakemResult`. |
+| **27** | [**Memahami Konsep Rust di Balik Pakem**](./27_memahami_konsep_rust.md) | Penjelasan `Result`, `?`, ownership, async/await, dan pola penulisan handler Pakem untuk developer PHP/JS. |
+| **28** | [**Manifest, `canting doctor` & Server MCP**](./28_manifest_doctor_dan_mcp.md) | Ekspor `pakem-manifest.json` (`canting manifest`), audit kesehatan aplikasi (`canting doctor`), dan integrasi AI Agent (`canting mcp`). |
+| **29** | [**Trait, Helper & Macro Rust di Pakem**](./29_trait_helper_dan_macro_rust.md) | Memahami trait inti (`HealthCheck`, `RowsExt`, `IntoReply`), helper bawaan (`pakem::helpers`), dan macro Phase 9/10. |
+| **📖** | [**Buku Resep (PHP / JS → Pakem)**](./recipes.md) | 12 resep harian (nomor urut, `Number::format`, `Search`, `date_iso`, `rupiah`, `terbilang`, `RowsExt`) lengkap dengan padanan PHP & JS. |
+| **📚** | [**Kamus Rust & Cheat Sheet**](./kamus_dan_cheat_sheet.md) | Kamus istilah Rust untuk developer PHP/JS dan tabel padanan cepat ke Pakem Framework. |
 
 ---
 

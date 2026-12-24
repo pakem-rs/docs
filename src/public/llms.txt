@@ -6,12 +6,13 @@
 Pakem Framework adalah web framework modern berkecepatan tinggi untuk bahasa pemrograman Rust, dirancang dengan sintaks deklaratif, ergonomis, dan batteries-included yang familiar bagi developer Laravel.
 
 ## Ringkasan Ekosistem (Ecosystem Overview)
-- **Nama Crate**: `pakem` (v1.11.0 di crates.io)
-- **CLI Toolchain**: `canting` v1.6.0 (`cargo install canting`)
-- **ORM Engine**: `pakem-orm` v0.7.0 (SQLite, PostgreSQL, MySQL, MSSQL pure-Rust)
+- **Nama Crate**: `pakem` (v1.12.0 di crates.io)
+- **CLI Toolchain**: `canting` v1.8.0 (`cargo install canting`)
+- **ORM Engine**: `pakem-orm` v0.8.0 (SQLite, PostgreSQL, MySQL, MSSQL pure-Rust)
 - **Procedural Macros**: `pakem-derive` v1.6.0 (`#[derive(PakemModel)]`, `#[controller]`, `#[request]`, `#[view_composer]`)
 - **Template Engine**: `pakem-blade` v1.5.0 (Pure Native Blade, Arena AST Component Slots, 3-color DFS Analyzer)
-- **Reactive Server-Driven UI**: `pakem-live` v1.0.6
+- **Reactive Server-Driven UI**: `pakem-live` v1.0.5
+- **Indonesian Script**: `indonesian-script` v0.1.2
 - **Domain Resmi**: https://pakem.my.id
 - **Repositori Utama**: https://github.com/pakem-rs/framework
 - **Starter Application Skeleton**: https://github.com/pakem-rs/pakem
@@ -66,3 +67,10 @@ Pakem Framework adalah web framework modern berkecepatan tinggi untuk bahasa pem
 - [22. AI Ready Architecture & Agent Skills](https://pakem.my.id/22_ai_agent_context_and_skills): Auto-generate AGENTS.md, .cursorrules, copilot, dan SKILL.md.
 - [23. Pakem Hardware Bridge](https://pakem.my.id/23_pakem_hardware_bridge): Integrasi POS thermal printer USB, barcode scanner, dan biometrik.
 - [24. Pakem Desktop Engine](https://pakem.my.id/24_pakem_desktop_engine): Kompilasi aplikasi web menjadi executable desktop native ringan.
+- [25. Polyglot System Cloning](https://pakem.my.id/25_polyglot_system_cloning): Reverse-cloning database dan OpenAPI menjadi proyek Pakem.
+- [26. Tutorial KontakManajer](https://pakem.my.id/26_tutorial_contact_manager): Tutorial aplikasi web fullstack dari nol dengan `PakemResult`.
+- [27. Memahami Konsep Rust](https://pakem.my.id/27_memahami_konsep_rust): Konsep `Result`, `?`, ownership, dan async di balik Pakem.
+- [28. Manifest, Doctor & MCP](https://pakem.my.id/28_manifest_doctor_dan_mcp): Ekspor `pakem-manifest.json`, `canting doctor`, dan `canting mcp`.
+- [29. Trait, Helper & Macro Rust](https://pakem.my.id/29_trait_helper_dan_macro_rust): Memahami trait, helper `pakem::helpers`, dan macro Pakem.
+- [Buku Resep (PHP / JS → Pakem)](https://pakem.my.id/recipes): 12 resep harian lengkap dengan padanan PHP dan JavaScript.
+- [Kamus Rust & Cheat Sheet](https://pakem.my.id/kamus_dan_cheat_sheet): Kamus istilah Rust dan tabel padanan cepat ke Pakem.
