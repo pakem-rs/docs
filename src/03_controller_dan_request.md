@@ -105,7 +105,7 @@ impl PostController {
 
 ## 4. Validasi Deklaratif (`#[request]` & `#[rules]`)
 
-Gunakan `#[request]` dengan atribut `#[rules("...")]` bergaya Laravel:
+Gunakan `#[request]` dengan atribut validasi `#[rules("...")]` yang deklaratif:
 
 ```rust
 // src/app/requests/post_request.rs

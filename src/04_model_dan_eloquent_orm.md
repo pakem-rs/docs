@@ -1,6 +1,6 @@
-# 📘 Modul 04: Model & Eloquent ORM
+# 📘 Modul 04: Model & Pakem ORM
 
-Pakem menghadirkan **Human ORM** murni bergaya Laravel Eloquent di atas Rust. Menggabungkan kemudahan sintaks *Active Record* dengan kecepatan *zero-cost abstraction* dan *type-safety* Rust.
+Pakem menghadirkan **Pakem ORM (`PakemModel`)** murni di atas Rust — menggabungkan kemudahan sintaks *Active Record* dengan kecepatan *zero-cost abstraction* dan *type-safety* Rust.
 
 ---
 
@@ -129,7 +129,7 @@ if let Some(product) = Product::find(req.db(), 1).await? {
     println!("Ditemukan: {} — Rp {}", product.name, product.price);
 }
 
-// Cara 3: Mengambil semua data aktif sekaligus (Laravel: all())
+// Cara 3: Mengambil semua data aktif sekaligus (`all()`)
 let all_products = Product::all(req.db()).await?;
 ```
 
@@ -153,7 +153,7 @@ Product::query(req.db())
 
 ### D. Delete (Menghapus Data)
 ```rust
-// Cara 1: Hapus berdasarkan ID (Laravel: destroy(id))
+// Cara 1: Hapus berdasarkan ID (`destroy(id)`)
 Product::destroy(req.db(), 1).await?;
 
 // Cara 2: Hapus via Query Builder (Otomatis Soft Delete jika model memiliki deleted_at)
@@ -165,7 +165,7 @@ Product::query(req.db()).where_eq("id", 1).force_delete().await?;
 
 ---
 
-## 5. Eloquent Fluent Query Builder
+## 5. Pakem Fluent Query Builder
 
 Query builder Pakem dirancang chainable, lurus, dan ekspresif. Database pool dioper di awal via `Product::query(req.db())`, sehingga metode eksekusi akhir (`.get()`, `.first()`, `.paginate()`) bebas dari argumen tambahan:
 
@@ -186,7 +186,7 @@ let top_product = Product::query(req.db())
     .first()
     .await?;
 
-// Pagination otomatis (Laravel Style)
+// Pagination otomatis terstruktur (`LengthAwarePaginator`)
 let (page, per_page) = req.pagination(); // Otomatis membaca query params ?page=1&per_page=15
 let paginator = Product::query(req.db())
     .where_gt("stock", 0)
@@ -248,7 +248,7 @@ let posts_with_authors = Post::query(req.db())
 
 ## 7. Model Factory & Faker Engine (`canting make:factory`)
 
-Pakem menyediakan sistem pembuatan data tiruan (*mock / seeding*) otomatis berkecepatan tinggi ala Laravel Factory dengan lokalisasi data Indonesia:
+Pakem menyediakan sistem pembuatan data tiruan (*mock / seeding*) otomatis berkecepatan tinggi (`Model::factory()`) dengan lokalisasi data Indonesia:
 
 ### A. Membuat Factory Baru via CLI
 
@@ -432,7 +432,7 @@ ightarrow$ `IF NOT EXISTS (SELECT * FROM sys.tables WHERE name = '...') CREATE T
 
 ### B. Format Koneksi MSSQL (`.env` Tanpa `DATABASE_URL` & Universal Smart Parser)
 
-1. **Format `.env` Terpisah Tanpa `DATABASE_URL` (Direkomendasikan — Gaya Laravel)**:
+1. **Format `.env` Terpisah Tanpa `DATABASE_URL` (Direkomendasikan)**:
    Anda tidak perlu menulis `DATABASE_URL` panjang. Pakem otomatis merakit string JDBC dari variabel `DB_*` berikut (termasuk `DB_TRUST_CERT` dan `DB_ENCRYPT`):
    ```env
    DB_CONNECTION=mssql
@@ -528,7 +528,7 @@ tx.commit().await?;
 
 ### B. Gaya 2: Contextual Request (`req.table(...)`)
 
-Sangat intuitif bagi developer Laravel, di mana context request secara otomatis memelihara transaksi aktif:
+Sangat intuitif, di mana context request secara otomatis memelihara transaksi aktif:
 
 ```rust
 

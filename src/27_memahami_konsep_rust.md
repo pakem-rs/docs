@@ -172,11 +172,11 @@ pub async fn index(req: Request) -> PakemResult {
 
 - **Derive Procedural Macro (`#[derive(PakemModel)]`)**:
   - Disediakan oleh crate `pakem-derive`. Membaca atribut `#[table("...")]` (atau `#[pakem(table = "...")]`) dan field struct untuk menghasilkan:
-    - Metode Eloquent: `all()`, `find()`, `find_or_fail()`, `create()`, `save()`, `delete()`, `destroy()`, `paginate()`, `count()`, `query()`, `native()`.
+    - Metode `PakemModel`: `all()`, `find()`, `find_or_fail()`, `create()`, `save()`, `delete()`, `destroy()`, `paginate()`, `count()`, `query()`, `native()`.
     - Konstanta kolom bertipe aman untuk `NativeQueryBuilder`: `User::EMAIL.eq("...")`, `User::ID.desc()`.
     - Implementasi `sqlx::FromRow<'r, AnyRow>` otomatis — jadi **jangan** menulis `#[derive(FromRow)]` bersama `PakemModel` (akan konflik `E0119`).
 - **Declarative Macros (`macro_rules!`)**:
-  - `has_many!`, `belongs_to!`, `has_one!`, `belongs_to_many!` menghasilkan method relasi Eloquent pada model saat compile-time (gunakan `.with("relasi")` untuk eager loading anti-N+1).
+  - `has_many!`, `belongs_to!`, `has_one!`, `belongs_to_many!` menghasilkan method relasi pada model saat compile-time (gunakan `.with("relasi")` untuk eager loading anti-N+1).
 - **Attribute Procedural Macro (`#[pakem_form]`)**:
   - Mengubah `#[rule("required|min:3|email")]` menjadi atribut validasi `validator::Validate` beserta pesan bahasa Indonesia.
 
@@ -192,7 +192,7 @@ Agar Anda melihat bagaimana seluruh bagian Pakem saling terhubung dalam satu apl
 | **Request & Response** | `Request`, `ApiRequest`, `PakemResult`, `AppError` | Menyatukan DB, Session, CSRF, AuthUser, Storage, Mail, Queue, & helper JSON/View/Redirect |
 | **Validasi & Upload** | `ValidatedForm<T>`, `ValidatedJson<T>`, `PakemMultipart` | Parsing & validasi DTO otomatis (HTTP 422 / flash `_errors` + `_old`) serta upload & resize gambar |
 | **Service Layer** | `src/app/services/*` (`Arc<DatabasePool>`) | Memisahkan logika bisnis, transaksi (`req.begin_transaction()`), & orkestrasi multi-model dari controller |
-| **ORM & Database** | `PakemModel`, `QueryBuilder`, `NativeQueryBuilder`, `DB` | Eloquent-first untuk produktivitas + NativeQueryBuilder untuk kecepatan maksimal (SQLite, Postgres, MySQL, MSSQL) |
+| **ORM & Database** | `PakemModel`, `QueryBuilder`, `NativeQueryBuilder`, `DB` | `PakemModel`-first untuk produktivitas + `NativeQueryBuilder` untuk kecepatan maksimal (SQLite, Postgres, MySQL, MSSQL) |
 | **Template & UI** | `pakem-blade` (`.blade.rs`), `pakem-live` | Blade engine native Rust tanpa `$` (`$` opsional), `@csrf`, filter pipe (`\| rupiah`), & reactive UI via WebSocket |
 | **Auth & Security** | `Auth`, `AuthUser`, `BruteForceGuard`, RBAC, `SandiAN` | Session & JWT auth, `req.user_or_fail()?`, `req.authorize("izin")?`, bcrypt/argon2, & proteksi CSRF/WAF |
 | **Infra Batteries-Included** | `Storage` (Local/S3), `Cache` (Moka/Redis), `Queue`, `Scheduler`, `Mail`, `Events` | Fasilitas produksi siap pakai langsung dari `req.storage()`, `req.cache()`, `req.dispatch()`, & `req.mail()` |

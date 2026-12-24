@@ -131,17 +131,18 @@ export default defineConfig({
 
     nav: [
       { text: 'Panduan Awal', link: '/01_instalasi_dan_persyaratan' },
-      { text: 'Examples', link: '/26_tutorial_contact_manager' },
-      { text: 'Aurora Starter Kit', link: '/14_pakem_aurora_starter_kit' },
-      { text: 'Enterprise Security', link: '/15_enterprise_security_dan_zero_panic' },
-      { text: 'Whitepaper Benchmark', link: '/16_benchmark_dan_performance_whitepaper' },
+      { text: 'On-Premise', link: '/panduan_on_premise' },
+      { text: 'Stabilitas & Keamanan', link: '/stabilitas_dan_keamanan' },
+      { text: 'Showcase', link: '/showcase_dan_kontribusi' },
       {
         text: 'Ekosistem',
         items: [
+          { text: 'Pakem Aurora Starter Kit', link: '/14_pakem_aurora_starter_kit' },
           { text: 'Pakem Live (Reactive UI)', link: '/13_pakem_live_server_driven_ui' },
           { text: 'WASM Plugins', link: '/06_wasm_sandbox_dan_plugin' },
           { text: 'Indonesian Script (.is)', link: '/07_indonesian_script' },
           { text: 'Pakem Telescope', link: '/11_observabilitas_dan_telescope' },
+          { text: 'Whitepaper Benchmark', link: '/16_benchmark_dan_performance_whitepaper' },
         ]
       },
       { text: 'v1.12.0', link: 'https://github.com/pakem-rs/framework/releases' }
@@ -153,6 +154,9 @@ export default defineConfig({
         items: [
           { text: 'Tentang & Indeks Modul', link: '/README' },
           { text: '01. Persyaratan & Instalasi', link: '/01_instalasi_dan_persyaratan' },
+          { text: '🏥 Panduan On-Premise & Pemula', link: '/panduan_on_premise' },
+          { text: '🛡️ Stabilitas, Keamanan & Benchmark', link: '/stabilitas_dan_keamanan' },
+          { text: '🏆 Showcase & Kontribusi', link: '/showcase_dan_kontribusi' },
         ]
       },
       {
@@ -166,10 +170,10 @@ export default defineConfig({
         ]
       },
       {
-        text: '🗄️ Database & Eloquent ORM',
+        text: '🗄️ Database & Pakem ORM',
         items: [
           { text: '04. Model, Query Builder & Factory', link: '/04_model_dan_eloquent_orm' },
-          { text: '19. Advanced Eloquent, Observers & Seeding', link: '/19_advanced_eloquent_model_observers_dan_seeding' },
+          { text: '19. Advanced Pakem ORM, Observers & Seeding', link: '/19_advanced_eloquent_model_observers_dan_seeding' },
         ]
       },
       {

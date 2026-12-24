@@ -1,15 +1,15 @@
-# 📖 Buku Resep Pakem (PHP / Laravel · JavaScript · Pakem)
+# 📖 Buku Resep Pakem (PHP · JavaScript · Pakem)
 
 > 🌐 **Language / Bahasa:** [Bahasa Indonesia](./recipes.md) · [English](./en/recipes.md)
 
-Halaman ini berisi 12 resep paling umum dari kode aplikasi nyata, lengkap dengan padanan **PHP/Laravel**, **JavaScript**, dan **Pakem**. Seluruh contoh `rust` di bawah diuji langsung dengan `cargo test --doc`.
+Halaman ini berisi 12 resep paling umum dari kode aplikasi nyata, lengkap dengan padanan **PHP**, **JavaScript**, dan **Pakem**. Seluruh contoh `rust` di bawah diuji langsung dengan `cargo test --doc`.
 
 ---
 
 ## Resep 01: Mencari nomor urut berikutnya dari hasil query
 **Kebutuhan:** Mengambil angka terbesar dari kolom teks bernomor (mis. `"SPJ-0012"`) lalu menambah 1.
 
-**PHP / Laravel:**
+**PHP:**
 ```php
 $next = $rows->pluck('nomor_urut')
     ->map(fn($s) => (int) preg_replace('/\D/', '', $s))
@@ -41,7 +41,7 @@ assert_eq!(nomor, 13);
 ## Resep 02: Nomor dokumen otomatis aman konkurensi
 **Kebutuhan:** Membuat nomor dokumen berformat seperti `"0012/SPJ/XII/2026"` tanpa duplikat saat banyak pengguna menyimpan bersamaan.
 
-**PHP / Laravel:**
+**PHP:**
 ```php
 $nomor = DB::transaction(fn() => /* lockForUpdate pada tabel sequences */);
 ```
@@ -68,7 +68,7 @@ assert_eq!(nomor, "0012/SPJ/XII/2026");
 ## Resep 03: Cari satu kata di banyak kolom & tabel detail
 **Kebutuhan:** Mencari satu kata kunci di beberapa kolom header, tabel join, serta subkueri `EXISTS` tanpa menulis `where_raw` berulang-ulang.
 
-**PHP / Laravel:**
+**PHP:**
 ```php
 $q->where(fn($q) => $q->whereAny(['h.no_spj', 'h.nama_spj', 's.nama_detail'], 'like', "%$kata%")
     ->orWhereExists(fn($sub) => /* ... */));
@@ -99,7 +99,7 @@ let _ = search;
 ## Resep 04: Ubah format tanggal `31/12/2026` menjadi ISO `2026-12-31`
 **Kebutuhan:** Mengonversi input tanggal Indonesia (`dd/mm/yyyy`) ke format database (`yyyy-mm-dd`) dengan validasi tanggal kalender.
 
-**PHP / Laravel:**
+**PHP:**
 ```php
 $iso = Carbon::createFromFormat('d/m/Y', $raw)->format('Y-m-d');
 ```
@@ -123,7 +123,7 @@ assert!(parse_date("31/02/2026").is_none()); // tanggal tidak valid ditolak
 ## Resep 05: Format Rupiah & terbilang untuk kwitansi
 **Kebutuhan:** Menampilkan angka nominal dalam format `"Rp 1.500.000"` dan ejaan kata `"satu juta lima ratus ribu rupiah"`.
 
-**PHP / Laravel:**
+**PHP:**
 ```php
 $rp = 'Rp ' . number_format($nilai, 0, ',', '.');
 ```
@@ -146,7 +146,7 @@ assert_eq!(terbilang_rupiah(1500), "seribu lima ratus rupiah");
 ## Resep 06: Parse angka desimal format Indonesia (`1.234,56`)
 **Kebutuhan:** Mengubah string angka bertitik ribuan dan koma desimal menjadi tipe desimal eksak (`Decimal`, tanpa galat *floating-point*).
 
-**PHP / Laravel:**
+**PHP:**
 ```php
 $val = (float) str_replace(['.', ','], ['', '.'], $raw);
 ```
@@ -170,7 +170,7 @@ assert_eq!(parse_decimal("1,234.56"), Some(dec!(1234.56)));
 ## Resep 07: Potong teks aman emoji, samarkan NIK, & buat slug URL
 **Kebutuhan:** Memendekkan teks yang mungkin berisi emoji, menyamarkan nomor identitas, atau membentuk slug URL.
 
-**PHP / Laravel:**
+**PHP:**
 ```php
 $pendek = Str::limit($teks, 10);
 $mask   = Str::mask($nik, '*', 0, -4);
@@ -197,7 +197,7 @@ assert_eq!(slug("Laporan SPJ Bulan Desember!"), "laporan-spj-bulan-desember");
 ## Resep 08: Ekstrak digit & kode nol di kiri (`0012`)
 **Kebutuhan:** Mengambil hanya angka dari string kotor atau menambahkan padding nol di sebelah kiri.
 
-**PHP / Laravel:**
+**PHP:**
 ```php
 $digit = preg_replace('/\D/', '', $kode);
 $pad   = str_pad((string) $n, 4, '0', STR_PAD_LEFT);
@@ -223,7 +223,7 @@ assert_eq!(pad_left(12, 4), "0012");
 ## Resep 09: Ambil satu kolom (`pluck`) & jumlahkan nilai (`sum_decimal`)
 **Kebutuhan:** Mengambil daftar nilai dari satu kolom hasil query atau menjumlahkan total nominal secara eksak.
 
-**PHP / Laravel:**
+**PHP:**
 ```php
 $kode  = $rows->pluck('kode')->filter()->values();
 $total = $rows->sum('nilai');
@@ -255,7 +255,7 @@ assert_eq!(rows.sum_decimal("nilai"), dec!(1500.00));
 ## Resep 10: Kelompokkan & indeks baris per kategori (`group_by`, `key_by`)
 **Kebutuhan:** Mengelompokkan daftar baris berdasarkan kolom kategori atau memetakan baris berdasarkan kode unik.
 
-**PHP / Laravel:**
+**PHP:**
 ```php
 $grouped = $rows->groupBy('kategori');
 $keyed   = $rows->keyBy('kode');
@@ -286,7 +286,7 @@ assert_eq!(rows.key_by("kode").get("A1").and_then(|r| r.opt_str("kategori")), So
 ## Resep 11: Format tanggal panjang & zona waktu Indonesia (WIB/WITA/WIT)
 **Kebutuhan:** Menampilkan tanggal lengkap berbahasa Indonesia (`"Kamis, 31 Desember 2026"`) dan membaca jam lokal WIB/WITA/WIT.
 
-**PHP / Laravel:**
+**PHP:**
 ```php
 $teks = $tgl->locale('id')->isoFormat('dddd, D MMMM YYYY');
 $wib  = now('Asia/Jakarta');
@@ -313,7 +313,7 @@ let _hari_ini = today();
 ## Resep 12: Validasi deklaratif & transaksi otomatis di Service
 **Kebutuhan:** Memvalidasi form input serta menjalankan transaksi database dengan rollback otomatis jika gagal.
 
-**PHP / Laravel:**
+**PHP:**
 ```php
 $data = $request->validate(['title' => 'required|min:5']);
 DB::transaction(fn() => Post::create($data));

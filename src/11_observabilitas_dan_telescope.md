@@ -1,6 +1,6 @@
 # 📘 Modul 11: Observabilitas & Pakem Telescope
 
-**Pakem Telescope** adalah dasbor debug dan observabilitas bawaan yang terinspirasi oleh Laravel Telescope. Dashboard ini memberikan visibilitas penuh terhadap semua request HTTP, query database, background job, event siaran, log error, dan konsumsi memori sandbox WebAssembly secara real-time.
+**Pakem Telescope** adalah dasbor debug dan observabilitas bawaan di ekosistem Pakem. Dashboard ini memberikan visibilitas penuh terhadap semua request HTTP, query database, background job, event siaran, log error, dan konsumsi memori sandbox WebAssembly secara real-time.
 
 ---
 

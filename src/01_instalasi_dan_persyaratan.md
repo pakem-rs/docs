@@ -137,7 +137,7 @@ my-app/
 
 ## 5. Konfigurasi Environment (`.env`)
 
-Pakem mengadopsi standar **Laravel DX**. Anda **tidak perlu lagi menuliskan string `DATABASE_URL` yang panjang dan bertele-tele**. Cukup tentukan `DB_CONNECTION` dan parameter database terpisah:
+Pakem mengadopsi konfigurasi yang ringkas. Anda **tidak perlu lagi menuliskan string `DATABASE_URL` yang panjang dan bertele-tele**. Cukup tentukan `DB_CONNECTION` dan parameter database terpisah:
 
 ### A. SQLite (Zero-Config)
 ```env

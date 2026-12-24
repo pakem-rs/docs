@@ -56,15 +56,15 @@ if is_valid {
 ```
 
 ### C. Multi-Framework Legacy Auth Migration
-Saat memigrasikan aplikasi lama dari **Laravel**, **CodeIgniter 3**, atau **PHP Native** ke Pakem, pengguna **TIDAK PERLU** mereset password mereka. Gunakan `Hash::check_with_migration`:
+Saat memigrasikan aplikasi lama dari **sistem PHP** (seperti Bcrypt `$2y$`, CodeIgniter 3 SHA-1, atau MD5) ke Pakem, pengguna **TIDAK PERLU** mereset password mereka. Gunakan `Hash::check_with_migration`:
 
 ```rust
-// Otomatis mendeteksi dialek hash asal (Laravel Bcrypt, CI3 SHA-1, MD5 legacy, atau Pakem Tri-Layer)
+// Otomatis mendeteksi dialek hash asal (Bcrypt $2y$, CI3 SHA-1, MD5 legacy, atau Pakem Tri-Layer)
 let (is_valid, needs_rehash) = Hash::check_with_migration("password123", &user.password);
 
 if is_valid {
     if needs_rehash {
-        // Password cocok tapi masih berformat lama (misal Laravel $2y$)
+        // Password cocok tapi masih berformat lama (misal Bcrypt $2y$)
         // Otomatis re-hash ke standar Tri-Layer Pakem secara transparan!
         let new_hash = Hash::make("password123");
         User::query(req.db())

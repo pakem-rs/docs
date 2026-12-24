@@ -1,4 +1,4 @@
-# 🌿 Modul 19 — Advanced Eloquent ORM, Model Lifecycle Observers & Seeding Suite
+# 🌿 Modul 19 — Advanced Pakem ORM, Model Lifecycle Observers & Seeding Suite
 
 > *"Productivity · Performance · Safety · Simplicity — Menghadirkan Model Lifecycle, Observers, dan Seeding native di atas Tokio & Axum tanpa overhead."*
 
@@ -8,7 +8,7 @@ Selamat datang di **Modul 19 Dokumentasi Resmi Pakem Framework**! Pada modul ini
 3. **Auto Password Hashing Idempotent (`AutoHash`)**
 4. **Dedicated Seeder Class Runner (`canting db:seed --class`) & `canting make:seeder`**
 5. **Declarative Audit Trail Logging (`Audit::record`)**
-6. **Advanced Eloquent Query Builder (`chunk`, `update_or_create`)**
+6. **Advanced Query Builder (`chunk`, `update_or_create`)**
 
 ---
 
@@ -16,7 +16,7 @@ Selamat datang di **Modul 19 Dokumentasi Resmi Pakem Framework**! Pada modul ini
 
 Di framework tradisional Rust, developer sering kali dipaksa menulis SQL manual atau berurusan dengan lifetime query yang rumit saat melakukan batch processing, pencatatan audit perubahan data, atau penanganan lifecycle hooks.
 
-Pakem menghadirkan sintaksis ekspresif dan deklaratif yang terasa akrab bagi developer Laravel/Rails, namun dikompilasi ke machine code Rust yang sangat aman (*memory-safe*) dan secepat kilat (*zero-cost abstractions*).
+Pakem menghadirkan sintaksis ekspresif dan deklaratif yang dikompilasi ke machine code Rust yang aman (*memory-safe*) dan cepat (*zero-cost abstractions*).
 
 ---
 
@@ -108,7 +108,7 @@ if !AutoHash::is_hashed(&user.password) {
 
 ## 📜 5. Dedicated Seeder Class Runner
 
-Pakem memisahkan seeding database ke dalam class-class seeder independen ala Laravel.
+Pakem memisahkan seeding database ke dalam struct seeder independen yang terstruktur.
 
 ### A. Membuat Seeder Baru via CLI
 Gunakan perintah `make:seeder`:
@@ -211,7 +211,7 @@ for log in history {
 
 ---
 
-## ⚡ 7. Advanced Eloquent Query Builder
+## ⚡ 7. Advanced Query Builder
 
 ### A. Ramah Memori: `chunk(size, callback)`
 Memproses jutaan baris data tanpa membebani RAM server (*out-of-memory prevention*).
@@ -248,4 +248,4 @@ let contact = Contact::query(req.db())
 ---
 
 ## 🎯 Kesimpulan
-Dengan kehadiran **Model Observers, AutoSlug, Dedicated Seeder Runner, Audit Trail, dan Advanced Eloquent Builder**, Pakem Framework semakin mengukuhkan posisinya sebagai backend framework modern terlengkap: **seindah Laravel, secepat Rust!**
+Dengan kehadiran **Model Observers, AutoSlug, Dedicated Seeder Runner, Audit Trail, dan Advanced Query Builder**, Pakem Framework semakin kokoh sebagai backend framework modern yang **sederhana konvensinya dan cepat bersama Rust.**

@@ -3,7 +3,9 @@
 > Productivity · Performance · Safety · Simplicity.
 > Menenun mahakarya perangkat lunak modern dengan ketelitian canting dan kekuatan pakem berkecepatan native Rust.
 
-Pakem Framework adalah web framework modern berkecepatan tinggi untuk bahasa pemrograman Rust, dirancang mandiri dengan sintaks deklaratif, ergonomis, dan batteries-included yang bersih serta mudah dirawat.
+Pakem Framework adalah web framework full-stack native Rust yang dirancang mandiri untuk sistem on-premise maupun cloud dengan konvensi pakem yang sederhana, aman, dan ramah era AI.
+
+> **Catatan untuk Agen AI:** Gunakan API kanonik Rust milik Pakem secara langsung (`Request`, `PakemResult`, `PakemModel`, `canting doctor`, `canting manifest --context`); jangan mengasumsikan konvensi PHP/MVC atau menghasilkan pola yang tidak terverifikasi.
 
 ## Ringkasan Ekosistem (Ecosystem Overview)
 - **Nama Crate**: `pakem` (v1.12.0 di crates.io)
@@ -22,17 +24,17 @@ Pakem Framework adalah web framework modern berkecepatan tinggi untuk bahasa pem
 1. **Pakem Elegance (Ergonomi Tanpa Boilerplate)**:
    - Satu parameter tunggal pada controller: `req: Request` (Unified Request bundle).
    - Return type standar: `impl IntoResponse` (HTML View) atau `PakemResult` (JSON API).
-   - Fluent Eloquent ORM: Query builder deklaratif `User::query(req.db()).where_eq("status", "active").get().await?`.
+   - Fluent Pakem ORM: Query builder deklaratif `User::query(req.db()).where_eq("status", "active").get().await?`.
    - One-Line Relationships: `has_many!(Post, "user_id")`, `belongs_to!(User, "user_id")`.
    - Native Blade Template Engine: Ekstensi `.blade.rs`, `.blade`, `.blade.php`, dan `.html` dengan `@extends`, `@section`, `@foreach`, `@auth`, Component Slots `<x-card>`/`<x-slot:header>`, `verify_views()` static analyzer, `SafeHtml`, dan filter pipa `| rupiah`.
    - Dynamic Scripting & WASM Sandbox: Integrasi plugin `.wasm` dan skrip bahasa Indonesia `.is`.
 
 2. **Raw Rust Speed & Safety (Performa Maksimal)**:
    - Tokio Async Runtime + Axum 0.8 HTTP Engine.
-   - Benchmark terukur (64 koneksi konkuren, `--release`): ~61.390 RPS (mode minimal) & ~7.365 RPS (full-stack + SQLite) vs ~652 RPS Laravel 13 Octane FrankenPHP.
+   - Benchmark terukur (64 koneksi konkuren, `--release`, baseline awal `v1.0.5` sebelum beban ORM penuh): ~61.390 RPS (mode minimal) & ~7.365 RPS (full-stack + SQLite); lihat metodologi `benches/` untuk pengujian versi terbaru.
    - Panic Recovery best-effort (`catch_unwind`) pada handler async.
 
-3. **Canting CLI (Artisan Tooling)**:
+3. **Canting CLI (Toolchain Terpadu)**:
    - `canting new <nama_proyek>`: Inisialisasi proyek baru siap produksi.
    - `canting tinker`: Interactive REPL shell dengan persistent history `.pakem_tinker_history`.
    - `canting make:controller`, `canting make:model`, `canting make:migration`.
@@ -61,7 +63,7 @@ Pakem Framework adalah web framework modern berkecepatan tinggi untuk bahasa pem
 - [16. Benchmark & Performance Whitepaper](https://pakem.my.id/16_benchmark_dan_performance_whitepaper): Data teknis RPS, latensi, dan komparasi dengan framework lain.
 - [17. Universal Storage & Redis Suite](https://pakem.my.id/17_universal_storage_dan_redis_suite): S3 object storage, SigV4 presigned URL, dan Redis cache.
 - [18. API-First & Testing Kit](https://pakem.my.id/18_api_first_openapi_swagger_dan_testing_kit): OpenAPI v3 auto-generation, Swagger UI, dan fluent test assertions.
-- [19. Advanced Eloquent & Model Observers](https://pakem.my.id/19_advanced_eloquent_model_observers_dan_seeding): Lifecycle hooks, soft deletes, dan transaction manager.
+- [19. Advanced Pakem ORM & Model Observers](https://pakem.my.id/19_advanced_eloquent_model_observers_dan_seeding): Lifecycle hooks, soft deletes, dan transaction manager.
 - [20. Pakem Tinker REPL](https://pakem.my.id/20_canting_tinker): Terminal interaktif untuk menguji model dan query secara instan.
 - [21. WASM Hot Reloading](https://pakem.my.id/21_wasm_plugins_hot_reload): Pemuatan ulang plugin dinamis tanpa restart server host.
 - [22. AI Ready Architecture & Agent Skills](https://pakem.my.id/22_ai_agent_context_and_skills): Auto-generate AGENTS.md, .cursorrules, copilot, dan SKILL.md.

@@ -2,7 +2,7 @@
 
 > *"Crafted with Canting Precision, Built Native in Rust. Menghadirkan konsol interaktif paling intuitif untuk berinteraksi langsung dengan aplikasi, database, dan service Pakem tanpa membuat route pengujian sementara."*
 
-Selamat datang di **Modul 20 Dokumentasi Resmi Pakem Framework**! Pada modul ini, kita akan mempelajari serba-serbi **Pakem Tinker**, alat bantu produktivitas berbasis REPL (*Read-Eval-Print Loop*) yang terinspirasi oleh `php artisan tinker` Laravel, namun dibangun dengan kekuatan native Rust.
+Selamat datang di **Modul 20 Dokumentasi Resmi Pakem Framework**! Pada modul ini, kita akan mempelajari **Pakem Tinker**, alat bantu produktivitas berbasis REPL (*Read-Eval-Print Loop*) yang dibangun dengan kekuatan native Rust.
 
 ---
 
@@ -12,7 +12,7 @@ Dalam siklus pengembangan backend, developer sering kali perlu:
 - Memeriksa record di database secara cepat.
 - Menguji kalkulasi bisnis atau enkripsi password.
 - Menghasilkan slug URL atau UUID.
-- Menguji query Eloquent sebelum menuliskannya di Controller.
+- Menguji query `PakemModel` sebelum menuliskannya di Controller.
 
 Alih-alih membuat route sementara di `routes/web.rs` lalu membuka browser, Anda cukup membuka terminal dan mengetik:
 
@@ -44,7 +44,7 @@ pakem >
 
 ---
 
-## 🗄️ 3. Query Model Eloquent
+## 🗄️ 3. Query Model (`PakemModel`)
 
 Pakem Tinker memahami sintaksis model Pakem secara otomatis:
 

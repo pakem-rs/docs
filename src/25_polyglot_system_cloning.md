@@ -22,7 +22,7 @@ Migrasi aplikasi dari bahasa pemrograman lama (PHP, C#, Java, Python) ke **Rust*
 
 ## 🗄️ 2. `canting clone:db` (Database Reverse Engineering)
 
-Memindai database fisik aktif (SQLite, PostgreSQL, MySQL/MariaDB) dan otomatis menghasilkan Model Rust lengkap dengan relasi Eloquent:
+Memindai database fisik aktif (SQLite, PostgreSQL, MySQL/MariaDB, MSSQL) dan otomatis menghasilkan Model Rust lengkap dengan relasi `PakemModel`:
 
 ```bash
 # Kloning seluruh skema database aktif
@@ -73,7 +73,7 @@ let (is_valid, needs_rehash) = Hash::check_with_migration("password123", &user.p
 
 if is_valid {
     if needs_rehash {
-        // Password cocok tapi masih berformat lama (Laravel $2y$, CI3 SHA1, atau MD5)
+        // Password cocok tapi masih berformat lama (Bcrypt $2y$, CI3 SHA1, atau MD5)
         // Otomatis re-hash ke standar Tri-Layer Pakem (Layer 0 Sandi A-N Hybrid -> Layer 1 Pepper -> Layer 2 Bcrypt)!
         let new_hash = Hash::make("password123");
         User::query(req.db())

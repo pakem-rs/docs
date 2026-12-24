@@ -1,19 +1,19 @@
 # 📘 Modul 05: Blade Template Engine
 
-Pakem mengadopsi sintaks **Laravel Blade** murni secara native di Rust (`resources/views/**/*.blade.rs`). Engine Blade di Pakem berjalan tanpa ketergantungan runtime berat, mendukung caching otomatis, pipeline filter berantai, dan delegasi ke plugin WASM Sandbox.
+Pakem menghadirkan sintaks **Pakem Blade** murni secara native di Rust (`resources/views/**/*.blade.rs`). Engine Blade di Pakem berjalan tanpa ketergantungan runtime berat, mendukung caching otomatis, pipeline filter berantai, dan delegasi ke plugin WASM Sandbox.
 
 ---
 
 ## 1. Menampilkan Variabel & Escaping
 
 ### Escaped Output (Aman dari XSS)
-Gunakan kurung kurawal ganda <code v-pre>{{ ... }}</code> untuk mencetak variabel yang otomatis di-escape HTML. Di Pakem Blade, **tanda `$` bersifat opsional**: Anda dapat menulis gaya Rust yang bersih tanpa `$` (konsisten dengan Controller), maupun gaya PHP/Laravel memakai `$`:
+Gunakan kurung kurawal ganda <code v-pre>{{ ... }}</code> untuk mencetak variabel yang otomatis di-escape HTML. Di Pakem Blade, **tanda `$` bersifat opsional**: Anda dapat menulis gaya Rust yang bersih tanpa `$` (konsisten dengan Controller), maupun gaya `$` untuk kompatibilitas template lama:
 ```html
 <!-- Gaya Rust (Direkomendasikan — konsisten tanpa $) -->
 <h1>Halo, {{ user.name }}!</h1>
 <p>Email: {{ user.email }}</p>
 
-<!-- Gaya PHP/Laravel (Tetap didukung) -->
+<!-- Gaya dengan prefix $ (Tetap didukung) -->
 <h1>Halo, {{ $user.name }}!</h1>
 ```
 
@@ -195,7 +195,7 @@ Eksekusi logika perhitungan skrip Indonesian Script (`.is`) tanpa reload server:
 Pakem Blade mendukung passing parameter ke sub-view via array binding maupun fungsi `compact(...)` dengan isolasi sub-context:
 
 ```html
-<!-- Menggunakan Array Binding ala Laravel -->
+<!-- Menggunakan Array Binding -->
 @include('shared.alert', ['type' => 'danger', 'message' => 'Terjadi kesalahan sistem'])
 
 <!-- Menggunakan compact() -->
@@ -251,7 +251,7 @@ Pakem Blade mendukung integrasi modern asset bundler langsung di template:
     <!-- Vite Bundler Tag -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    <!-- Laravel Mix Helper Fallback -->
+    <!-- Asset Mix Helper Fallback -->
     <link rel="stylesheet" href="{{ mix('css/app.css') }}">
 </head>
 ```
@@ -347,7 +347,7 @@ Metode `.render(req).await` (atau `.render(&req).await`) secara otomatis:
 ---
 
 ### Navigasi Modul:
-- **Sebelumnya**: [Modul 04: Model & Eloquent ORM](./04_model_dan_eloquent_orm.md) 
+- **Sebelumnya**: [Modul 04: Model & Pakem ORM](./04_model_dan_eloquent_orm.md) 
 - **Berikutnya**: [Modul 06: WASM Sandbox & Plugin](./06_wasm_sandbox_dan_plugin.md) ➔
 ---
 

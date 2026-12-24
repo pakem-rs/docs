@@ -6,7 +6,7 @@
 
 ## 🎯 1. Pengenalan Pakem Live
 
-**Pakem Live** adalah paradigma *Server-Driven Reactive UI* pertama di dunia yang dibangun di atas performa mentah **Rust, Tokio, dan Axum**. Terinspirasi dari Laravel Livewire 3 dan Phoenix LiveView, Pakem Live memungkinkan Anda membuat komponen UI interaktif (seperti counter, live search, filter data table dinamis, modal popup, dan validasi form real-time) **murni menggunakan Rust dan Blade**.
+**Pakem Live** adalah paradigma *Server-Driven Reactive UI* yang dibangun di atas performa **Rust, Tokio, dan Axum**. Pakem Live memungkinkan Anda membuat komponen UI interaktif (seperti counter, live search, filter data table dinamis, modal popup, dan validasi form real-time) **murni menggunakan Rust dan Blade**.
 
 ### Keunggulan Utama:
 1. **Zero JavaScript Overhead**: Tidak perlu setup bundler (Webpack, Vite, npm, node_modules).
@@ -14,7 +14,7 @@
 3. **Tri-Dialect Engine**: Mendukung 3 dialek interaksi sekaligus:
    * **🇮🇩 Dialek Indonesia (`kilat:*`)**: `kilat:klik`, `kilat:model`, `kilat:tunggu`, `kilat:yakin`
    * **🌐 Dialek Universal (`live:*`)**: `live:click`, `live:model`, `live:loading`, `live:confirm`
-   * **🅰️ Dialek Laravel Legacy (`wire:*`)**: `wire:click`, `wire:model`, `wire:loading`, `wire:confirm`
+   * **🔄 Dialek Legacy Alias (`wire:*`)**: `wire:click`, `wire:model`, `wire:loading`, `wire:confirm`
 4. **DOM Morphing Cerdas (Idiomorph)**: Memperbarui hanya tag dan atribut yang berubah tanpa merusak kursor, fokus input yang sedang diketik, atau posisi scroll pengguna.
 5. **Keamanan Kriptografis (HMAC-SHA256)**: State yang dikirim ke browser dienkripsi dan ditandatangani menggunakan `APP_KEY`, mencegah manipulasi parameter melalui DevTools browser.
 

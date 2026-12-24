@@ -1,15 +1,15 @@
-# 📖 Pakem Cookbook (PHP / Laravel · JavaScript · Pakem)
+# 📖 Pakem Cookbook (PHP · JavaScript · Pakem)
 
 > 🌐 **Language / Bahasa:** [Bahasa Indonesia](../recipes.md) · [English](./recipes.md)
 
-This cookbook pairs 12 common real-world application tasks across **PHP / Laravel**, **JavaScript**, and **Pakem**. Every `rust` snippet below is verified by `cargo test --doc`.
+This cookbook pairs 12 common real-world application tasks across **PHP**, **JavaScript**, and **Pakem**. Every `rust` snippet below is verified by `cargo test --doc`.
 
 ---
 
 ## Recipe 01: Next sequence number from query rows
 **Need:** Extract the largest number from a formatted column (e.g. `"SPJ-0012"`) and add 1.
 
-**PHP / Laravel:**
+**PHP:**
 ```php
 $next = $rows->pluck('nomor_urut')
     ->map(fn($s) => (int) preg_replace('/\D/', '', $s))
@@ -41,7 +41,7 @@ assert_eq!(nomor, 13);
 ## Recipe 02: Concurrency-safe automatic document numbering
 **Need:** Generate formatted document numbers (`"0012/SPJ/XII/2026"`) without duplicates under concurrent requests.
 
-**PHP / Laravel:**
+**PHP:**
 ```php
 $nomor = DB::transaction(fn() => /* lockForUpdate on sequences table */);
 ```
@@ -68,7 +68,7 @@ assert_eq!(nomor, "0012/SPJ/XII/2026");
 ## Recipe 03: Multi-column & detail-table search
 **Need:** Search one keyword across header columns, joined tables, and `EXISTS` detail subqueries.
 
-**PHP / Laravel:**
+**PHP:**
 ```php
 $q->where(fn($q) => $q->whereAny(['h.no_spj', 'h.nama_spj', 's.nama_detail'], 'like', "%$term%")
     ->orWhereExists(fn($sub) => /* ... */));
@@ -96,7 +96,7 @@ let _ = search;
 ## Recipe 04: Convert `31/12/2026` to ISO `2026-12-31`
 **Need:** Convert `dd/mm/yyyy` input to `yyyy-mm-dd` while rejecting invalid calendar dates.
 
-**PHP / Laravel:**
+**PHP:**
 ```php
 $iso = Carbon::createFromFormat('d/m/Y', $raw)->format('Y-m-d');
 ```
@@ -120,7 +120,7 @@ assert!(parse_date("31/02/2026").is_none());
 ## Recipe 05: Format Rupiah & Indonesian currency words (`terbilang`)
 **Need:** Format currency amounts as `"Rp 1.500.000"` and spell them out for receipts.
 
-**PHP / Laravel:**
+**PHP:**
 ```php
 $rp = 'Rp ' . number_format($amount, 0, ',', '.');
 ```
@@ -143,7 +143,7 @@ assert_eq!(terbilang_rupiah(1500), "seribu lima ratus rupiah");
 ## Recipe 06: Parse Indonesian & international decimals
 **Need:** Parse `"1.234,56"` or `"1,234.56"` into exact `Decimal` without floating-point drift.
 
-**PHP / Laravel:**
+**PHP:**
 ```php
 $val = (float) str_replace(['.', ','], ['', '.'], $raw);
 ```
@@ -167,7 +167,7 @@ assert_eq!(parse_decimal("1,234.56"), Some(dec!(1234.56)));
 ## Recipe 07: Emoji-safe text truncation, masking & slugs
 **Need:** Truncate strings by Unicode characters, mask IDs, and generate URL slugs.
 
-**PHP / Laravel:**
+**PHP:**
 ```php
 $short = Str::limit($text, 10);
 $mask  = Str::mask($id, '*', 0, -4);
@@ -194,7 +194,7 @@ assert_eq!(slug("Laporan SPJ Bulan Desember!"), "laporan-spj-bulan-desember");
 ## Recipe 08: Extract digits & left-pad codes
 **Need:** Strip non-digits or zero-pad sequence integers.
 
-**PHP / Laravel:**
+**PHP:**
 ```php
 $digit = preg_replace('/\D/', '', $code);
 $pad   = str_pad((string) $n, 4, '0', STR_PAD_LEFT);
@@ -220,7 +220,7 @@ assert_eq!(pad_left(12, 4), "0012");
 ## Recipe 09: Pluck a column & sum exact `Decimal` values
 **Need:** Collect non-null strings from rows or compute exact monetary totals.
 
-**PHP / Laravel:**
+**PHP:**
 ```php
 $codes = $rows->pluck('kode')->filter()->values();
 $total = $rows->sum('nilai');
@@ -252,7 +252,7 @@ assert_eq!(rows.sum_decimal("nilai"), dec!(1500.00));
 ## Recipe 10: Group and index rows by key
 **Need:** Group rows by category or build a lookup map by key.
 
-**PHP / Laravel:**
+**PHP:**
 ```php
 $grouped = $rows->groupBy('kategori');
 $keyed   = $rows->keyBy('kode');
@@ -283,7 +283,7 @@ assert_eq!(rows.key_by("kode").get("A1").and_then(|r| r.opt_str("kategori")), So
 ## Recipe 11: Indonesian long dates & WIB/WITA/WIT time zones
 **Need:** Format `"Kamis, 31 Desember 2026"` and read local time in WIB, WITA, or WIT.
 
-**PHP / Laravel:**
+**PHP:**
 ```php
 $text = $date->locale('id')->isoFormat('dddd, D MMMM YYYY');
 $wib  = now('Asia/Jakarta');
@@ -310,7 +310,7 @@ let _today = today();
 ## Recipe 12: Declarative validation & automatic transactions
 **Need:** Validate incoming payloads and wrap database writes in an automatic transaction.
 
-**PHP / Laravel:**
+**PHP:**
 ```php
 $data = $request->validate(['title' => 'required|min:5']);
 DB::transaction(fn() => Post::create($data));

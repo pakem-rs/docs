@@ -3,21 +3,24 @@ layout: home
 
 hero:
   name: "Pakem Framework"
-  text: "Productivity · Performance · Safety · Simplicity"
-  tagline: "Native Rust fullstack web framework. Mengadopsi filosofi produktivitas tinggi dengan desain native Rust, berpegang pada pakem yang konsisten dan canting sebagai alat ekspresi karya."
+  text: "Konvensi Sederhana, Kecepatan Native Rust, Aman untuk Era AI"
+  tagline: "v1.12.0 (MSRV Rust 1.85 · Edition 2024) — Framework web full-stack native Rust untuk operasional on-premise maupun cloud di Indonesia dan Asia Tenggara."
   image:
     src: /logo.svg
     alt: Pakem Framework Logo
   actions:
     - theme: brand
-      text: "Mulai Petualangan ➔"
+      text: "Mulai Cepat ➔"
       link: "/01_instalasi_dan_persyaratan"
     - theme: alt
-      text: "🎨 Pakem Aurora"
-      link: "/14_pakem_aurora_starter_kit"
+      text: "🛡️ Stabilitas & Keamanan"
+      link: "/stabilitas_dan_keamanan"
     - theme: alt
-      text: "📊 Data Benchmark"
-      link: "/16_benchmark_dan_performance_whitepaper"
+      text: "🏥 Showcase Nyata"
+      link: "/showcase_dan_kontribusi"
+    - theme: alt
+      text: "🌐 English"
+      link: "/en/"
 
 features:
   - icon: 🚀
@@ -25,19 +28,19 @@ features:
     details: Membangun aplikasi lebih cepat tanpa boilerplate berlebihan melalui Unified Request bundle, Typed Extractors, pakem-orm, AST Blade, dan Canting CLI.
   - icon: ⚡
     title: Performance
-    details: Optimasi berbasis benchmark — compile-time SQL, cache cerdas, efficient AST rendering, hingga 124.600+ RPS (Router::serve_minimal) & zero-overhead ORM.
+    details: Single-binary native Rust tanpa garbage collector — baseline awal v1.0.5 (sebelum beban ORM penuh) mencatat 61.390 RPS (minimal) & 7.365 RPS (full-stack SQLite), fokus efisiensi CPU/RAM.
   - icon: 🛡️
     title: Safety
     details: Keamanan memori Rust dipadukan dengan panic recovery (catch_unwind), RBAC router middleware (.auth, .permission), parameterized SQL, dan template aman UTF-8.
   - icon: ✨
     title: Simplicity
     details: API yang mudah dipahami, konvensi yang konsisten (Pakem), serta tooling Canting untuk menorehkan struktur aplikasi secara presisi.
-  - icon: 🌟
-    title: Pakem Aurora Starter Kit
-    details: Starter kit autentikasi & dashboard elegan dengan Pure Native Blade + Tailwind CSS. Zero JS runtime bloat dengan rendering HTML server-side instan.
-  - icon: 🇮🇩
-    title: Karya Ekosistem Indonesia
-    details: Dilengkapi Faker data realistis Indonesia (nama, telepon, alamat, rupiah) serta dukungan kompilator skrip dinamis berbasis bahasa Indonesia (.is).
+  - icon: 🏥
+    title: Siap On-Premise & Legacy
+    details: Koneksi langsung SQLite, PostgreSQL, MySQL, dan SQL Server (Tiberius) untuk migrasi aplikasi rumah sakit, koperasi, dan UMKM tanpa runtime berat.
+  - icon: 🤖
+    title: Aman untuk Era AI (Anti-Vibe-Coding)
+    details: Dilengkapi canting doctor --strict, pakem-app-manifest (canting manifest --context), dan satu jalur kanonik agar pemula serta asisten AI tetap aman.
 ---
 
 <div style="margin-top: 4rem; text-align: center;">
@@ -111,14 +114,14 @@ canting serve</code></pre>
   <details style="margin-top: 1rem; padding: 1rem 1.5rem; background: var(--vp-c-bg-soft); border-radius: 10px;">
     <summary style="font-weight: 700; cursor: pointer; color: var(--vp-c-text-1);">Apa perbedaan utama Pakem Framework dibanding Axum atau Actix-web biasa?</summary>
     <p style="margin-top: 0.75rem; color: var(--vp-c-text-2); line-height: 1.6;">
-      Axum dan Actix-web adalah HTTP engine tingkat rendah (micro-framework) yang membutuhkan konfigurasi puluhan library terpisah untuk database, view, auth, session, websocket, dan queue. <strong>Pakem Framework</strong> adalah solusi <em>Batteries-Included</em> (full-stack) lengkap dengan Unified <code>Request</code> bundle, Fluent Eloquent ORM, Native Blade template engine, starter kit autentikasi Aurora, serta Artisan-like CLI Toolchain (<code>canting</code>).
+      Axum dan Actix-web adalah HTTP engine tingkat rendah (micro-framework) yang membutuhkan konfigurasi puluhan library terpisah untuk database, view, auth, session, websocket, dan queue. <strong>Pakem Framework</strong> adalah solusi <em>Batteries-Included</em> (full-stack) lengkap dengan Unified <code>Request</code> bundle, <strong>Pakem ORM</strong> (<code>PakemModel</code> bertipe &amp; multi-dialek), <strong>Pakem Template</strong> (<code>pakem-blade</code>), starter kit <strong>Pakem Aurora</strong>, serta <strong>Canting CLI</strong> (<code>canting new</code>, <code>doctor</code>, <code>manifest --context</code>).
     </p>
   </details>
 
   <details style="margin-top: 1rem; padding: 1rem 1.5rem; background: var(--vp-c-bg-soft); border-radius: 10px;">
     <summary style="font-weight: 700; cursor: pointer; color: var(--vp-c-text-1);">Seberapa cepat performa Pakem Framework?</summary>
     <p style="margin-top: 0.75rem; color: var(--vp-c-text-2); line-height: 1.6;">
-      Pada benchmark terukur awal di mesin Windows (64 koneksi konkuren, `--release`, **baseline Pakem 1.0.5** sebelum penambahan modul ORM & macro lanjutan), Pakem mencapai <strong>61.390 RPS</strong> (`/plaintext`) dan <strong>34.090 RPS</strong> (`/db-users` SQLite) dalam mode minimal (<code>.without_default_middleware()</code>), serta <strong>7.365 RPS</strong> dalam mode full-stack default — 8× hingga 12,4× lebih cepat dibanding Laravel 13 Octane FrankenPHP (~652 RPS) pada mesin yang sama.
+      Pada pengukuran baseline awal <strong>v1.0.5</strong> di mesin Windows (64 koneksi konkuren, <code>--release</code>, sebelum penambahan modul ORM &amp; macro lanjutan), Pakem mencatat <strong>61.390 RPS</strong> (<code>/plaintext</code>), <strong>34.090 RPS</strong> (<code>/db-users</code> SQLite) pada mode minimal (<code>.without_default_middleware()</code>), dan <strong>7.365 RPS</strong> pada mode full-stack default. Fokus utama Pakem v1.12.0 adalah efisiensi CPU/RAM native dan single-binary deployment; lihat metodologi <code>benches/</code> pada <a href="/stabilitas_dan_keamanan">halaman Stabilitas &amp; Keamanan</a>.
     </p>
   </details>
 

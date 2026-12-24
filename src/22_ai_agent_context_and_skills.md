@@ -66,7 +66,7 @@ AI Agent akan:
 
 ## 💬 5. Pakem Native AI Facade (`pakem::ai`)
 
-Panggil model AI populer secara ekspresif ala Laravel:
+Panggil model AI populer secara ekspresif dan ringkas:
 ```rust
 use pakem::prelude::*;
 
