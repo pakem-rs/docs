@@ -36,16 +36,19 @@ pub async fn show(req: Request) -> PakemResult {
 }
 ```
 
-### C. Trait `Serialize` & `Deserialize` (`serde`)
-Mengonversi struct Rust ke/dari JSON secara otomatis (untuk API response, session, manifest, dan form):
+### C. Trait `Serialize`, `Deserialize` (`serde`) & `JsonContract` (`pakem::fluent`)
+Mengonversi struct Rust ke/dari JSON secara otomatis (untuk API response, session, manifest, dan form). Mulai `pakem v1.13.0`, tersedia supertrait `JsonContract: Serialize + DeserializeOwned` serta alias `JsonValue`, `JsonMap`, dan `JsonArray` di `pakem::prelude::*`:
 
 ```rust
+use pakem::prelude::*;
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CreatePostPayload {
     pub title: String,
     pub body: String,
+    #[serde(flatten)]
+    pub extra: JsonMap,
 }
 ```
 
@@ -59,6 +62,7 @@ Helper di Pakem dirancang untuk memangkas *boilerplate* berulang sambil menjaga 
 | :--- | :--- | :--- |
 | **`req: Request`** | Bundle tunggal untuk DB, user, path ID, query, pagination, view, dan JSON response. | `req.db()`, `req.id_or_fail()?`, `req.ok(data)`, `req.view("home").render().await` |
 | **`Row` Getter** | Mengambil kolom dinamis secara aman lintas DB (SQLite/Postgres/MySQL/MSSQL). | `row.string("name")?`, `row.int("id")?`, `row.text("kode")?` |
+| **`pakem::fluent`** | Alias JSON (`JsonValue`, `JsonMap`, `JsonArray`, `JsonContract`, `json_merge`) dan `PakemData` zero-copy. | `data.str_or("a.b", "-")`, `data.raw_array("items")`, `data.raw_chunks("items", 50)` |
 | **`pakem::assets`** | URL & tag HTML hash-busted aman XSS dengan SRI `sha384-`. | `manifest.url_for("css/app.css")?`, `manifest.tag_for("js/app.js", nonce)?` |
 | **`pakem::request_id`** | Validasi/generasi UUID v7 dan propagasi `x-request-id`. | `pakem_orm::ambient::current_request_id()` |
 | **`pakem::testing`** | Kit pengujian opt-in (khusus `[dev-dependencies]`). | `TestTxGuard::begin(&pool)`, `TestClient::new(router)` |

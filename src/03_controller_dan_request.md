@@ -274,3 +274,104 @@ Gaya handler klasik (`req: Request -> PakemResult`, `ValidatedForm<T>`, `Validat
 Untuk tugas harian di controller dan service (format Rupiah, `terbilang`, `parse_date` / `date_iso`, `RowsExt`, `Number`, `Search`), gunakan helper bawaan dari `pakem::prelude::*`:
 - 📖 [Buku Resep Pakem (PHP / JS / Pakem)](./recipes.md)
 - 📚 [Kamus Rust & Cheat Sheet: Dari PHP / JS ke Pakem](./kamus_dan_cheat_sheet.md)
+
+---
+
+## 12. Standar Modul Atomik, Mode DTO & `pakem::fluent` (`v1.13.0`)
+
+Mulai **`pakem v1.13.0`** dan **`canting v1.9.0`**, setiap fitur baru disarankan memakai tata letak **modul atomik** agar controller tetap tipis, rapi, dan mudah dirawat bersama tim maupun AI agent:
+
+```text
+src/modules/<feature>/
+├── mod.rs          # Exports & registrasi route
+├── dto.rs          # Kontrak Typed DTO (Metode A) + Hybrid JsonMap
+├── controller.rs   # Layer HTTP tipis (tanpa struct inline, SQL, atau .unwrap())
+└── service.rs      # Logika bisnis, transaksi & batch query database
+```
+
+### A. Scaffolding Otomatis dengan `canting make:module`
+
+```powershell
+# Metode A (default): Typed DTO + Hybrid JsonMap
+canting make:module gudang_farmasi
+
+# Metode B: Payload JSON dinamis dengan PakemData + raw_chunks
+canting make:module webhook_bpjs --mode dynamic
+
+# Timpa file yang sudah ada (opsional)
+canting make:module gudang_farmasi --force
+```
+
+### B. Memilih Metode A (Typed DTO) vs Metode B (`PakemData`)
+
+| Situasi | Gunakan | Alasan |
+| :--- | :--- | :--- |
+| Form / API terprediksi (CRUD, POS, gudang) | **Metode A: Typed DTO (`dto.rs`)** | Paling cepat, akses `dto.field`, autocomplete IDE, kontrak compile-time |
+| Mayoritas bertipe + field tambahan opsional | **Metode A Hybrid (`#[serde(flatten)] pub extra: JsonMap`)** | Validasi inti ketat + ekstensi fleksibel |
+| JSON sangat dinamis / webhook / array bersarang bebas | **Metode B: `PakemData` (`pakem::fluent`)** | Akses dot-path aman tanpa panic; pakai `raw_array()` / `raw_chunks()` untuk array besar |
+
+### C. Alias JSON & Helper `pakem::fluent` (Tersedia di `pakem::prelude::*`)
+
+- `JsonValue` — alias `serde_json::Value`
+- `JsonMap` — alias `serde_json::Map<String, Value>`
+- `JsonArray` — alias `Vec<Value>`
+- `JsonContract` — supertrait `Serialize + DeserializeOwned`
+- `json_merge(base, overlay)` — menggabungkan dua `JsonMap` (`overlay` menimpa `base`)
+
+### D. Contoh Metode A (Typed DTO + Hybrid `JsonMap`)
+
+```rust
+use pakem::prelude::*;
+use serde::{Deserialize, Serialize};
+
+#[derive(Debug, Deserialize)]
+pub struct ItemResepDto {
+    pub kode_obat: String,
+    pub qty: i64,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct SimpanResepDto {
+    pub no_reg: String,
+    pub items: Vec<ItemResepDto>,
+    #[serde(flatten)]
+    pub extra: JsonMap, // menangkap field tambahan dinamis
+}
+
+pub async fn store_typed(req: Request, dto: SimpanResepDto) -> PakemResult<Response> {
+    for _batch in dto.items.chunks(50) {
+        // Insert batch menggunakan parameterized query / ORM
+    }
+    Ok(Json(serde_json::json!({ "ok": true, "total": dto.items.len() })).into_response())
+}
+```
+
+### E. Contoh Metode B (`PakemData` + Zero-Copy `raw_array` / `raw_chunks`)
+
+```rust
+use pakem::prelude::*;
+
+pub async fn store_dynamic(req: Request, payload: JsonValue) -> PakemResult<Response> {
+    let data = PakemData::from(payload);
+    let no_reg = data.str_or("no_reg", "TANPA-REG");
+    let umur = data.i64_or("pasien.umur", 0);
+    let aktif = data.bool("pasien.aktif");
+
+    // Zero-copy: hindari cloning Vec<Value> pada array besar
+    let total_item = data.raw_array("items").len();
+    for _batch in data.raw_chunks("items", 50) {
+        // Proses batch secara langsung tanpa clone ulang isi JSON
+    }
+
+    // Ambil satu kolom string dari array of object
+    let _kodes: Vec<&str> = data.pluck("items", "kode_obat");
+
+    Ok(Json(serde_json::json!({
+        "no_reg": no_reg,
+        "umur": umur,
+        "aktif": aktif,
+        "total_item": total_item
+    }))
+    .into_response())
+}
+```

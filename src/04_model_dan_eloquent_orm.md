@@ -926,6 +926,19 @@ Untuk pencarian banyak kolom yang aman dari wildcard dan injeksi SQL, penomoran 
 
 ---
 
+## 17. Pembaruan `pakem-orm v0.8.0` (`TestTxGuard`, `request_id` & Slow-Query Redaction)
+
+- **`TestTxGuard` & `SAVEPOINT` Auto-Rollback (`testing` feature opt-in)**:
+  - Aktifkan hanya di `[dev-dependencies]` (`pakem = { version = "1.13.0", features = ["testing"] }`).
+  - Seluruh query dan `run_transactional_on` di dalam `TestTxGuard::scope` memakai `SAVEPOINT` monotonik (`pakem_sp_<n>`), menekan side-effect `tx_on_commit_named`, lalu di-rollback penuh saat `guard.rollback().await` dipanggil.
+- **Konteks `request_id` (`pakem_orm::ambient`)**:
+  - `current_request_id()` dan `scope_request_id(id, fut)` menghubungkan `x-request-id` dari middleware HTTP langsung ke log ORM dan transaksi.
+- **Slow-Query Log Produksi (`QueryObsConfig` & `fingerprint_sql`)**:
+  - Atur ambang via `PAKEM_SLOW_QUERY_MS` (default `200`), `PAKEM_SLOW_QUERY_ERROR_MS` (default `2000`), dan `PAKEM_QUERY_FINGERPRINT_MAX_LEN` (default `240`).
+  - `fingerprint_sql(sql, max_len)` secara otomatis meredaksi literal `'...'` dan angka berdiri sendiri menjadi `?` agar tidak ada data sensitif yang bocor ke log produksi.
+
+---
+
 ### Navigasi Modul:
 
 - **Sebelumnya**: [Modul 03: Controller & Request](./03_controller_dan_request.md) 
