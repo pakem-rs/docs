@@ -28,7 +28,7 @@ features:
     details: Membangun aplikasi lebih cepat tanpa boilerplate berlebihan melalui Unified Request bundle, Typed Extractors, pakem-orm, AST Blade, dan Canting CLI.
   - icon: ⚡
     title: Performance
-    details: Single-binary native Rust tanpa garbage collector — baseline awal v1.0.5 (sebelum beban ORM penuh) mencatat 61.390 RPS (minimal) & 7.365 RPS (full-stack SQLite), fokus efisiensi CPU/RAM.
+    details: Single-binary native Rust tanpa garbage collector — fokus pada efisiensi CPU/RAM, keamanan memori, dan deployment sederhana. Lihat metodologi & baseline historis di halaman Benchmark.
   - icon: 🛡️
     title: Safety
     details: Keamanan memori Rust dipadukan dengan panic recovery (catch_unwind), RBAC router middleware (.auth, .permission), parameterized SQL, dan template aman UTF-8.
@@ -70,29 +70,31 @@ pub async fn index(req: Request) -> PakemResult {
 ```
 
 ```rust [⚙️ Axum Mentah (Tanpa Pakem)]
-// Terlalu banyak boilerplate extractor dan penanganan error manual
+use axum::{extract::State, http::StatusCode, response::Json};
+use sqlx::{Pool, Sqlite};
+use std::sync::Arc;
+
+// Contoh valid Axum: mengelola state pool, query SQL, dan error mapping secara manual
 pub async fn index(
     State(pool): State<Arc<Pool<Sqlite>>>,
-    Query(params): Query<FilterParams>,
-    Session(session): Session,
-) -> Result<Html<String>, (StatusCode, String)> {
+) -> Result<Json<Vec<User>>, (StatusCode, String)> {
     let users = sqlx::query_as::<_, User>("SELECT * FROM users WHERE is_active = ?")
         .bind(true)
         .fetch_all(&*pool)
         .await
         .map_err(|e| (StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?;
-        
-    // Harus merakit template engine pihak ketiga secara manual...
+
+    Ok(Json(users))
 }
 ```
 
 :::
 
 <div style="margin-top: 4rem; text-align: center; padding: 2rem; background: var(--vp-c-bg-soft); border-radius: 12px;">
-  <h3>🚀 Mulai Aplikasi Web Pertama Anda Dalam 30 Detik</h3>
-  <p style="color: var(--vp-c-text-2); margin-bottom: 1.5rem;">Cukup pasang Canting CLI resmi dan bangkitkan proyek baru:</p>
+  <h3>🚀 Mulai Aplikasi Web Pertama Anda</h3>
+  <p style="color: var(--vp-c-text-2); margin-bottom: 1.5rem;">Pasang Canting CLI resmi (membutuhkan Rust 1.85+ / edition 2024) dan bangkitkan proyek baru:</p>
   <pre style="display: inline-block; text-align: left; background: #0f172a; color: #38bdf8; padding: 1rem 1.5rem; border-radius: 8px; font-weight: 600;"><code>cargo install canting
-canting new my_app --aurora
+canting new my_app
 cd my_app
 canting serve</code></pre>
 </div>
@@ -121,7 +123,7 @@ canting serve</code></pre>
   <details style="margin-top: 1rem; padding: 1rem 1.5rem; background: var(--vp-c-bg-soft); border-radius: 10px;">
     <summary style="font-weight: 700; cursor: pointer; color: var(--vp-c-text-1);">Seberapa cepat performa Pakem Framework?</summary>
     <p style="margin-top: 0.75rem; color: var(--vp-c-text-2); line-height: 1.6;">
-      Pada pengukuran baseline awal <strong>v1.0.5</strong> di mesin Windows (64 koneksi konkuren, <code>--release</code>, sebelum penambahan modul ORM &amp; macro lanjutan), Pakem mencatat <strong>61.390 RPS</strong> (<code>/plaintext</code>), <strong>34.090 RPS</strong> (<code>/db-users</code> SQLite) pada mode minimal (<code>.without_default_middleware()</code>), dan <strong>7.365 RPS</strong> pada mode full-stack default. Fokus utama Pakem v1.12.0 adalah efisiensi CPU/RAM native dan single-binary deployment; lihat metodologi <code>benches/</code> pada <a href="/stabilitas_dan_keamanan">halaman Stabilitas &amp; Keamanan</a>.
+      Pakem berjalan sebagai binary native Rust di atas Tokio &amp; Axum 0.8 tanpa Garbage Collector. Fokus utama <strong>Pakem v1.13.0</strong> adalah efisiensi CPU/RAM, keamanan memori, dan kemudahan deployment single-binary. Untuk metodologi pengukuran, catatan keterbatasan, serta baseline historis lengkap, silakan baca <a href="/16_benchmark_dan_performance_whitepaper">halaman Benchmark &amp; Performa</a>.
     </p>
   </details>
 

@@ -1,7 +1,8 @@
 # 📊 Modul 16: Laporan Benchmark & Performa Reproducible
 
-> **Prinsip Utama:** *"Productivity · Performance · Safety · Simplicity — Crafted with Canting Precision, Built Native in Rust."*  
-> Dokumen ini menyajikan hasil pengujian performa **nyata, jujur, dan dapat direproduksi** untuk **Pakem Framework** (`v1.2.1`) serta **Pakem ORM** (`v0.1.2`) melawan ekosistem native Rust lainnya.
+> **Prinsip Utama:** *"Productivity · Performance · Safety · Simplicity — Crafted with Canting Precision, Built Native in Rust."*
+>
+> **Catatan Keterbatasan (Baseline Historis):** Angka di bawah adalah baseline historis **Pakem `v1.2.1`** dan **`pakem-orm v0.1.2`** (1 kali jalan, `5 detik/endpoint`, `c=64`) **belum** menyertakan `env.json` maupun ulangan ≥ 10 pada versi `1.13.0` / `0.8.0`. Lihat `docs/claims.md` di repo `framework` dan bagian **Metodologi Benchmark v2** di bawah.
 
 ---
 
@@ -16,8 +17,13 @@ Pengujian mengikuti endpoint standar [`the-benchmarker/web-frameworks`](https://
 | **Pakem 1.2.1 (Full-Stack Default)** | 10,358.9 | 12,326.8 | 12,131.3 | `5.08–5.48ms` / `10.14–17.05ms` |
 
 ### Kesimpulan Jujur
-1. **`Router::serve_minimal()` = Zero-Overhead di atas Axum**: Dengan menghindari cloning `AppState` per-request untuk rute stateless/API cepat, Pakem mencapai **118.6k–124.6k RPS** (setara/sedikit unggul atas Axum 0.8 polos).
-2. **Full-Stack Default**: Dalam mode *batteries-included* (Session SQLite, CSRF protection, rate limiter, i18n, compression, security headers), seluruh lapisan keamanan aktif secara otomatis pada setiap request di kisaran **10.3k–12.3k RPS**.
+1. **`Router::serve_minimal()` = Setara Axum 0.8 dalam margin ukur**: Dengan menghindari cloning `AppState` per-request untuk rute stateless/API cepat, selisih dengan Axum 0.8 polos hanya sekitar **~1.7–1.8%** pada satu kali jalan (`5 detik`), sehingga dibaca sebagai *setara dalam margin ukur*.
+2. **Full-Stack Default**: Dalam mode *batteries-included* (Session SQLite, CSRF protection, rate limiter, i18n, compression, security headers), seluruh lapisan keamanan aktif secara otomatis pada setiap request (baseline historis `v1.2.1`: `10.3k–12.3k RPS`).
+
+### Metodologi Benchmark v2 (Standar Baru)
+- **Satu sumber angka:** `benches/results/latest.json` disertai spesifikasi mesin otomatis (`env.json`: OS, kernel, CPU, RAM, `rustc`, profil rilis, versi crate, commit, dan alat beban).
+- **Ulangan & durasi:** pemanasan `10 detik`, ukur `30 detik`, minimal **10 ulangan** per skenario (bukan 1 kali jalan 5 detik).
+- **Pemisahan skenario:** pisahkan router minimal, full-stack (sesi/CSRF/ORM), dan ORM murni (SQLite memori, PostgreSQL, MySQL).
 
 ---
 

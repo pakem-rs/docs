@@ -11,12 +11,34 @@ export default defineConfig({
     hostname: 'https://pakem.my.id'
   },
 
+  transformPageData(page) {
+    const site = 'https://pakem.my.id'
+    const cleanPath = page.relativePath
+      .replace(/(^|\/)index\.md$/, '$1')
+      .replace(/\.md$/, '')
+    const canonicalUrl = cleanPath ? `${site}/${cleanPath}` : `${site}/`
+    const title = page.frontmatter.title || page.title || 'Pakem Framework'
+    const description =
+      page.frontmatter.description ||
+      page.description ||
+      'Productivity · Performance · Safety · Simplicity. Native Rust fullstack web framework.'
+
+    page.frontmatter.head ??= []
+    page.frontmatter.head.push(
+      ['link', { rel: 'canonical', href: canonicalUrl }],
+      ['meta', { property: 'og:url', content: canonicalUrl }],
+      ['meta', { property: 'og:title', content: title }],
+      ['meta', { property: 'og:description', content: description }],
+      ['meta', { name: 'twitter:title', content: title }],
+      ['meta', { name: 'twitter:description', content: description }],
+    )
+  },
+
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
     ['link', { rel: 'alternate icon', type: 'image/png', href: '/logo.png' }],
     ['link', { rel: 'apple-touch-icon', href: 'https://pakem.my.id/logo.png' }],
     ['link', { rel: 'image_src', href: 'https://pakem.my.id/og-image.png' }],
-    ['link', { rel: 'canonical', href: 'https://pakem.my.id/' }],
     ['meta', { name: 'theme-color', content: '#6366f1' }],
     ['meta', { name: 'google-site-verification', content: 'wiYUkQzGxhoSv8dkVd84L45ZMVF7fFrQk8Ht5MNYkfw' }],
     ['meta', { name: 'author', content: 'Pakem Framework Core Team' }],
@@ -26,9 +48,6 @@ export default defineConfig({
     // Open Graph / Facebook / WhatsApp / Telegram
     ['meta', { property: 'og:site_name', content: 'Pakem Framework' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:title', content: 'Pakem Framework — Productivity · Performance · Safety · Simplicity' }],
-    ['meta', { property: 'og:description', content: 'Native Rust fullstack web framework. Productivity, Performance, Safety, Simplicity.' }],
-    ['meta', { property: 'og:url', content: 'https://pakem.my.id/' }],
     ['meta', { property: 'og:image', content: 'https://pakem.my.id/og-image.png' }],
     ['meta', { property: 'og:image:secure_url', content: 'https://pakem.my.id/og-image.png' }],
     ['meta', { property: 'og:image:type', content: 'image/png' }],
@@ -42,8 +61,6 @@ export default defineConfig({
     // Twitter Card
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['meta', { name: 'twitter:site', content: '@pakem_rs' }],
-    ['meta', { name: 'twitter:title', content: 'Pakem Framework — Productivity · Performance · Safety · Simplicity' }],
-    ['meta', { name: 'twitter:description', content: 'Native Rust fullstack web framework. Productivity, Performance, Safety, Simplicity.' }],
     ['meta', { name: 'twitter:image', content: 'https://pakem.my.id/og-image.png' }],
 
     // GEO & AI Search Engine Friendly Meta Tags
@@ -86,7 +103,7 @@ export default defineConfig({
             'operatingSystem': 'Linux, macOS, Windows',
             'applicationCategory': 'DeveloperApplication',
             'programmingLanguage': 'Rust',
-            'softwareVersion': '1.12.0',
+            'softwareVersion': '1.13.0',
             'license': 'https://opensource.org/licenses/MIT',
             'description': 'Productivity · Performance · Safety · Simplicity. Menenun mahakarya perangkat lunak modern dengan ketelitian canting dan kekuatan pakem berkecepatan native Rust.',
             'url': 'https://pakem.my.id/',

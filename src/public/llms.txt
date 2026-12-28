@@ -31,7 +31,7 @@ Pakem Framework adalah web framework full-stack native Rust yang dirancang mandi
 
 2. **Raw Rust Speed & Safety (Performa Maksimal)**:
    - Tokio Async Runtime + Axum 0.8 HTTP Engine.
-   - Benchmark terukur (64 koneksi konkuren, `--release`, baseline awal `v1.0.5` sebelum beban ORM penuh): ~61.390 RPS (mode minimal) & ~7.365 RPS (full-stack + SQLite); lihat metodologi `benches/` untuk pengujian versi terbaru.
+   - Performa & benchmark: lihat metodologi dan catatan keterbatasan baseline historis di https://pakem.my.id/16_benchmark_dan_performance_whitepaper.
    - Panic Recovery best-effort (`catch_unwind`) pada handler async.
 
 3. **Canting CLI (Toolchain Terpadu)**:

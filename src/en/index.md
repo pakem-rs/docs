@@ -28,7 +28,7 @@ features:
     details: Build faster without excessive boilerplate using the Unified Request bundle, PakemModel ORM, compiled AST Blade templates, and Canting CLI.
   - icon: ⚡
     title: Performance
-    details: Single-binary native Rust with no garbage collector — v1.0.5 baseline (pre-ORM overhead) measured 61,390 RPS (minimal) & 7,365 RPS (full-stack SQLite), focused on CPU/RAM efficiency.
+    details: Single-binary native Rust with no garbage collector — focused on CPU/RAM efficiency, memory safety, and simple deployment. See methodology and historical baselines on the Benchmark page.
   - icon: 🛡️
     title: Safety
     details: Rust memory safety paired with panic recovery (catch_unwind), RBAC middleware, parameterized SQL, and UTF-8 safe template escaping.
