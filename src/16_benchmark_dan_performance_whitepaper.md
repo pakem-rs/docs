@@ -20,6 +20,16 @@ Pengujian mengikuti endpoint standar [`the-benchmarker/web-frameworks`](https://
 1. **`Router::serve_minimal()` = Setara Axum 0.8 dalam margin ukur**: Dengan menghindari cloning `AppState` per-request untuk rute stateless/API cepat, selisih dengan Axum 0.8 polos hanya sekitar **~1.7–1.8%** pada satu kali jalan (`5 detik`), sehingga dibaca sebagai *setara dalam margin ukur*.
 2. **Full-Stack Default**: Dalam mode *batteries-included* (Session SQLite, CSRF protection, rate limiter, i18n, compression, security headers), seluruh lapisan keamanan aktif secara otomatis pada setiap request (baseline historis `v1.2.1`: `10.3k–12.3k RPS`).
 
+### Hasil Pengukuran Ulang Terbaru (`Pakem v1.13.0` — Windows 11 Lokal)
+- **Mesin:** Microsoft Windows 11 Pro · Intel Core i5-10400F @ 2.90GHz (12 logical) · 15.9 GB RAM · `rustc 1.99.1 (58cf8f9c3 2026-10-13)`
+- **Beban:** `--release`, `c=64`, `5 detik/endpoint` (`bench_web_frameworks_load.exe 64 5`), server dan load generator di mesin yang sama.
+
+| Endpoint (`serve_minimal`) | RPS | OK (`2xx`) | Error | p50 | p90 | p99 |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `GET /` | **`68,980.1`** | 345,064 | 0 | `0.90ms` | `1.24ms` | `1.64ms` |
+| `GET /user/42` | **`66,605.9`** | 333,184 | 0 | `0.93ms` | `1.30ms` | `1.76ms` |
+| `POST /user` | **`69,046.8`** | 345,389 | 0 | `0.90ms` | `1.24ms` | `1.69ms` |
+
 ### Metodologi Benchmark v2 (Standar Baru)
 - **Satu sumber angka:** `benches/results/latest.json` disertai spesifikasi mesin otomatis (`env.json`: OS, kernel, CPU, RAM, `rustc`, profil rilis, versi crate, commit, dan alat beban).
 - **Ulangan & durasi:** pemanasan `10 detik`, ukur `30 detik`, minimal **10 ulangan** per skenario (bukan 1 kali jalan 5 detik).
