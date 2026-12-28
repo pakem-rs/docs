@@ -30,6 +30,15 @@ Pengujian mengikuti endpoint standar [`the-benchmarker/web-frameworks`](https://
 | `GET /user/42` | **`66,605.9`** | 333,184 | 0 | `0.93ms` | `1.30ms` | `1.76ms` |
 | `POST /user` | **`69,046.8`** | 345,389 | 0 | `0.90ms` | `1.24ms` | `1.69ms` |
 
+#### Side-by-Side `Pakem v1.13.0` vs `Axum 0.8 Polos` (`bench_load.exe 64 5`, port `8080`)
+| Endpoint | Axum 0.8 Polos (RPS) | Axum p50 / p99 | Pakem v1.13.0 (RPS) | Pakem p50 / p99 |
+| :--- | ---: | :---: | ---: | :---: |
+| `/plaintext` | **`65,494.9`** | `0.94ms` / `1.91ms` | **`63,681.1`** | `0.97ms` / `1.85ms` |
+| `/json` | **`66,840.7`** | `0.92ms` / `1.82ms` | **`64,365.6`** | `0.96ms` / `1.83ms` |
+| `/db-users` | **`38,183.9`** | `1.59ms` / `3.52ms` | **`44,001.3`** | `1.39ms` / `3.01ms` |
+
+*(Sama-sama `err=0`; `bench_load` hanya mencetak `p50` dan `p99`, sedangkan `p90` tersedia pada tabel `bench_web_frameworks_load` di atas.)*
+
 ### Metodologi Benchmark v2 (Standar Baru)
 - **Satu sumber angka:** `benches/results/latest.json` disertai spesifikasi mesin otomatis (`env.json`: OS, kernel, CPU, RAM, `rustc`, profil rilis, versi crate, commit, dan alat beban).
 - **Ulangan & durasi:** pemanasan `10 detik`, ukur `30 detik`, minimal **10 ulangan** per skenario (bukan 1 kali jalan 5 detik).
