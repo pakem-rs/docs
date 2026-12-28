@@ -162,7 +162,7 @@ export default defineConfig({
           { text: 'Whitepaper Benchmark', link: '/16_benchmark_dan_performance_whitepaper' },
         ]
       },
-      { text: 'v1.12.0', link: 'https://github.com/pakem-rs/framework/releases' }
+      { text: 'v1.13.0', link: 'https://github.com/pakem-rs/framework/releases' }
     ],
 
     sidebar: [
@@ -170,7 +170,7 @@ export default defineConfig({
         text: '🌟 Pengenalan & Persiapan',
         items: [
           { text: 'Tentang & Indeks Modul', link: '/README' },
-          { text: '01. Persyaratan & Instalasi', link: '/01_instalasi_dan_persyaratan' },
+          { text: 'Persyaratan & Instalasi', link: '/01_instalasi_dan_persyaratan' },
           { text: '🏥 Panduan On-Premise & Pemula', link: '/panduan_on_premise' },
           { text: '🛡️ Stabilitas, Keamanan & Benchmark', link: '/stabilitas_dan_keamanan' },
           { text: '🏆 Showcase & Kontribusi', link: '/showcase_dan_kontribusi' },
@@ -179,9 +179,9 @@ export default defineConfig({
       {
         text: '🛣️ Fondasi Inti (The Basics)',
         items: [
-          { text: '02. Routing & Middleware', link: '/02_routing_dan_middleware' },
-          { text: '03. Controller & Unified Request', link: '/03_controller_dan_request' },
-          { text: '05. Native Blade Template Engine', link: '/05_blade_template_engine' },
+          { text: 'Routing & Middleware', link: '/02_routing_dan_middleware' },
+          { text: 'Controller & Unified Request', link: '/03_controller_dan_request' },
+          { text: 'Native Blade Template Engine', link: '/05_blade_template_engine' },
           { text: '📖 Buku Resep (PHP / JS → Pakem)', link: '/recipes' },
           { text: '📚 Kamus Rust & Cheat Sheet', link: '/kamus_dan_cheat_sheet' },
         ]
@@ -189,66 +189,66 @@ export default defineConfig({
       {
         text: '🗄️ Database & Pakem ORM',
         items: [
-          { text: '04. Model, Query Builder & Factory', link: '/04_model_dan_eloquent_orm' },
-          { text: '19. Advanced Pakem ORM, Observers & Seeding', link: '/19_advanced_eloquent_model_observers_dan_seeding' },
+          { text: 'Model, Query Builder & Factory', link: '/04_model_dan_eloquent_orm' },
+          { text: 'Advanced Pakem ORM, Observers & Seeding', link: '/19_advanced_eloquent_model_observers_dan_seeding' },
         ]
       },
       {
         text: '🛡️ Keamanan & Enterprise Safety',
         items: [
-          { text: '08. Autentikasi Dual (Session + JWT)', link: '/08_autentikasi_dan_keamanan' },
-          { text: '15. Enterprise Security & Zero-Panic', link: '/15_enterprise_security_dan_zero_panic' },
+          { text: 'Autentikasi Dual (Session + JWT)', link: '/08_autentikasi_dan_keamanan' },
+          { text: 'Enterprise Security & Zero-Panic', link: '/15_enterprise_security_dan_zero_panic' },
         ]
       },
       {
         text: '🎨 Official Starter Kits & UI',
         items: [
-          { text: '14. Pakem Aurora Starter Kit', link: '/14_pakem_aurora_starter_kit' },
-          { text: '13. Pakem Live (Reactive UI)', link: '/13_pakem_live_server_driven_ui' },
+          { text: 'Pakem Aurora Starter Kit', link: '/14_pakem_aurora_starter_kit' },
+          { text: 'Pakem Live (Reactive UI)', link: '/13_pakem_live_server_driven_ui' },
         ]
       },
       {
         text: '⚡ Fitur Lanjutan (Advanced)',
         items: [
-          { text: '20. Pakem Tinker (Interactive REPL)', link: '/20_canting_tinker' },
-          { text: '21. Dynamic WASM & Hot-Reload', link: '/21_wasm_plugins_hot_reload' },
-          { text: '06. WASM Sandbox & Plugin', link: '/06_wasm_sandbox_dan_plugin' },
-          { text: '07. Indonesian Script (.is)', link: '/07_indonesian_script' },
-          { text: '09. Broadcasting & WebSocket', link: '/09_broadcasting_dan_websocket' },
-          { text: '10. Queue Jobs & Scheduler', link: '/10_queue_jobs_dan_scheduler' },
-          { text: '17. Universal Storage & Redis Suite', link: '/17_universal_storage_dan_redis_suite' },
-          { text: '18. API-First & Testing Kit', link: '/18_api_first_openapi_swagger_dan_testing_kit' },
-          { text: '11. Observabilitas & Telescope', link: '/11_observabilitas_dan_telescope' },
+          { text: 'Pakem Tinker (Interactive REPL)', link: '/20_canting_tinker' },
+          { text: 'Dynamic WASM & Hot-Reload', link: '/21_wasm_plugins_hot_reload' },
+          { text: 'WASM Sandbox & Plugin', link: '/06_wasm_sandbox_dan_plugin' },
+          { text: 'Indonesian Script (.is)', link: '/07_indonesian_script' },
+          { text: 'Broadcasting & WebSocket', link: '/09_broadcasting_dan_websocket' },
+          { text: 'Queue Jobs & Scheduler', link: '/10_queue_jobs_dan_scheduler' },
+          { text: 'Universal Storage & Redis Suite', link: '/17_universal_storage_dan_redis_suite' },
+          { text: 'API-First & Testing Kit', link: '/18_api_first_openapi_swagger_dan_testing_kit' },
+          { text: 'Observabilitas & Telescope', link: '/11_observabilitas_dan_telescope' },
         ]
       },
       {
         text: '🤖 AI Ecosystem & Hardware Bridge',
         items: [
-          { text: '22. AI Context & Agent Skills', link: '/22_ai_agent_context_and_skills' },
-          { text: '28. Manifest, Doctor & MCP', link: '/28_manifest_doctor_dan_mcp' },
-          { text: '23. Pakem Hardware Bridge', link: '/23_pakem_hardware_bridge' },
-          { text: '24. Pakem Desktop Engine', link: '/24_pakem_desktop_engine' },
+          { text: 'AI Context & Agent Skills', link: '/22_ai_agent_context_and_skills' },
+          { text: 'Manifest, Doctor & MCP', link: '/28_manifest_doctor_dan_mcp' },
+          { text: 'Pakem Hardware Bridge', link: '/23_pakem_hardware_bridge' },
+          { text: 'Pakem Desktop Engine', link: '/24_pakem_desktop_engine' },
         ]
       },
       {
         text: '🧬 Polyglot System Cloning',
         items: [
-          { text: '25. Polyglot System Cloning Suite', link: '/25_polyglot_system_cloning' },
+          { text: 'Polyglot System Cloning Suite', link: '/25_polyglot_system_cloning' },
         ]
       },
       {
         text: '📘 Examples & Tutorial Proyek',
         items: [
-          { text: '26. KontakManajer (Auth + Forms + Upload)', link: '/26_tutorial_contact_manager' },
-          { text: '27. Memahami Konsep Rust di Balik Pakem', link: '/27_memahami_konsep_rust' },
-          { text: '29. Trait, Helper & Macro Rust', link: '/29_trait_helper_dan_macro_rust' },
+          { text: 'KontakManajer (Auth + Forms + Upload)', link: '/26_tutorial_contact_manager' },
+          { text: 'Memahami Konsep Rust di Balik Pakem', link: '/27_memahami_konsep_rust' },
+          { text: 'Trait, Helper & Macro Rust', link: '/29_trait_helper_dan_macro_rust' },
         ]
       },
       {
         text: '🚀 Produksi & Pembuktian',
         items: [
-          { text: '12. Deployment & DevOps', link: '/12_deployment_dan_devops' },
-          { text: '16. Benchmark & Performance Whitepaper', link: '/16_benchmark_dan_performance_whitepaper' },
+          { text: 'Deployment & DevOps', link: '/12_deployment_dan_devops' },
+          { text: 'Benchmark & Performance Whitepaper', link: '/16_benchmark_dan_performance_whitepaper' },
         ]
       }
     ],
