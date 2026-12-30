@@ -103,7 +103,7 @@ export default defineConfig({
             'operatingSystem': 'Linux, macOS, Windows',
             'applicationCategory': 'DeveloperApplication',
             'programmingLanguage': 'Rust',
-            'softwareVersion': '1.13.0',
+            'softwareVersion': '1.17.0',
             'license': 'https://opensource.org/licenses/MIT',
             'description': 'Productivity · Performance · Safety · Simplicity. Menenun mahakarya perangkat lunak modern dengan ketelitian canting dan kekuatan pakem berkecepatan native Rust.',
             'url': 'https://pakem.my.id/',
@@ -162,7 +162,7 @@ export default defineConfig({
           { text: 'Whitepaper Benchmark', link: '/16_benchmark_dan_performance_whitepaper' },
         ]
       },
-      { text: 'v1.13.0', link: 'https://github.com/pakem-rs/framework/releases' }
+      { text: 'v1.17.0', link: 'https://github.com/pakem-rs/framework/releases' }
     ],
 
     sidebar: [

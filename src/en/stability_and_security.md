@@ -1,8 +1,8 @@
-# 🛡️ Stability, Security & Benchmark Methodology (`v1.12.0`)
+# 🛡️ Stability, Security & Benchmark Methodology (`v1.17.0`)
 
 > 🇮🇩 [Baca dalam Bahasa Indonesia](/stabilitas_dan_keamanan)
 
-This page mirrors Pakem Framework's official [STABILITY.md](https://github.com/pakem-rs/framework/blob/main/STABILITY.md), [SECURITY.md](https://github.com/pakem-rs/framework/blob/main/SECURITY.md), and `compat.toml` matrix for **`v1.12.0`** (**MSRV: Rust `1.85`**, `edition = "2024"`).
+This page mirrors Pakem Framework's official [STABILITY.md](https://github.com/pakem-rs/framework/blob/main/STABILITY.md), [SECURITY.md](https://github.com/pakem-rs/framework/blob/main/SECURITY.md), and `compat.toml` matrix for **`v1.17.0`** (**MSRV: Rust `1.85`**, `edition = "2024"`).
 
 ---
 
@@ -11,10 +11,10 @@ This page mirrors Pakem Framework's official [STABILITY.md](https://github.com/p
 | Tier | SemVer Guarantee | Production Guidance |
 | :--- | :--- | :--- |
 | **Stable** | Breaking changes only in major (`2.0`) | Safe for production; removals require `#[deprecated]` at least 1 minor version ahead |
-| **Beta** | May be refined in minor (`1.x`) with migration notes | Ready with pinned version (`=1.12.0`), actively validated in real apps |
+| **Beta** | May be refined in minor (`1.x`) with migration notes | Ready with pinned version (`=1.17.0`), actively validated in real apps |
 | **Experimental** | Subject to change without long notice | Opt-in via feature flags; not recommended for critical production data |
 
-### Module Matrix (`pakem v1.12.0`)
+### Module Matrix (`pakem v1.17.0`)
 
 - **Stable**: `pakem::core::{router, request, response, http}`, `pakem::config`, `pakem-orm` core (SQLite, PostgreSQL, MySQL), `pakem-blade` & `pakem::assets`, `canting new` / `manifest` / `doctor`.
 - **Beta**: `pakem-orm` **MSSQL / Tiberius** dialect, `pakem::storage` / `PakemMultipart`, `pakem::core::auth`, `pakem::testing` (`[dev-dependencies]` only), `pakem::core::monitor`.
@@ -32,15 +32,15 @@ This page mirrors Pakem Framework's official [STABILITY.md](https://github.com/p
 
 ---
 
-## 3. Compatibility Matrix (`compat.toml` Line `1.12`)
+## 3. Compatibility Matrix (`compat.toml` Line `1.17`)
 
 | Crate | Compatible Version Range |
 | :--- | :--- |
-| `pakem` | `>=1.12.0, <2.0.0` |
-| `pakem-orm` | `>=0.8.0, <0.9.0` |
-| `pakem-derive` | `>=1.6.0, <2.0.0` |
-| `pakem-blade` | `>=1.5.0, <2.0.0` |
-| `canting` | `>=1.8.0, <2.0.0` |
+| `pakem` | `>=1.17.0, <2.0.0` |
+| `pakem-orm` | `>=0.9.0, <0.10.0` |
+| `pakem-derive` | `>=1.7.0, <2.0.0` |
+| `pakem-blade` | `>=1.6.0, <2.0.0` |
+| `canting` | `>=1.11.1, <2.0.0` |
 | `indonesian-script` | `>=0.1.2, <0.2.0` |
 
 ---
@@ -55,4 +55,4 @@ To reproduce benchmarks on your own hardware using `benches/`:
 cargo bench --manifest-path framework/Cargo.toml
 ```
 
-Pakem `v1.12.0` prioritizes **predictable native CPU/RAM usage, single-binary deployment, and safe on-premise database transactions** over synthetic micro-benchmarks.
+Pakem `v1.17.0` prioritizes **predictable native CPU/RAM usage, single-binary deployment, and safe on-premise database transactions** over synthetic micro-benchmarks.

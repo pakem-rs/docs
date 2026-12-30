@@ -1,8 +1,8 @@
-# 🛡️ Stabilitas, Keamanan & Metodologi Benchmark (`v1.12.0`)
+# 🛡️ Stabilitas, Keamanan & Metodologi Benchmark (`v1.17.0`)
 
 > 🌐 [Read in English](/en/stability_and_security)
 
-Halaman ini mencerminkan kebijakan resmi [STABILITY.md](https://github.com/pakem-rs/framework/blob/main/STABILITY.md), [SECURITY.md](https://github.com/pakem-rs/framework/blob/main/SECURITY.md), dan matriks kompatibilitas `compat.toml` untuk ekosistem **Pakem `v1.12.0`** (**MSRV: Rust `1.85`**, `edition = "2024"`).
+Halaman ini mencerminkan kebijakan resmi [STABILITY.md](https://github.com/pakem-rs/framework/blob/main/STABILITY.md), [SECURITY.md](https://github.com/pakem-rs/framework/blob/main/SECURITY.md), dan matriks kompatibilitas `compat.toml` untuk ekosistem **Pakem `v1.17.0`** (**MSRV: Rust `1.85`**, `edition = "2024"`).
 
 ---
 
@@ -11,10 +11,10 @@ Halaman ini mencerminkan kebijakan resmi [STABILITY.md](https://github.com/pakem
 | Tingkat | Jaminan SemVer | Arti untuk Produksi |
 | :--- | :--- | :--- |
 | **Stable** | Breaking change hanya di major (`2.0`) | Aman untuk sistem produksi; penghapusan API didahului `#[deprecated]` minimal 1 versi minor sebelumnya |
-| **Beta** | API dapat disesuaikan di minor (`1.x`) dengan catatan migrasi | Layak pakai dengan versi tersemat (`=1.12.0`), aktif diuji pada aplikasi nyata |
+| **Beta** | API dapat disesuaikan di minor (`1.x`) dengan catatan migrasi | Layak pakai dengan versi tersemat (`=1.17.0`), aktif diuji pada aplikasi nyata |
 | **Experimental** | Dapat berubah tanpa pemberitahuan panjang | Opt-in via feature flag; tidak disarankan untuk data produksi kritis |
 
-### Matriks Modul (`pakem v1.12.0`)
+### Matriks Modul (`pakem v1.17.0`)
 
 - **Stable**: `pakem::core::{router, request, response, http}`, `pakem::config`, `pakem-orm` core (SQLite, PostgreSQL, MySQL), `pakem-blade` & `pakem::assets`, `canting new` / `manifest` / `doctor`.
 - **Beta**: `pakem-orm` dialek **MSSQL / Tiberius**, `pakem::storage` / `PakemMultipart`, `pakem::core::auth`, `pakem::testing` (khusus `[dev-dependencies]`), `pakem::core::monitor`.
@@ -32,15 +32,15 @@ Halaman ini mencerminkan kebijakan resmi [STABILITY.md](https://github.com/pakem
 
 ---
 
-## 3. Matriks Versi Kompatibel (`compat.toml` Lini `1.12`)
+## 3. Matriks Versi Kompatibel (`compat.toml` Lini `1.17`)
 
 | Crate | Rentang Versi Kompatibel |
 | :--- | :--- |
-| `pakem` | `>=1.12.0, <2.0.0` |
-| `pakem-orm` | `>=0.8.0, <0.9.0` |
-| `pakem-derive` | `>=1.6.0, <2.0.0` |
-| `pakem-blade` | `>=1.5.0, <2.0.0` |
-| `canting` | `>=1.8.0, <2.0.0` |
+| `pakem` | `>=1.17.0, <2.0.0` |
+| `pakem-orm` | `>=0.9.0, <0.10.0` |
+| `pakem-derive` | `>=1.7.0, <2.0.0` |
+| `pakem-blade` | `>=1.6.0, <2.0.0` |
+| `canting` | `>=1.11.1, <2.0.0` |
 | `indonesian-script` | `>=0.1.2, <0.2.0` |
 
 ---
@@ -55,4 +55,4 @@ Untuk menguji ulang performa di mesin Anda sendiri menggunakan skrip resmi `benc
 cargo bench --manifest-path framework/Cargo.toml
 ```
 
-Fokus arsitektur Pakem `v1.12.0` bukan sekadar skor sintetis, melainkan **efisiensi CPU/RAM native, single-binary deployment, dan keandalan transaksi database on-premise**.
+Fokus arsitektur Pakem `v1.17.0` bukan sekadar skor sintetis, melainkan **efisiensi CPU/RAM native, single-binary deployment, dan keandalan transaksi database on-premise**.

@@ -4,7 +4,7 @@ layout: home
 hero:
   name: "Pakem Framework"
   text: "Simple Conventions, Native Rust Speed, Safe for the AI Era"
-  tagline: "v1.12.0 (MSRV Rust 1.85 · Edition 2024) — Native Rust full-stack web framework engineered for simplicity, safety, and reliable on-premise operations across Indonesia and Southeast Asia."
+  tagline: "v1.17.0 (MSRV Rust 1.85 · Edition 2024) — Native Rust full-stack web framework engineered for simplicity, safety, and reliable on-premise operations across Indonesia and Southeast Asia."
   image:
     src: /logo.svg
     alt: Pakem Framework Logo

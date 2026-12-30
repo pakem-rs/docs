@@ -1,4 +1,4 @@
-# 📚 Dokumentasi Resmi Pakem Framework (v1.12.0)
+# 📚 Dokumentasi Resmi Pakem Framework (v1.17.0)
 
 > *"Productivity · Performance · Safety · Simplicity — Crafted with Canting Precision, Built Native in Rust. Menenun mahakarya perangkat lunak modern dengan ketelitian canting dan konvensi pakem berkecepatan native Rust."*
 
